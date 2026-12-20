@@ -3,9 +3,79 @@ guid: d2231b9e4b86d834c9f93b821578711c
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_Badge01_Mat
+    second: {fileID: 2100000, guid: 570b7d5d741c17544b6fb57ccf1b5c39, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_CamoPants_Mat
+    second: {fileID: 2100000, guid: 5340cb0012c5b0540b66e26758865b09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_DepthMap_Mat
+    second: {fileID: 2100000, guid: 2a55a5408abe50349bbba2ed74bff8b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_EyeMat
+    second: {fileID: 2100000, guid: 67472efe5c07a404aaa86aa9910fd946, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_Hair_Mat
+    second: {fileID: 2100000, guid: c64be017173684a43a20026eebed71c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_Skin_Mat
+    second: {fileID: 2100000, guid: 867ddb29e69bbd945bd74e32a5b391e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_SweatRib_Mat
+    second: {fileID: 2100000, guid: 36f70445e28a78f48aabcb2b78f55224, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Igor_Sweatshirt_Mat
+    second: {fileID: 2100000, guid: 575dead7525871f469ddce6fd984ec84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Belt_Mat
+    second: {fileID: 2100000, guid: 513599642f7d0dd42b536441aec5b75c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_BootTrim_Mat
+    second: {fileID: 2100000, guid: 17d87704de49e844ca97f7afa6ab8987, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Boots_Mat
+    second: {fileID: 2100000, guid: 9c9dfd932080cd341af0c35c28b21f34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Buckle_Mat
+    second: {fileID: 2100000, guid: 39d7f3732f1cfd044b59c29ba42c8fe8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Reflective_Mat
+    second: {fileID: 2100000, guid: 7c48399018269954a8f612ba06e6d245, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Vest_Mat
+    second: {fileID: 2100000, guid: fcf0226980fd0fd418e8a24e0f8191c6, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

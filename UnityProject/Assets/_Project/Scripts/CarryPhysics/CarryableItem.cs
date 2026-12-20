@@ -8,9 +8,10 @@ using ZaoLastCatch.Player;
 namespace ZaoLastCatch.CarryPhysics
 {
     /// <summary>
-    /// Host-authoritative physical carryable object (fish, prop, crate, or downed teammate body).
+    /// Host-authoritative & offline-capable physical carryable object (fish, prop, crate, or downed teammate body).
     /// Supports 1-player carry and 2-player dual ConfigurableJoint carry (HandleLeft + HandleRight)
     /// with MaximumForce clamping, soft pull at >2.6m, force drop at >3.5m, impact quality damage, and water buoyancy/sinking.
+    /// Also works smoothly in offline/solo test scenes without a running NetworkManager.
     /// </summary>
     [RequireComponent(typeof(Rigidbody))]
     public class CarryableItem : NetworkBehaviour, IInteractable
@@ -78,9 +79,10 @@ namespace ZaoLastCatch.CarryPhysics
         public Transform HandleLeft => handleLeft;
         public Transform HandleRight => handleRight;
 
-        public int ActiveHolderCount =>
-            (HolderLeftClientId.Value != NoHolderClientId ? 1 : 0) +
-            (HolderRightClientId.Value != NoHolderClientId ? 1 : 0);
+        public int ActiveHolderCount => IsSpawned
+            ? (HolderLeftClientId.Value != NoHolderClientId ? 1 : 0) +
+              (HolderRightClientId.Value != NoHolderClientId ? 1 : 0)
+            : (_offlineHolder != null ? 1 : 0);
 
         public event Action<float, float> OnQualityDamaged;
         public event Action<ulong> OnHolderForcedDrop;
@@ -92,6 +94,7 @@ namespace ZaoLastCatch.CarryPhysics
         private ConfigurableJoint _rightJoint;
         private PlayerCarryController _leftHolderController;
         private PlayerCarryController _rightHolderController;
+        private PlayerCarryController _offlineHolder;
         private float _stretchViolationTimer;
         private float _lastImpactDamageTime;
 
@@ -125,7 +128,7 @@ namespace ZaoLastCatch.CarryPhysics
         }
 
         /// <summary>
-        /// Configures this carryable item from a FishDataSO on spawn (server-side).
+        /// Configures this carryable item from a FishDataSO on spawn (server-side or offline).
         /// </summary>
         public void ConfigureFromFish(FishDataSO fish, float rolledWeightKg)
         {
@@ -163,12 +166,13 @@ namespace ZaoLastCatch.CarryPhysics
 
         public int GetCurrentSaleValue()
         {
-            return Mathf.Max(1, Mathf.RoundToInt(basePriceRubles * QualityMultiplier.Value));
+            float qual = IsSpawned ? QualityMultiplier.Value : 1f;
+            return Mathf.Max(1, Mathf.RoundToInt(basePriceRubles * qual));
         }
 
         public bool IsHeldBy(ulong clientId)
         {
-            return HolderLeftClientId.Value == clientId || HolderRightClientId.Value == clientId;
+            return IsSpawned && (HolderLeftClientId.Value == clientId || HolderRightClientId.Value == clientId);
         }
 
         public float GetCarrySpeedMultiplier()
@@ -181,16 +185,60 @@ namespace ZaoLastCatch.CarryPhysics
 
             if (massKg <= 35f)
             {
-                return 0.78f;
+                return 0.80f;
             }
 
             if (massKg <= 120f)
             {
-                return holders >= 2 ? 0.84f : 0.30f;
+                return holders >= 2 ? 0.85f : 0.42f;
             }
 
-            return holders >= 2 ? 0.65f : 0.15f;
+            return holders >= 2 ? 0.68f : 0.28f;
         }
+
+        #region Local Offline Carry (Solo Playground Support)
+
+        public bool GrabLocalOffline(PlayerCarryController holder)
+        {
+            if (holder == null || _offlineHolder != null)
+            {
+                return false;
+            }
+
+            _offlineHolder = holder;
+            if (_rb != null)
+            {
+                _rb.isKinematic = false;
+                _rb.useGravity = false;
+                _rb.linearDamping = 6f;
+                _rb.angularDamping = 6f;
+                _rb.WakeUp();
+            }
+
+            return true;
+        }
+
+        public void ReleaseLocalOffline(PlayerCarryController holder, bool applyThrow, Vector3 throwVelocity)
+        {
+            if (_offlineHolder != holder)
+            {
+                return;
+            }
+
+            _offlineHolder = null;
+            if (_rb != null)
+            {
+                _rb.useGravity = true;
+                _rb.linearDamping = 0.35f;
+                _rb.angularDamping = 0.8f;
+                if (applyThrow)
+                {
+                    _rb.linearVelocity = throwVelocity;
+                }
+            }
+        }
+
+        #endregion
 
         #region IInteractable
 
@@ -201,23 +249,23 @@ namespace ZaoLastCatch.CarryPhysics
             {
                 if (holders == 0)
                 {
-                    return $"[E] Взять «{itemDisplayName}» ({massKg:F0} кг, лучше вдвоём)";
+                    return $"[E] Поднять: {itemDisplayName} ({massKg:F0} кг, лучше вдвоём)";
                 }
 
                 if (holders == 1)
                 {
-                    return $"[E] Помочь нести «{itemDisplayName}» (2-я точка хвата)";
+                    return $"[E] Помочь нести: {itemDisplayName} (2-я точка хвата)";
                 }
 
                 return $"«{itemDisplayName}» уже несут вдвоём";
             }
 
-            return $"[E] Взять «{itemDisplayName}» ({massKg:F1} кг)";
+            return $"[E] Поднять: {itemDisplayName} ({massKg:F1} кг)";
         }
 
         public bool CanInteract(GameObject interactor)
         {
-            if (interactor == null || !IsSpawned)
+            if (interactor == null)
             {
                 return false;
             }
@@ -226,6 +274,11 @@ namespace ZaoLastCatch.CarryPhysics
             if (carry == null || carry.IsCarrying)
             {
                 return false;
+            }
+
+            if (!IsSpawned)
+            {
+                return _offlineHolder == null;
             }
 
             if (!RequiresTwoPlayers && ActiveHolderCount >= 1)
@@ -313,6 +366,37 @@ namespace ZaoLastCatch.CarryPhysics
             {
                 ReleaseHandleInternal(isLeft: false, applyThrow, throwImpulse);
             }
+        }
+
+        /// <summary>
+        /// Server-authoritative playful steal: transfers this item from one teammate's hands to another's.
+        /// </summary>
+        public bool TransferHolderOnServer(ulong fromClientId, ulong toClientId)
+        {
+            if (!IsServer || isPlayerBody || fromClientId == toClientId)
+            {
+                return false;
+            }
+
+            bool wasLeft = HolderLeftClientId.Value == fromClientId;
+            bool wasRight = HolderRightClientId.Value == fromClientId;
+            if (!wasLeft && !wasRight)
+            {
+                return false;
+            }
+
+            PlayerCarryController thief = FindPlayerCarryController(toClientId);
+            if (thief == null || thief.IsCarrying)
+            {
+                return false;
+            }
+
+            ReleaseHandleInternal(wasLeft, applyThrow: false, Vector3.zero);
+            ForceDropHolderClientRpc(fromClientId);
+
+            AttachHandleOnServer(wasLeft, toClientId, thief);
+            ConfirmGrabClientRpc(toClientId, wasLeft);
+            return true;
         }
 
         [Rpc(SendTo.ClientsAndHost)]
@@ -469,11 +553,23 @@ namespace ZaoLastCatch.CarryPhysics
 
         #endregion
 
-        #region Server Physics Simulation
+        #region Server & Offline Physics Simulation
 
         private void FixedUpdate()
         {
-            if (!IsSpawned || !IsServer || _rb == null)
+            if (_rb == null)
+            {
+                return;
+            }
+
+            if (!IsSpawned)
+            {
+                UpdateOfflineCarryPhysics();
+                UpdateWaterPhysics();
+                return;
+            }
+
+            if (!IsServer)
             {
                 return;
             }
@@ -481,6 +577,31 @@ namespace ZaoLastCatch.CarryPhysics
             UpdateAnchorTransforms();
             UpdateAntiStretchConstraint();
             UpdateWaterPhysics();
+        }
+
+        private void UpdateOfflineCarryPhysics()
+        {
+            if (_offlineHolder == null)
+            {
+                return;
+            }
+
+            Vector3 targetPos = _offlineHolder.GetCarryAnchorWorldPosition();
+            Vector3 toTarget = targetPos - _rb.position;
+            if (toTarget.magnitude > breakStretchDistance)
+            {
+                PlayerCarryController holder = _offlineHolder;
+                ReleaseLocalOffline(holder, applyThrow: false, Vector3.zero);
+                holder.NotifyForcedDrop(this);
+                return;
+            }
+
+            // Smooth velocity-driven spring follow (zero jitter, respects pier/wall colliders!)
+            _rb.linearVelocity = Vector3.ClampMagnitude(toTarget * 14f, 12f);
+            Quaternion targetRot = Quaternion.LookRotation(
+                Vector3.ProjectOnPlane(_offlineHolder.transform.forward, Vector3.up).normalized,
+                Vector3.up);
+            _rb.MoveRotation(Quaternion.Slerp(_rb.rotation, targetRot, Mathf.Clamp01(Time.fixedDeltaTime * 8f)));
         }
 
         private void UpdateAnchorTransforms()
@@ -544,7 +665,6 @@ namespace ZaoLastCatch.CarryPhysics
                 _stretchViolationTimer += Time.fixedDeltaTime;
                 if (_stretchViolationTimer >= breakStretchGraceSeconds)
                 {
-                    // Drop the holder farther from the physical item center.
                     float distLeftToItem = Vector3.SqrMagnitude(posL - transform.position);
                     float distRightToItem = Vector3.SqrMagnitude(posR - transform.position);
                     bool dropLeft = distLeftToItem >= distRightToItem;
@@ -563,6 +683,11 @@ namespace ZaoLastCatch.CarryPhysics
 
         private void UpdateWaterPhysics()
         {
+            if (_offlineHolder != null)
+            {
+                return;
+            }
+
             WaveHeightProvider waves = WaveHeightProvider.Instance;
             if (waves == null)
             {
@@ -573,7 +698,7 @@ namespace ZaoLastCatch.CarryPhysics
             float submersion = waterY - transform.position.y;
             bool submerged = submersion > 0f;
 
-            if (IsSubmerged.Value != submerged)
+            if (IsSpawned && IsSubmerged.Value != submerged)
             {
                 IsSubmerged.Value = submerged;
             }
@@ -585,13 +710,11 @@ namespace ZaoLastCatch.CarryPhysics
 
             if (isMetalOrHeavySink)
             {
-                // Metal/stone items sink rapidly toward the swamp bottom.
                 _rb.AddForce(Vector3.down * metalSinkForce, ForceMode.Acceleration);
                 _rb.linearVelocity *= 0.96f;
             }
             else
             {
-                // Organic fish float gently near the surface.
                 float clampedSub = Mathf.Clamp01(submersion);
                 _rb.AddForce(Vector3.up * (organicFloatBuoyancy * clampedSub), ForceMode.Acceleration);
                 _rb.linearVelocity *= 0.92f;

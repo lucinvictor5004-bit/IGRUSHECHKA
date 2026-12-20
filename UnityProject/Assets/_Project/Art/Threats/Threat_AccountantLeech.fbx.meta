@@ -3,9 +3,49 @@ guid: c0d5058dca06c2848b27959a0cad7fc8
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Abacus_Wood
+    second: {fileID: 2100000, guid: 30d357239c9fc0c4b9bfef31433f5eb2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Bead_Cream
+    second: {fileID: 2100000, guid: cf01d2cb57f11d5428d7138810f294dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Bead_Red
+    second: {fileID: 2100000, guid: 73f95af0be78eb543a85e8ede147cd6c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Glasses_Brass
+    second: {fileID: 2100000, guid: cd52f772824769b45a42df7adda70c97, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Leech_Eye
+    second: {fileID: 2100000, guid: 1154b2cfa01c250488ecbb53073f28ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Leech_Skin
+    second: {fileID: 2100000, guid: 28cdc41776394c148a5cc5f6c89cc579, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Leech_Stripe
+    second: {fileID: 2100000, guid: a62527b9ccef3b441add7875dc178943, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Leech_Sucker
+    second: {fileID: 2100000, guid: 3ad81131200b5e3438ad0cc4155f5123, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

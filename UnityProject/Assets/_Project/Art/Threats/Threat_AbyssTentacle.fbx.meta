@@ -3,9 +3,24 @@ guid: 6c1f22dcb17679043b8260e6b2c755e3
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Tentacle_BioGlow
+    second: {fileID: 2100000, guid: 56698aaa3a1678b4b97d050be6cdfdf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Tentacle_Emerald
+    second: {fileID: 2100000, guid: 46c0f413f5902a044b7024f970beb600, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Tentacle_Sucker
+    second: {fileID: 2100000, guid: 55a1e32194daf774a85a828df0ce332f, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

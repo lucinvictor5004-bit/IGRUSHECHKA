@@ -3,9 +3,69 @@ guid: 94d827271355a0c4ca9c09eac1175961
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_Badge06_Mat
+    second: {fileID: 2100000, guid: f07a8f3d466931f49b925e375d4ab1ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_DarkAcc_Mat
+    second: {fileID: 2100000, guid: 1299573356fc8ac459a6be8c41cd01f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_EyeMat
+    second: {fileID: 2100000, guid: 59bf6f1ae5f06cf46ab274a55a077d22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_Hair_Mat
+    second: {fileID: 2100000, guid: 9ed114cb848a7b444a248e4837a3c8cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_PlaidShorts_Mat
+    second: {fileID: 2100000, guid: e9ee3d0df378e3e4f85ae25a8d987d9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_SageTee_Mat
+    second: {fileID: 2100000, guid: ce330559cad7db2479ef2ad0034db3ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_Skin_Mat
+    second: {fileID: 2100000, guid: 4195b336d453a1942b378b762851f653, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sparta_TeeTag_Mat
+    second: {fileID: 2100000, guid: 75219e53cc247d640934b2227c756088, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_CroppedVest_Mat
+    second: {fileID: 2100000, guid: 14eee1d9ba789004c8303253e84acfc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_GraphiteBoots_Mat
+    second: {fileID: 2100000, guid: ca28a668cdd6f5f4dbb94e1c55d0ae09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_OrangeTrim_Mat
+    second: {fileID: 2100000, guid: cb775d0d5f3ec104285a0298d8efccf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_VestPouch_Mat
+    second: {fileID: 2100000, guid: 3f1fe63cfe011a44ab29316ae3b153a9, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

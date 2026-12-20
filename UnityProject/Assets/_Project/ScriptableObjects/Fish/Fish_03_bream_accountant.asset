@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3746cf912310742bf01ca26992de6f, type: 3}
+  m_Name: Fish_03_bream_accountant
+  m_EditorClassIdentifier: 
+  netId: 3
+  id: fish_03_bream_accountant
+  displayName: "\u041B\u0435\u0449-\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440"
+  encyclopediaDescription: "\u041F\u0440\u0438 \u0432\u0437\u0432\u0435\u0448\u0438\u0432\u0430\u043D\u0438\u0438
+    \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B
+    \u043D\u0430\u043A\u043B\u0430\u0434\u043D\u043E\u0439 \u0441 \u0441\u0438\u043D\u0435\u0439
+    \u043F\u0435\u0447\u0430\u0442\u044C\u044E."
+  weightCategory: 0
+  rarity: 0
+  massKg: 4.5
+  weightRangeKg: {x: 3, y: 6.2}
+  basePriceRubles: 38
+  fightPattern: 0
+  pullResistance: 19
+  fishStamina: 36
+  thrashFrequency: 0.3
+  biteTimeRangeSeconds: {x: 7, y: 14}
+  targetReelTimeSeconds: {x: 7, y: 11}
+  preferredDepthRange: {x: 1, y: 6}
+  isFunnyTrash: 0
+  habitatZones: 000000000100000003000000
+  activeTimeMask: 7
+  uniqueEffect: 0
+  sinksInWater: 0
+  worldPrefab: {fileID: 1271179834197172731, guid: f42fc3e69a9c02540b001d1317a19f1f, type: 3}
+  encyclopediaIcon: {fileID: 0}

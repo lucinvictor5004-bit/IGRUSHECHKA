@@ -51,8 +51,10 @@ namespace ZaoLastCatch.Editor
             importer.optimizeMeshPolygons = true;
             importer.optimizeMeshVertices = true;
 
-            // Character-specific Humanoid Rig & BlendShapes setup
-            if (normalizedPath.StartsWith(CharactersRoot, StringComparison.OrdinalIgnoreCase))
+            // Character-specific Humanoid Rig & BlendShapes setup (exclude first-person arms-only rig)
+            if (normalizedPath.StartsWith(CharactersRoot, StringComparison.OrdinalIgnoreCase) &&
+                !fileName.Equals("FP_Arms", StringComparison.OrdinalIgnoreCase) &&
+                normalizedPath.IndexOf("/FP_Arms/", StringComparison.OrdinalIgnoreCase) < 0)
             {
                 importer.animationType = ModelImporterAnimationType.Human;
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;

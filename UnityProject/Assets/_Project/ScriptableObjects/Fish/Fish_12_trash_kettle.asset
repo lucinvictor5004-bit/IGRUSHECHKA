@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3746cf912310742bf01ca26992de6f, type: 3}
+  m_Name: Fish_12_trash_kettle
+  m_EditorClassIdentifier: 
+  netId: 12
+  id: fish_12_trash_kettle
+  displayName: "\u0427\u0430\u0439\u043D\u0438\u043A \u0438\u0437 \u043F\u0435\u0440\u0435\u0433\u043E\u0432\u043E\u0440\u043A\u0438
+    [\u043C\u0443\u0441\u043E\u0440]"
+  encyclopediaDescription: "\u0421\u043B\u043E\u043C\u0430\u043D\u0430 \u043A\u043D\u043E\u043F\u043A\u0430,
+    \u0432\u043D\u0443\u0442\u0440\u0438 \u043D\u0430\u043A\u0438\u043F\u044C \u044D\u043F\u043E\u0445\u0438
+    \u043F\u0435\u0440\u0435\u0441\u0442\u0440\u043E\u0439\u043A\u0438. \u0411\u0443\u043B\u044C\u043A\u0430\u0435\u0442
+    \u043F\u0440\u0438 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u043A\u0435."
+  weightCategory: 0
+  rarity: 0
+  massKg: 3.6
+  weightRangeKg: {x: 2.8, y: 4.5}
+  basePriceRubles: 24
+  fightPattern: 3
+  pullResistance: 15
+  fishStamina: 25
+  thrashFrequency: 0.35
+  biteTimeRangeSeconds: {x: 6, y: 12}
+  targetReelTimeSeconds: {x: 6, y: 9}
+  preferredDepthRange: {x: 1, y: 6}
+  isFunnyTrash: 1
+  habitatZones: 0000000002000000
+  activeTimeMask: 7
+  uniqueEffect: 0
+  sinksInWater: 1
+  worldPrefab: {fileID: 2002103936652358636, guid: 37367af3e9dce054cb5e9f13b9b1c458, type: 3}
+  encyclopediaIcon: {fileID: 0}

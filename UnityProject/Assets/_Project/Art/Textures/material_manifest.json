@@ -1,0 +1,2039 @@
+{
+  "Assets/_Project/Art/Characters/01_Igor/Igor.fbx": {
+    "Igor_Badge01_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_Badge01_Mat.png",
+      "baseColorHex": "#E3B69B",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Belt_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_ZAO_Belt_Mat.png",
+      "baseColorHex": "#1E2228",
+      "roughness": 0.52,
+      "metallic": 0.1,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Buckle_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_ZAO_Buckle_Mat.png",
+      "baseColorHex": "#828A93",
+      "roughness": 0.32,
+      "metallic": 0.78,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_Skin_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_Skin_Mat.png",
+      "baseColorHex": "#DDB3A0",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Boots_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_ZAO_Boots_Mat.png",
+      "baseColorHex": "#252C29",
+      "roughness": 0.42,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_BootTrim_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_ZAO_BootTrim_Mat.png",
+      "baseColorHex": "#E35B14",
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_CamoPants_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_CamoPants_Mat.png",
+      "baseColorHex": "#5B5D5F",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_DepthMap_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_DepthMap_Mat.png",
+      "baseColorHex": "#A6BEB1",
+      "roughness": 0.76,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_EyeMat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_EyeMat.png",
+      "baseColorHex": "#EFE8E0",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_Hair_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_Hair_Mat.png",
+      "baseColorHex": "#3E2C23",
+      "roughness": 0.66,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_SweatRib_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_SweatRib_Mat.png",
+      "baseColorHex": "#4D2015",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Igor_Sweatshirt_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_Sweatshirt_Mat.png",
+      "baseColorHex": "#642C20",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Vest_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_ZAO_Vest_Mat.png",
+      "baseColorHex": "#EB6016",
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Reflective_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Igor_ZAO_Reflective_Mat.png",
+      "baseColorHex": "#CAD2D9",
+      "roughness": 0.28,
+      "metallic": 0.35,
+      "emissionHex": "#E2E9EE",
+      "emissionStrength": 0.18,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Environment/Base_PierAndBooth.fbx": {
+    "M_Pier_WoodDark": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Pier_WoodDark.png",
+      "baseColorHex": "#523926",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Pier_Wood": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Pier_Wood.png",
+      "baseColorHex": "#745238",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_ZAO_Yellow": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_ZAO_Yellow.png",
+      "baseColorHex": "#B79316",
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Hazard_Stripes": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Hazard_Stripes.png",
+      "baseColorHex": "#877527",
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Booth_Teal": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Booth_Teal.png",
+      "baseColorHex": "#3E5758",
+      "roughness": 0.58,
+      "metallic": 0.35,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Rust_Steel": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Rust_Steel.png",
+      "baseColorHex": "#88442A",
+      "roughness": 0.76,
+      "metallic": 0.42,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Graphite": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Graphite.png",
+      "baseColorHex": "#262B32",
+      "roughness": 0.62,
+      "metallic": 0.35,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Booth_Window": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Booth_Window.png",
+      "baseColorHex": "#E0BA6E",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissionHex": "#FFAE42",
+      "emissionStrength": 1.8,
+      "emissionUsesTexture": false
+    },
+    "M_Booth_Sign": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Booth_Sign.png",
+      "baseColorHex": "#C25F2A",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Lever_Red": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Lever_Red.png",
+      "baseColorHex": "#E32D38",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_ZAO_Orange": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_ZAO_Orange.png",
+      "baseColorHex": "#BE4A0F",
+      "roughness": 0.45,
+      "metallic": 0.1,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Scale_Display": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Scale_Display.png",
+      "baseColorHex": "#1D4B3E",
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "emissionHex": "#FFFFFF",
+      "emissionStrength": 1.4,
+      "emissionUsesTexture": true
+    },
+    "M_Gate_Sign": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Gate_Sign.png",
+      "baseColorHex": "#55453E",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Warm_Lamp": {
+      "textureFile": "Assets/_Project/Art/Textures/Base_PierAndBooth_M_Warm_Lamp.png",
+      "baseColorHex": "#F1E4C5",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#FFAE42",
+      "emissionStrength": 3.5,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Characters/02_Nekit/Nekit.fbx": {
+    "ZAO_ArmbandOrange_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_ZAO_ArmbandOrange_Mat.png",
+      "baseColorHex": "#EC6116",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_Badge02_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_Badge02_Mat.png",
+      "baseColorHex": "#E1BC9A",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_Skin_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_Skin_Mat.png",
+      "baseColorHex": "#DAB9A9",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_BootSole_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_BootSole_Mat.png",
+      "baseColorHex": "#171A1E",
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_FishingCord_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_FishingCord_Mat.png",
+      "baseColorHex": "#61654C",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_EyeMat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_EyeMat.png",
+      "baseColorHex": "#EFE8E0",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_Hair_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_Hair_Mat.png",
+      "baseColorHex": "#1D1817",
+      "roughness": 0.66,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Reflective_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_ZAO_Reflective_Mat.png",
+      "baseColorHex": "#CAD2D8",
+      "roughness": 0.28,
+      "metallic": 0.35,
+      "emissionHex": "#E2E9EE",
+      "emissionStrength": 0.18,
+      "emissionUsesTexture": false
+    },
+    "Nekit_OversizeTee_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_OversizeTee_Mat.png",
+      "baseColorHex": "#1F2226",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_PinkToy_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_PinkToy_Mat.png",
+      "baseColorHex": "#E8427E",
+      "roughness": 0.36,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_HarnessYellow_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_ZAO_HarnessYellow_Mat.png",
+      "baseColorHex": "#E0B81F",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_Shorts_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_Shorts_Mat.png",
+      "baseColorHex": "#2A323C",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Nekit_YellowBoots_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Nekit_YellowBoots_Mat.png",
+      "baseColorHex": "#D5AF1C",
+      "roughness": 0.38,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Characters/03_Naruto/Naruto.fbx": {
+    "ZAO_ArmbandYellow_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_ZAO_ArmbandYellow_Mat.png",
+      "baseColorHex": "#DBB41E",
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_Badge03_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_Badge03_Mat.png",
+      "baseColorHex": "#E1BA97",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_Skin_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_Skin_Mat.png",
+      "baseColorHex": "#CA9E82",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_LanternBody_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_LanternBody_Mat.png",
+      "baseColorHex": "#1D2026",
+      "roughness": 0.45,
+      "metallic": 0.45,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_EspressoPants_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_EspressoPants_Mat.png",
+      "baseColorHex": "#2B221E",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_EyeMat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_EyeMat.png",
+      "baseColorHex": "#EFE8E0",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_Hair_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_Hair_Mat.png",
+      "baseColorHex": "#1B1614",
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_HoodieRib_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_HoodieRib_Mat.png",
+      "baseColorHex": "#141212",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_LanternGlow_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_LanternGlow_Mat.png",
+      "baseColorHex": "#F19037",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissionHex": "#FFA245",
+      "emissionStrength": 2.2,
+      "emissionUsesTexture": false
+    },
+    "Naruto_PlushFur_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_PlushFur_Mat.png",
+      "baseColorHex": "#292828",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_Sneaker_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_Sneaker_Mat.png",
+      "baseColorHex": "#1A1818",
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_YellowGaloshes_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_ZAO_YellowGaloshes_Mat.png",
+      "baseColorHex": "#D8B11D",
+      "roughness": 0.38,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_OrangeHarness_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_ZAO_OrangeHarness_Mat.png",
+      "baseColorHex": "#ED6116",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Naruto_Zipper_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Naruto_Zipper_Mat.png",
+      "baseColorHex": "#9BA2AA",
+      "roughness": 0.28,
+      "metallic": 0.85,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Characters/04_UNTR/UNTR.fbx": {
+    "ZAO_ArmbandOrange_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_ZAO_ArmbandOrange_Mat.png",
+      "baseColorHex": "#E85E15",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_Skin_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_Skin_Mat.png",
+      "baseColorHex": "#DDB6A1",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_BootSole_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_BootSole_Mat.png",
+      "baseColorHex": "#17191C",
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_BurgundyBoots_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_BurgundyBoots_Mat.png",
+      "baseColorHex": "#532629",
+      "roughness": 0.44,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_HoodiePrint_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_HoodiePrint_Mat.png",
+      "baseColorHex": "#4C4C5D",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_EyeMat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_EyeMat.png",
+      "baseColorHex": "#EFE8E0",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_Hair_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_Hair_Mat.png",
+      "baseColorHex": "#6A523E",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_NavyHoodie_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_NavyHoodie_Mat.png",
+      "baseColorHex": "#2A3548",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_NavyRib_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_NavyRib_Mat.png",
+      "baseColorHex": "#1D2533",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_QRTag04_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_QRTag04_Mat.png",
+      "baseColorHex": "#C1A690",
+      "roughness": 0.4,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_RedCross_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_RedCross_Mat.png",
+      "baseColorHex": "#A42B30",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_SilverChain_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_SilverChain_Mat.png",
+      "baseColorHex": "#AAB2B9",
+      "roughness": 0.26,
+      "metallic": 0.88,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_TaupeTee_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_TaupeTee_Mat.png",
+      "baseColorHex": "#90867A",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_PouchDark_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_ZAO_PouchDark_Mat.png",
+      "baseColorHex": "#1E2128",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_RawDenim_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_RawDenim_Mat.png",
+      "baseColorHex": "#303B49",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "UNTR_YellowStitch_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_YellowStitch_Mat.png",
+      "baseColorHex": "#BE912D",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_ToolBeltYellow_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/UNTR_ZAO_ToolBeltYellow_Mat.png",
+      "baseColorHex": "#DFB81F",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Characters/05_Eldar/Eldar.fbx": {
+    "Eldar_Badge05_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_Badge05_Mat.png",
+      "baseColorHex": "#E1B398",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Buckle_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_ZAO_Buckle_Mat.png",
+      "baseColorHex": "#7D868F",
+      "roughness": 0.3,
+      "metallic": 0.82,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_BlackPants_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_BlackPants_Mat.png",
+      "baseColorHex": "#1A1B1F",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_Skin_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_Skin_Mat.png",
+      "baseColorHex": "#D3B3A1",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_MA1Bomber_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_MA1Bomber_Mat.png",
+      "baseColorHex": "#1A1C21",
+      "roughness": 0.5,
+      "metallic": 0.06,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_Boots_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_Boots_Mat.png",
+      "baseColorHex": "#171A1E",
+      "roughness": 0.4,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_YellowTrim_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_ZAO_YellowTrim_Mat.png",
+      "baseColorHex": "#D7B01C",
+      "roughness": 0.44,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_CompTee_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_CompTee_Mat.png",
+      "baseColorHex": "#15171A",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_EyeMat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_EyeMat.png",
+      "baseColorHex": "#EFE8E0",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_Hair_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_Hair_Mat.png",
+      "baseColorHex": "#31261F",
+      "roughness": 0.66,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_GreenPatch_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_GreenPatch_Mat.png",
+      "baseColorHex": "#28754A",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_WhiteLogo_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_WhiteLogo_Mat.png",
+      "baseColorHex": "#D7D3CD",
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_PatchR_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_PatchR_Mat.png",
+      "baseColorHex": "#B88F91",
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_RoosterFeather_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_RoosterFeather_Mat.png",
+      "baseColorHex": "#CF4E16",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_KraftCardboard_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_KraftCardboard_Mat.png",
+      "baseColorHex": "#8C7052",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_RoostersBoxTxt_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_RoostersBoxTxt_Mat.png",
+      "baseColorHex": "#A78851",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Eldar_Smiley12_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_Smiley12_Mat.png",
+      "baseColorHex": "#D9CD36",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_Orange_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Eldar_ZAO_Orange_Mat.png",
+      "baseColorHex": "#ED6116",
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Characters/06_Sparta/Sparta.fbx": {
+    "Sparta_Badge06_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_Badge06_Mat.png",
+      "baseColorHex": "#E2B498",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_Skin_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_Skin_Mat.png",
+      "baseColorHex": "#DBB7A6",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_OrangeTrim_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_ZAO_OrangeTrim_Mat.png",
+      "baseColorHex": "#E15B13",
+      "roughness": 0.44,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_CroppedVest_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_ZAO_CroppedVest_Mat.png",
+      "baseColorHex": "#E95F15",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_EyeMat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_EyeMat.png",
+      "baseColorHex": "#EFE8E0",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_Hair_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_Hair_Mat.png",
+      "baseColorHex": "#5C4A3B",
+      "roughness": 0.66,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_GraphiteBoots_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_ZAO_GraphiteBoots_Mat.png",
+      "baseColorHex": "#202329",
+      "roughness": 0.4,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_DarkAcc_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_DarkAcc_Mat.png",
+      "baseColorHex": "#1E2127",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_PlaidShorts_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_PlaidShorts_Mat.png",
+      "baseColorHex": "#72767C",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_SageTee_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_SageTee_Mat.png",
+      "baseColorHex": "#919792",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "Sparta_TeeTag_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_TeeTag_Mat.png",
+      "baseColorHex": "#3C3933",
+      "roughness": 0.76,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "ZAO_VestPouch_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/Sparta_ZAO_VestPouch_Mat.png",
+      "baseColorHex": "#C94F0E",
+      "roughness": 0.64,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Boat/Boat_Kazanka.fbx": {
+    "M_Kazanka_Hull": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_Hull.png",
+      "baseColorHex": "#3D5560",
+      "roughness": 0.52,
+      "metallic": 0.35,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Kazanka_HullInner": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_HullInner.png",
+      "baseColorHex": "#42545A",
+      "roughness": 0.6,
+      "metallic": 0.25,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_ZAO_Orange": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_ZAO_Orange.png",
+      "baseColorHex": "#E65F16",
+      "roughness": 0.45,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Kazanka_Gunwale": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_Gunwale.png",
+      "baseColorHex": "#2B323B",
+      "roughness": 0.68,
+      "metallic": 0.15,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Kazanka_Metal": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_Metal.png",
+      "baseColorHex": "#2D333A",
+      "roughness": 0.45,
+      "metallic": 0.72,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Kazanka_Wood": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_Wood.png",
+      "baseColorHex": "#6F4D34",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Kazanka_Rust": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_Rust.png",
+      "baseColorHex": "#5F2E1C",
+      "roughness": 0.78,
+      "metallic": 0.3,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Kazanka_WoodLight": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Kazanka_WoodLight.png",
+      "baseColorHex": "#9C7551",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Rubber_Dark": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Rubber_Dark.png",
+      "baseColorHex": "#20242B",
+      "roughness": 0.65,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Motor_Veterok": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Motor_Veterok.png",
+      "baseColorHex": "#3C6868",
+      "roughness": 0.48,
+      "metallic": 0.45,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Searchlight_Glow": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Searchlight_Glow.png",
+      "baseColorHex": "#EDE0C3",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#FFAE42",
+      "emissionStrength": 3.5,
+      "emissionUsesTexture": false
+    },
+    "M_Blue_Tape": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_Blue_Tape.png",
+      "baseColorHex": "#164FB3",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_ZAO_Sign": {
+      "textureFile": "Assets/_Project/Art/Textures/Boat_Kazanka_M_ZAO_Sign.png",
+      "baseColorHex": "#C1622F",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Fish/Fish_CatfishLawyer.fbx": {
+    "M_Catfish_Skin": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Catfish_Skin.png",
+      "baseColorHex": "#3D4B37",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Catfish_Belly": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Catfish_Belly.png",
+      "baseColorHex": "#8F8B6F",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Suit_Navy": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Suit_Navy.png",
+      "baseColorHex": "#18253C",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Suit_Lapel": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Suit_Lapel.png",
+      "baseColorHex": "#131E33",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Shirt_White": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Shirt_White.png",
+      "baseColorHex": "#C3C0BB",
+      "roughness": 0.65,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Tie_Red": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Tie_Red.png",
+      "baseColorHex": "#AA1D27",
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Brass": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Brass.png",
+      "baseColorHex": "#AE892B",
+      "roughness": 0.25,
+      "metallic": 0.85,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Badge_Orange": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Badge_Orange.png",
+      "baseColorHex": "#DA5914",
+      "roughness": 0.4,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eye_Yellow": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Eye_Yellow.png",
+      "baseColorHex": "#BCAE65",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Pupil": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Pupil.png",
+      "baseColorHex": "#0B0D12",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eye_Hi": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Eye_Hi.png",
+      "baseColorHex": "#D8D7D5",
+      "roughness": 0.05,
+      "metallic": 0.0,
+      "emissionHex": "#FFFFFF",
+      "emissionStrength": 1.0,
+      "emissionUsesTexture": false
+    },
+    "M_Briefcase_Leather": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_CatfishLawyer_M_Briefcase_Leather.png",
+      "baseColorHex": "#4F2814",
+      "roughness": 0.42,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Fish/Fish_EelWire.fbx": {
+    "M_Eel_Copper": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Eel_Copper.png",
+      "baseColorHex": "#5E311B",
+      "roughness": 0.32,
+      "metallic": 0.72,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eel_Rubber": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Eel_Rubber.png",
+      "baseColorHex": "#1F232B",
+      "roughness": 0.58,
+      "metallic": 0.1,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eel_BlueTape": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Eel_BlueTape.png",
+      "baseColorHex": "#1350B8",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Electric_Cyan": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Electric_Cyan.png",
+      "baseColorHex": "#4FECDC",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#39F0D8",
+      "emissionStrength": 4.2,
+      "emissionUsesTexture": false
+    },
+    "M_Pupil": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Pupil.png",
+      "baseColorHex": "#080A0E",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Plug_Bakelite": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Plug_Bakelite.png",
+      "baseColorHex": "#181B20",
+      "roughness": 0.38,
+      "metallic": 0.05,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Plug_Brass": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_EelWire_M_Plug_Brass.png",
+      "baseColorHex": "#AC842E",
+      "roughness": 0.24,
+      "metallic": 0.88,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Fish/Fish_Fridge.fbx": {
+    "M_Fridge_Teal": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Fridge_Teal.png",
+      "baseColorHex": "#7CA9A2",
+      "roughness": 0.38,
+      "metallic": 0.12,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Fridge_Gasket": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Fridge_Gasket.png",
+      "baseColorHex": "#1F232A",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Fridge_Chrome": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Fridge_Chrome.png",
+      "baseColorHex": "#B2BCC0",
+      "roughness": 0.18,
+      "metallic": 0.88,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Fridge_Rust": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Fridge_Rust.png",
+      "baseColorHex": "#612F1C",
+      "roughness": 0.75,
+      "metallic": 0.35,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eye_Sclera": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Eye_Sclera.png",
+      "baseColorHex": "#CEC9B4",
+      "roughness": 0.22,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eye_Pupil": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Eye_Pupil.png",
+      "baseColorHex": "#0F1116",
+      "roughness": 0.12,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eye_Highlight": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Eye_Highlight.png",
+      "baseColorHex": "#DBDBDA",
+      "roughness": 0.05,
+      "metallic": 0.0,
+      "emissionHex": "#FFFFFF",
+      "emissionStrength": 1.2,
+      "emissionUsesTexture": false
+    },
+    "M_Fridge_FrostGlow": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Fridge_FrostGlow.png",
+      "baseColorHex": "#50E0CE",
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emissionHex": "#39F0D8",
+      "emissionStrength": 2.8,
+      "emissionUsesTexture": false
+    },
+    "M_Fridge_Alu": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_Fridge_M_Fridge_Alu.png",
+      "baseColorHex": "#8A959D",
+      "roughness": 0.34,
+      "metallic": 0.75,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Fish/Fish_SquidTax.fbx": {
+    "M_Squid_Purple": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Squid_Purple.png",
+      "baseColorHex": "#3C1E4E",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Squid_FinMagenta": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Squid_FinMagenta.png",
+      "baseColorHex": "#8C2967",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Tax_Hat": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Tax_Hat.png",
+      "baseColorHex": "#1D212A",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Glasses_Brass": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Glasses_Brass.png",
+      "baseColorHex": "#B89236",
+      "roughness": 0.22,
+      "metallic": 0.88,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Bookkeeper_Visor": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Bookkeeper_Visor.png",
+      "baseColorHex": "#259A70",
+      "roughness": 0.18,
+      "metallic": 0.1,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Squid_Eye": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Squid_Eye.png",
+      "baseColorHex": "#C5A52A",
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Pupil": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Pupil.png",
+      "baseColorHex": "#0A090F",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Eye_Hi": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Eye_Hi.png",
+      "baseColorHex": "#E3E2E0",
+      "roughness": 0.05,
+      "metallic": 0.0,
+      "emissionHex": "#FFFFFF",
+      "emissionStrength": 1.0,
+      "emissionUsesTexture": false
+    },
+    "M_Folder_Yellow": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Folder_Yellow.png",
+      "baseColorHex": "#C7A119",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Paper": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Paper.png",
+      "baseColorHex": "#BEBBB4",
+      "roughness": 0.75,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Folder_Inkasso": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Folder_Inkasso.png",
+      "baseColorHex": "#D7A82A",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Stamp_Wood": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Stamp_Wood.png",
+      "baseColorHex": "#6E492D",
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Stamp_BlueInk": {
+      "textureFile": "Assets/_Project/Art/Textures/Fish_SquidTax_M_Stamp_BlueInk.png",
+      "baseColorHex": "#15429D",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Props/Prop_RoosterBox.fbx": {
+    "M_Cardboard": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RoosterBox_M_Cardboard.png",
+      "baseColorHex": "#99744B",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_RoosterBox_Label": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RoosterBox_M_RoosterBox_Label.png",
+      "baseColorHex": "#916F48",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Box_InteriorDark": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RoosterBox_M_Box_InteriorDark.png",
+      "baseColorHex": "#16110E",
+      "roughness": 0.95,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_PackingTape": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RoosterBox_M_PackingTape.png",
+      "baseColorHex": "#BA9A5C",
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Rooster_Feather": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RoosterBox_M_Rooster_Feather.png",
+      "baseColorHex": "#ED6016",
+      "roughness": 0.48,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Threats/Boss_Gendir01.fbx": {
+    "M_Boss_Skin": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_Skin.png",
+      "baseColorHex": "#233029",
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_Belly": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_Belly.png",
+      "baseColorHex": "#3F3D2F",
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_EyeGlow": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_EyeGlow.png",
+      "baseColorHex": "#F0B12B",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#FFD224",
+      "emissionStrength": 4.5,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_Teeth": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_Teeth.png",
+      "baseColorHex": "#AAA59B",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_Safe": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_Safe.png",
+      "baseColorHex": "#2D3E37",
+      "roughness": 0.52,
+      "metallic": 0.65,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_Brass": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_Brass.png",
+      "baseColorHex": "#C29B3B",
+      "roughness": 0.25,
+      "metallic": 0.88,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_1C_Case": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_1C_Case.png",
+      "baseColorHex": "#A79E83",
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_1C_Screen": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_1C_Screen.png",
+      "baseColorHex": "#3A4B62",
+      "roughness": 0.22,
+      "metallic": 0.0,
+      "emissionHex": "#FFFFFF",
+      "emissionStrength": 1.8,
+      "emissionUsesTexture": true
+    },
+    "M_Boss_Fridge": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_Fridge.png",
+      "baseColorHex": "#6B9790",
+      "roughness": 0.38,
+      "metallic": 0.15,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_CyanGlow": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_CyanGlow.png",
+      "baseColorHex": "#47DCCA",
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "emissionHex": "#39F0D8",
+      "emissionStrength": 3.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_StampWood": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_StampWood.png",
+      "baseColorHex": "#5D3C24",
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Boss_BlueInk": {
+      "textureFile": "Assets/_Project/Art/Textures/Boss_Gendir01_M_Boss_BlueInk.png",
+      "baseColorHex": "#0F327C",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Environment/Prop_DockBridge.fbx": {
+    "M_Dock_Dark": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_DockBridge_M_Dock_Dark.png",
+      "baseColorHex": "#342418",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Dock_Wood": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_DockBridge_M_Dock_Wood.png",
+      "baseColorHex": "#5E412B",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Rope": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_DockBridge_M_Rope.png",
+      "baseColorHex": "#9F8559",
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Props/Prop_FishingRod.fbx": {
+    "M_Rod_Cork": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FishingRod_M_Rod_Cork.png",
+      "baseColorHex": "#835F3A",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Reel_Metal": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FishingRod_M_Reel_Metal.png",
+      "baseColorHex": "#5D6871",
+      "roughness": 0.28,
+      "metallic": 0.85,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Rod_Fiberglass": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FishingRod_M_Rod_Fiberglass.png",
+      "baseColorHex": "#283630",
+      "roughness": 0.35,
+      "metallic": 0.15,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Rod_TipOrange": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FishingRod_M_Rod_TipOrange.png",
+      "baseColorHex": "#C44B10",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Float_Red": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FishingRod_M_Float_Red.png",
+      "baseColorHex": "#8F1820",
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Float_White": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FishingRod_M_Float_White.png",
+      "baseColorHex": "#B5B1A9",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Environment/Prop_FloodedGarage.fbx": {
+    "M_Garage_Metal": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FloodedGarage_M_Garage_Metal.png",
+      "baseColorHex": "#4E5D5F",
+      "roughness": 0.58,
+      "metallic": 0.48,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Garage_Inside": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FloodedGarage_M_Garage_Inside.png",
+      "baseColorHex": "#16191D",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Garage_Rust": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FloodedGarage_M_Garage_Rust.png",
+      "baseColorHex": "#884429",
+      "roughness": 0.78,
+      "metallic": 0.35,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Garage_Stripe": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_FloodedGarage_M_Garage_Stripe.png",
+      "baseColorHex": "#EB6117",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Environment/Prop_RustyBarge.fbx": {
+    "M_Barge_Rust": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RustyBarge_M_Barge_Rust.png",
+      "baseColorHex": "#542717",
+      "roughness": 0.78,
+      "metallic": 0.45,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Barge_Steel": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RustyBarge_M_Barge_Steel.png",
+      "baseColorHex": "#2B3238",
+      "roughness": 0.58,
+      "metallic": 0.62,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Safe_Green": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RustyBarge_M_Safe_Green.png",
+      "baseColorHex": "#32463D",
+      "roughness": 0.48,
+      "metallic": 0.55,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Brass": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RustyBarge_M_Brass.png",
+      "baseColorHex": "#B58F2E",
+      "roughness": 0.25,
+      "metallic": 0.85,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Folder_Yellow": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RustyBarge_M_Folder_Yellow.png",
+      "baseColorHex": "#B59315",
+      "roughness": 0.62,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Beacon_Glow": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_RustyBarge_M_Beacon_Glow.png",
+      "baseColorHex": "#FAEDCC",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#FFAE42",
+      "emissionStrength": 3.5,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Environment/Prop_SwampTreeAndReeds.fbx": {
+    "M_Swamp_Bark": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_SwampTreeAndReeds_M_Swamp_Bark.png",
+      "baseColorHex": "#4C3C2F",
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Swamp_Moss": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_SwampTreeAndReeds_M_Swamp_Moss.png",
+      "baseColorHex": "#4A6544",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Reed_Green": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_SwampTreeAndReeds_M_Reed_Green.png",
+      "baseColorHex": "#536536",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Cattail_Brown": {
+      "textureFile": "Assets/_Project/Art/Textures/Prop_SwampTreeAndReeds_M_Cattail_Brown.png",
+      "baseColorHex": "#4F2B19",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Threats/Threat_AbyssTentacle.fbx": {
+    "M_Tentacle_Emerald": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AbyssTentacle_M_Tentacle_Emerald.png",
+      "baseColorHex": "#153F39",
+      "roughness": 0.26,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Tentacle_Sucker": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AbyssTentacle_M_Tentacle_Sucker.png",
+      "baseColorHex": "#A4316B",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Tentacle_BioGlow": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AbyssTentacle_M_Tentacle_BioGlow.png",
+      "baseColorHex": "#33DAC4",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#39F0D8",
+      "emissionStrength": 4.2,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Threats/Threat_AccountantLeech.fbx": {
+    "M_Leech_Skin": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Leech_Skin.png",
+      "baseColorHex": "#3D4939",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Leech_Stripe": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Leech_Stripe.png",
+      "baseColorHex": "#293427",
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Leech_Sucker": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Leech_Sucker.png",
+      "baseColorHex": "#773242",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Leech_Eye": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Leech_Eye.png",
+      "baseColorHex": "#090A0D",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Glasses_Brass": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Glasses_Brass.png",
+      "baseColorHex": "#A8832D",
+      "roughness": 0.22,
+      "metallic": 0.88,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Abacus_Wood": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Abacus_Wood.png",
+      "baseColorHex": "#603E26",
+      "roughness": 0.65,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Bead_Red": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Bead_Red.png",
+      "baseColorHex": "#981922",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Bead_Cream": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_AccountantLeech_M_Bead_Cream.png",
+      "baseColorHex": "#BDB8AD",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Threats/Threat_FishInspector.fbx": {
+    "M_Ghost_Boat": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Ghost_Boat.png",
+      "baseColorHex": "#1B4953",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emissionHex": "#26A8B8",
+      "emissionStrength": 0.45,
+      "emissionUsesTexture": false
+    },
+    "M_Ghost_Cyan": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Ghost_Cyan.png",
+      "baseColorHex": "#39BEBE",
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "emissionHex": "#39F0D8",
+      "emissionStrength": 1.1,
+      "emissionUsesTexture": false
+    },
+    "M_Ghost_Eyes": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Ghost_Eyes.png",
+      "baseColorHex": "#E0E0E0",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissionHex": "#FFFFFF",
+      "emissionStrength": 4.5,
+      "emissionUsesTexture": false
+    },
+    "M_Inspector_Cap": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Inspector_Cap.png",
+      "baseColorHex": "#1C2738",
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Baton_Dark": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Baton_Dark.png",
+      "baseColorHex": "#20242A",
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Siren_Blue": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Siren_Blue.png",
+      "baseColorHex": "#2081F4",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#2288FF",
+      "emissionStrength": 5.0,
+      "emissionUsesTexture": false
+    },
+    "M_Siren_Red": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Siren_Red.png",
+      "baseColorHex": "#F42B36",
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "emissionHex": "#FF2E3A",
+      "emissionStrength": 5.0,
+      "emissionUsesTexture": false
+    },
+    "M_Baton_White": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_FishInspector_M_Baton_White.png",
+      "baseColorHex": "#E8E5DF",
+      "roughness": 0.4,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Threats/Threat_ReedWhisperer.fbx": {
+    "M_Whisper_Hollow": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_ReedWhisperer_M_Whisper_Hollow.png",
+      "baseColorHex": "#111611",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Whisper_Reed": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_ReedWhisperer_M_Whisper_Reed.png",
+      "baseColorHex": "#324025",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Whisper_Cat": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_ReedWhisperer_M_Whisper_Cat.png",
+      "baseColorHex": "#58311D",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    },
+    "M_Whisper_Eye": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_ReedWhisperer_M_Whisper_Eye.png",
+      "baseColorHex": "#33DDC6",
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "emissionHex": "#39F0D8",
+      "emissionStrength": 5.0,
+      "emissionUsesTexture": false
+    },
+    "M_Whisper_Horn": {
+      "textureFile": "Assets/_Project/Art/Textures/Threat_ReedWhisperer_M_Whisper_Horn.png",
+      "baseColorHex": "#79674F",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  },
+  "Assets/_Project/Art/Characters/FP_Arms/FP_Arms.fbx": {
+    "FP_Arms_Mat": {
+      "textureFile": "Assets/_Project/Art/Textures/FP_Arms_Albedo.png",
+      "baseColorHex": "#BB6441",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emissionHex": "#000000",
+      "emissionStrength": 0.0,
+      "emissionUsesTexture": false
+    }
+  }
+}

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f4b67b40e8d3b743a0b37ceb2ee8595, type: 3}
+  m_Name: ThreatConfig
+  m_EditorClassIdentifier: 
+  globalEncounterCooldownSeconds: 35
+  telegraphAudioVolume: 0.9
+  threats:
+  - threatId: fish_inspector
+    displayName: "\u0420\u044B\u0431\u043D\u0430\u0434\u0437\u043E\u0440-\u0424\u0430\u043D\u0442\u043E\u043C"
+    telegraphDuration: 1.5
+    detectionRadius: 22
+    attackRange: 3.2
+    patrolSpeed: 3.4
+    chaseSpeed: 5.6
+    attackDamage: 25
+    stunCounterplayDuration: 5
+    respawnCooldownSeconds: 22
+    telegraphGlowColor: {r: 0.2, g: 0.65, b: 1, a: 1}
+  - threatId: reed_whisperer
+    displayName: "\u041A\u0430\u043C\u044B\u0448\u043E\u0432\u044B\u0439 \u0428\u0435\u043F\u0442\u0443\u043D"
+    telegraphDuration: 1.6
+    detectionRadius: 24
+    attackRange: 2.8
+    patrolSpeed: 3
+    chaseSpeed: 6.2
+    attackDamage: 32
+    stunCounterplayDuration: 5.5
+    respawnCooldownSeconds: 26
+    telegraphGlowColor: {r: 0.55, g: 0.95, b: 0.35, a: 1}
+  - threatId: accountant_leech
+    displayName: "\u041F\u0438\u044F\u0432\u043A\u0430-\u0411\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440"
+    telegraphDuration: 1.2
+    detectionRadius: 18
+    attackRange: 2.5
+    patrolSpeed: 2.8
+    chaseSpeed: 4.9
+    attackDamage: 18
+    stunCounterplayDuration: 4.5
+    respawnCooldownSeconds: 20
+    telegraphGlowColor: {r: 0.95, g: 0.72, b: 0.15, a: 1}
+  - threatId: abyss_puller
+    displayName: "\u0422\u044F\u0433\u0443\u043D \u0438\u0437 \u042F\u043C\u044B"
+    telegraphDuration: 1.8
+    detectionRadius: 26
+    attackRange: 4.2
+    patrolSpeed: 3.2
+    chaseSpeed: 5.8
+    attackDamage: 38
+    stunCounterplayDuration: 6
+    respawnCooldownSeconds: 30
+    telegraphGlowColor: {r: 0.85, g: 0.25, b: 0.45, a: 1}
+  - threatId: boss_gendir_01
+    displayName: "\u041C\u0435\u0433\u0430-\u0421\u043E\u043C \xAB\u0413\u0435\u043D\u0434\u0438\u0440-01\xBB"
+    telegraphDuration: 2.2
+    detectionRadius: 42
+    attackRange: 6.5
+    patrolSpeed: 4
+    chaseSpeed: 7.2
+    attackDamage: 48
+    stunCounterplayDuration: 7
+    respawnCooldownSeconds: 45
+    telegraphGlowColor: {r: 1, g: 0.22, b: 0.12, a: 1}

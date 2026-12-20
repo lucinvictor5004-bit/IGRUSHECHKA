@@ -3,9 +3,39 @@ guid: ec00739773845bb49b0a31297686313d
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Float_Red
+    second: {fileID: 2100000, guid: ef808e63c5c2b0a43b93c7464a29fe82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Float_White
+    second: {fileID: 2100000, guid: eb8b75dd10332d947a5d67b57eb21b59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Reel_Metal
+    second: {fileID: 2100000, guid: 61ec6a8f2866c7c418a31bd6e6383874, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rod_Cork
+    second: {fileID: 2100000, guid: 40358ab921b39354aa1e072bfc021c8d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rod_Fiberglass
+    second: {fileID: 2100000, guid: 0c946c603daf9e941bb44350674f8442, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rod_TipOrange
+    second: {fileID: 2100000, guid: 46f3be9df8969d44ba83354dc0381623, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

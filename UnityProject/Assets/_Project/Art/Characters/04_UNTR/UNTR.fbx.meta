@@ -3,9 +3,94 @@ guid: d5954efce7e953f47b35b137f1a15228
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_BootSole_Mat
+    second: {fileID: 2100000, guid: 9107eab7712922442923385fd561fd36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_BurgundyBoots_Mat
+    second: {fileID: 2100000, guid: 48b7fae4bb30b7d4a90ddb2b8adae21d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_EyeMat
+    second: {fileID: 2100000, guid: afb7d09f13455e74584d2f1ee0e85101, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_Hair_Mat
+    second: {fileID: 2100000, guid: 0d916756371f0ec44acc47f5d9b360d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_HoodiePrint_Mat
+    second: {fileID: 2100000, guid: 5adfeb1f78b191047a44d6d127250d26, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_NavyHoodie_Mat
+    second: {fileID: 2100000, guid: 0cb58264e96965d418631ee72e7f9f83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_NavyRib_Mat
+    second: {fileID: 2100000, guid: 5833b8e942677f44fa55252ed1d41042, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_QRTag04_Mat
+    second: {fileID: 2100000, guid: e723eb55f44ff7c4baa796dd6b88b329, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_RawDenim_Mat
+    second: {fileID: 2100000, guid: 2e1c1a6e9e7dda540ab98d682539e828, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_RedCross_Mat
+    second: {fileID: 2100000, guid: 2bf508365c2572145a201152d6caa2e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_SilverChain_Mat
+    second: {fileID: 2100000, guid: 1f34553ce19c7c14a9bc8d183bb2a150, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_Skin_Mat
+    second: {fileID: 2100000, guid: b10490fbced1f97499165c34b47430c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_TaupeTee_Mat
+    second: {fileID: 2100000, guid: 33d5bcf2b1e6e8e4cb6f5f1893c05786, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UNTR_YellowStitch_Mat
+    second: {fileID: 2100000, guid: 53a6415b8c1719b40ad443ca3949ae1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_ArmbandOrange_Mat
+    second: {fileID: 2100000, guid: 04043692a6a4db345ab2c57baa294f25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_PouchDark_Mat
+    second: {fileID: 2100000, guid: cab099ffdbc03b7439ece11ddf40232c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_ToolBeltYellow_Mat
+    second: {fileID: 2100000, guid: 52daf15239c107e49b3d9f7cc3b658cf, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

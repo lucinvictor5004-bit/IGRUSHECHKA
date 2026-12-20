@@ -2,6 +2,7 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ZaoLastCatch.Core;
 using ZaoLastCatch.Player;
 
 namespace ZaoLastCatch.Boat
@@ -15,6 +16,9 @@ namespace ZaoLastCatch.Boat
     public class BoatHelmController : NetworkBehaviour, IInteractable
     {
         public const ulong NoPilotClientId = ulong.MaxValue;
+
+        [Header("Configuration (SO)")]
+        [SerializeField] private BoatConfigSO boatConfig;
 
         [Header("References")]
         [SerializeField] private BoatBuoyancyController buoyancyController;
@@ -80,6 +84,19 @@ namespace ZaoLastCatch.Boat
 
         private void Awake()
         {
+            if (boatConfig != null)
+            {
+                motorForwardForce = boatConfig.motorForwardForce;
+                motorReverseForce = boatConfig.motorReverseForce;
+                motorMaxSpeed = boatConfig.motorMaxSpeed;
+                rudderTorque = boatConfig.rudderTorque;
+                stallImpactSpeed = boatConfig.stallImpactSpeed;
+                starterPullsRequired = boatConfig.starterPullsRequired;
+                oarForwardImpulse = boatConfig.oarForwardImpulse;
+                oarYawTorqueImpulse = boatConfig.oarYawTorqueImpulse;
+                oarStrokeCooldown = boatConfig.oarStrokeCooldown;
+            }
+
             if (buoyancyController == null)
             {
                 buoyancyController = GetComponentInParent<BoatBuoyancyController>();

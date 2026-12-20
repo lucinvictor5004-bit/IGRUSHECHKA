@@ -3,9 +3,29 @@ guid: 1a3bc2ac8eca8ff46ab7dba59955698e
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cattail_Brown
+    second: {fileID: 2100000, guid: 0ef497826d3259741857b86722c094a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Reed_Green
+    second: {fileID: 2100000, guid: ad34853d59521d04e9ccd9cb4dc65504, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Swamp_Bark
+    second: {fileID: 2100000, guid: acc6c661152b6c44ea62ebe555387bbf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Swamp_Moss
+    second: {fileID: 2100000, guid: a2c5727b119a3bd49bd40d9505831cd8, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

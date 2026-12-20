@@ -3,9 +3,34 @@ guid: a5adc05c80931b645a7c5692e68fcdf0
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Box_InteriorDark
+    second: {fileID: 2100000, guid: 63096880a3dad1743a65146c2b5645d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cardboard
+    second: {fileID: 2100000, guid: ef24682bceec865429ad52c64806aebc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PackingTape
+    second: {fileID: 2100000, guid: da28e9ffe2b8f9349ab588483fab66aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_RoosterBox_Label
+    second: {fileID: 2100000, guid: 33b5365c0ae306a4b8753cfcf39ae8ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rooster_Feather
+    second: {fileID: 2100000, guid: eaabbf31764d9ef46bf9a21a8c6d6b36, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

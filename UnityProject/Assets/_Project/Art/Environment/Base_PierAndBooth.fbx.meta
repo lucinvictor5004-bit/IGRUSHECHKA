@@ -3,9 +3,79 @@ guid: d4c3b01941b08284a9620d219afda352
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Booth_Sign
+    second: {fileID: 2100000, guid: 9c1eb5b0e7ef62c4ab479444d10594e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Booth_Teal
+    second: {fileID: 2100000, guid: 0a362de78f5183d459c43455f366d87c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Booth_Window
+    second: {fileID: 2100000, guid: 2cb07c5c3eabf8b4d91e760261c977bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Gate_Sign
+    second: {fileID: 2100000, guid: 7bf2aae53541f4c41a8437635bf9da1c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Graphite
+    second: {fileID: 2100000, guid: a9e9f3980654dc64fa603e0e54c88253, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hazard_Stripes
+    second: {fileID: 2100000, guid: 95e6997a0d30f304e986a279ed097d89, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lever_Red
+    second: {fileID: 2100000, guid: 6545c5638c8e526499aa14c4d961e707, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pier_Wood
+    second: {fileID: 2100000, guid: 10a265fb10c276c4d8e6e49528c4aaf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pier_WoodDark
+    second: {fileID: 2100000, guid: 16b294e75e4d644488ca942187dc7f05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rust_Steel
+    second: {fileID: 2100000, guid: c8e2e362b1c95b24faad9a5d26456af3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Scale_Display
+    second: {fileID: 2100000, guid: 4b0fbad002f8e924f9969359e85c794f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Warm_Lamp
+    second: {fileID: 2100000, guid: 4e632659691d94f4fa5e5beba65f348a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_ZAO_Orange
+    second: {fileID: 2100000, guid: ca8588b80d704ab4a9eebe5b4dff3bab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_ZAO_Yellow
+    second: {fileID: 2100000, guid: c5d3fad6245985f46818a83df3a2543e, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

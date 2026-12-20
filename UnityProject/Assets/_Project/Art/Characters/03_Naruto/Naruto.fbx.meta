@@ -3,9 +3,79 @@ guid: cb06fd3d3f3eebe4d8a57f3553bf5c91
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_Badge03_Mat
+    second: {fileID: 2100000, guid: 302bd81fdc2c9504992f10b95a5176ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_EspressoPants_Mat
+    second: {fileID: 2100000, guid: 8ace94fe4c8d6f246936dad45c4998f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_EyeMat
+    second: {fileID: 2100000, guid: a2c5d8d1d240cae4fbfacfd3ea8223f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_Hair_Mat
+    second: {fileID: 2100000, guid: b968f7e948764cd40a3cb4ebf6ad3818, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_HoodieRib_Mat
+    second: {fileID: 2100000, guid: 6582b5da409ce1b448a8d26bf5e4fec8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_LanternBody_Mat
+    second: {fileID: 2100000, guid: d65094c868e47be4aab91d53e39ab28d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_LanternGlow_Mat
+    second: {fileID: 2100000, guid: fbe6e518e97c4c3448b20a1ad9f63cdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_PlushFur_Mat
+    second: {fileID: 2100000, guid: 227b571ae47ee6f4a8a3d907d5357cd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_Skin_Mat
+    second: {fileID: 2100000, guid: f5c9322e14ed8ac479160728fa6f1ca8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_Sneaker_Mat
+    second: {fileID: 2100000, guid: 9bd440b7b7148bc47b23b44c7b4d5a8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Naruto_Zipper_Mat
+    second: {fileID: 2100000, guid: 1c7115cd795a7c9479aa46964f9b18a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_ArmbandYellow_Mat
+    second: {fileID: 2100000, guid: 0b677eda903518644b9817d5bcbc9392, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_OrangeHarness_Mat
+    second: {fileID: 2100000, guid: f323852a53285714986812d812a7c6e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_YellowGaloshes_Mat
+    second: {fileID: 2100000, guid: d1aebcd3733e9f443901f6bfb76e54d7, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

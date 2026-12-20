@@ -3,9 +3,39 @@ guid: 4c2085d8ef8af3a4caa150a6ae5a1aa7
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Barge_Rust
+    second: {fileID: 2100000, guid: f430ca376ddee7b4dac009ee92bd2385, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Barge_Steel
+    second: {fileID: 2100000, guid: 42f16581842e23d49974c8b86ca0d034, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Beacon_Glow
+    second: {fileID: 2100000, guid: 7cbd25219a6354749aaed9c22a876751, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Brass
+    second: {fileID: 2100000, guid: 2f883ebc055c10845b30f413bfc6dafc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Folder_Yellow
+    second: {fileID: 2100000, guid: dd5b237a157c20c4595d413d181420bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Safe_Green
+    second: {fileID: 2100000, guid: a4f52ac769790184eae128ff5dd5e93c, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

@@ -3,9 +3,24 @@ guid: 3890e12a5eda1264fb8ccb2b428d617d
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Dock_Dark
+    second: {fileID: 2100000, guid: d40afb419bc6b11458e34b9356638c00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Dock_Wood
+    second: {fileID: 2100000, guid: 840bcd5893e3f1c4f8d99fa6cbfd9ae3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rope
+    second: {fileID: 2100000, guid: ff4bedde40a76254dbf242f3034b15ce, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

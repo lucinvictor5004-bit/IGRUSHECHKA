@@ -3,9 +3,54 @@ guid: c5d9d6965cf37214d98f9b9e09922290
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eye_Highlight
+    second: {fileID: 2100000, guid: 35c2991d9f346ae48add3ba0b26bd374, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eye_Pupil
+    second: {fileID: 2100000, guid: 69cc87d61d3f1194b9b31b583c4b997b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eye_Sclera
+    second: {fileID: 2100000, guid: 6fa413dd9f91f9f4cb0c4289b2d89591, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fridge_Alu
+    second: {fileID: 2100000, guid: 33ea82bfeac58ce448b2057dd73a09f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fridge_Chrome
+    second: {fileID: 2100000, guid: 681680f1e6029ab449a0907e2b945c35, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fridge_FrostGlow
+    second: {fileID: 2100000, guid: 8ed1ea4e9b5e040469216403bfe32757, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fridge_Gasket
+    second: {fileID: 2100000, guid: a4b577c32bc455f45b99456d06f40c0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fridge_Rust
+    second: {fileID: 2100000, guid: 400af0dfc7ec10449979d8b8312f9474, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fridge_Teal
+    second: {fileID: 2100000, guid: be59442bedadfe640a1a449aa5dd7fad, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

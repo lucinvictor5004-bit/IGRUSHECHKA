@@ -3,9 +3,34 @@ guid: 80c8b6c304c502b4f946a1c58efde1ca
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Whisper_Cat
+    second: {fileID: 2100000, guid: b5accd2026c308447a1c17992fe8f462, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Whisper_Eye
+    second: {fileID: 2100000, guid: cd0a38429487e8444826db04192dd320, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Whisper_Hollow
+    second: {fileID: 2100000, guid: ee5253142cdbe724781f3fb011a1dd99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Whisper_Horn
+    second: {fileID: 2100000, guid: 6147d12bd1e63e541b9bbd60cfbcfdd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Whisper_Reed
+    second: {fileID: 2100000, guid: 372484bd93f0376469236f65ab89205d, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

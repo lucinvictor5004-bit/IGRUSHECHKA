@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1622b616db2ca8441ad2b3b4036fd542, type: 3}
+  m_Name: EconomyConfig
+  m_EditorClassIdentifier: 
+  baseQuotasPerShift: fa000000f401000084030000aa05000098080000
+  shiftDurationSeconds: 780
+  briefingDurationSeconds: 15
+  sirenWarningSeconds: 60
+  evaluationPauseSeconds: 5
+  dayPhaseRatio: 0.5
+  duskPhaseRatio: 0.23
+  nightPhaseRatio: 0.27
+  quotaMultipliersByPlayers:
+  - 0.6
+  - 0.8
+  - 1
+  - 1
+  - 1.15
+  - 1.3
+  threatCountMultipliersByPlayers:
+  - 0.65
+  - 0.85
+  - 1
+  - 1.1
+  - 1.25
+  - 1.4
+  rewardMultipliersByPlayers:
+  - 1.15
+  - 1.05
+  - 1
+  - 1
+  - 1.08
+  - 1.15
+  baseShiftCompletionBonus: 60
+  bonusPerShiftStep: 35
+  failureBonusDeductionFraction: 0.25
+  funnyReprimandTitles:
+  - "\u0428\u0442\u0440\u0430\u0444-\u0432\u044B\u0433\u043E\u0432\u043E\u0440 \u043E\u0442
+    \u0413\u0435\u043D\u0434\u0438\u0440\u0430 (-25% \u043F\u0440\u0435\u043C\u0438\u0438)"
+  - "\u0412\u044B\u0433\u043E\u0432\u043E\u0440 \u0441 \u0437\u0430\u043D\u0435\u0441\u0435\u043D\u0438\u0435\u043C
+    \u0432 \u043C\u043E\u043A\u0440\u043E\u0435 \u0434\u0435\u043B\u043E (-25% \u043F\u0440\u0435\u043C\u0438\u0438)"
+  - "\u041B\u0438\u0448\u0435\u043D\u0438\u0435 \u0442\u0430\u043B\u043E\u043D\u043E\u0432
+    \u043D\u0430 \u043A\u0438\u043F\u044F\u0442\u043E\u043A \u0438 \u0434\u043E\u0448\u0438\u0440\u0430\u043A
+    (-25% \u043F\u0440\u0435\u043C\u0438\u0438)"
+  - "\u041F\u043E\u043D\u0438\u0436\u0435\u043D\u0438\u0435 \u0434\u043E \u043C\u043B\u0430\u0434\u0448\u0435\u0433\u043E
+    \u0447\u0435\u0440\u043F\u0430\u043B\u044C\u0449\u0438\u043A\u0430 (-25% \u043F\u0440\u0435\u043C\u0438\u0438)"
+  - "\u0412\u043D\u0435\u043F\u043B\u0430\u043D\u043E\u0432\u0430\u044F \u0438\u043D\u0432\u0435\u043D\u0442\u0430\u0440\u0438\u0437\u0430\u0446\u0438\u044F
+    \u0441\u0430\u043F\u043E\u0433 (-25% \u043F\u0440\u0435\u043C\u0438\u0438)"
+  firstCatchRookieBiteRange: {x: 8, y: 15}

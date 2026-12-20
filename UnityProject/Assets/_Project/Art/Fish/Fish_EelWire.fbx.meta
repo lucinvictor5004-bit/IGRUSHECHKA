@@ -3,9 +3,44 @@ guid: adb69f53d16dc804a93a51708f7c6fe3
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eel_BlueTape
+    second: {fileID: 2100000, guid: 648404667ba46bd43bae1ab574eb3133, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eel_Copper
+    second: {fileID: 2100000, guid: 6bb33aff5ec5fa04db684a62e9b7c91b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eel_Rubber
+    second: {fileID: 2100000, guid: 5def3b994816fe4438fe989e06d55227, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Electric_Cyan
+    second: {fileID: 2100000, guid: a755ad14d9aa48c4785d0640d7e5b921, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Plug_Bakelite
+    second: {fileID: 2100000, guid: 8e9da5a5aff611c4baa9b99ddc5a5c88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Plug_Brass
+    second: {fileID: 2100000, guid: 6bfad4d6cfeb7e34c8455c7033b9cc34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pupil
+    second: {fileID: 2100000, guid: 658de98e5779b0640b20b83dc2ae2007, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

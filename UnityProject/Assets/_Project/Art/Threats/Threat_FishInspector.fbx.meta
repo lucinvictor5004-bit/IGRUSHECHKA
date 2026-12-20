@@ -3,9 +3,49 @@ guid: 13757b293042541418fcd9c2bed6b3b5
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Baton_Dark
+    second: {fileID: 2100000, guid: c3efec98841ab9248b38c111bfd3f05e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Baton_White
+    second: {fileID: 2100000, guid: 8f35bac9b153e0041aefcd9eaeb716b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ghost_Boat
+    second: {fileID: 2100000, guid: 7fbe5c6ec0020054f8fc59380c4f68e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ghost_Cyan
+    second: {fileID: 2100000, guid: ef7d2740aafccfb4c899761e5a40397c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ghost_Eyes
+    second: {fileID: 2100000, guid: de3c194e5a51e884b8ce3351120740bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Inspector_Cap
+    second: {fileID: 2100000, guid: da3753b7b61fd2c4aa255206ec4eafd6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Siren_Blue
+    second: {fileID: 2100000, guid: 033f65d5f0776524689f0a2404759161, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Siren_Red
+    second: {fileID: 2100000, guid: 6357bb832b40dc948b31d742401090d8, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

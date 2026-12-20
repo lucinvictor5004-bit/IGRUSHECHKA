@@ -3,9 +3,29 @@ guid: 045fbf90165f33b48bf9eb6e1f5b93b9
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Garage_Inside
+    second: {fileID: 2100000, guid: bda158fb701fd3544aca545ecd1d1e22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Garage_Metal
+    second: {fileID: 2100000, guid: 773f6388743244e4192d556f3427215e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Garage_Rust
+    second: {fileID: 2100000, guid: 6bf8651883bf1aa4dbb7422aba42cb00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Garage_Stripe
+    second: {fileID: 2100000, guid: 5abbe8ea5ce41b049bec45c17567732b, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

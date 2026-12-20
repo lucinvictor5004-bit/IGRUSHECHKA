@@ -3,9 +3,74 @@ guid: 6dd9fc81b920b174a8a5e52b298752df
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Bookkeeper_Visor
+    second: {fileID: 2100000, guid: 335be15cb47e7f04c99f6e45811f9cf2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eye_Hi
+    second: {fileID: 2100000, guid: 040a819ea419d55489e359a09fe51803, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Folder_Inkasso
+    second: {fileID: 2100000, guid: 395b5490378eaf44fbc04a6383eb8bd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Folder_Yellow
+    second: {fileID: 2100000, guid: a45ba7af908b20b41912226260348eef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Glasses_Brass
+    second: {fileID: 2100000, guid: 4297c11353e5c3e46894ddc5f6f07f29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Paper
+    second: {fileID: 2100000, guid: 0184660370f357446bc76c1e6745a874, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pupil
+    second: {fileID: 2100000, guid: 8806ecb398b230e4e902f9759b025b52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Squid_Eye
+    second: {fileID: 2100000, guid: 4d1ad8ebb0c1c314bb8d7ceb39a141ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Squid_FinMagenta
+    second: {fileID: 2100000, guid: 404f65706c3f05147ac11eae054f1313, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Squid_Purple
+    second: {fileID: 2100000, guid: e99e44fe4d1ad8048b107a80f8760dd3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Stamp_BlueInk
+    second: {fileID: 2100000, guid: a28ef116bce3b7245a19774bf081a4b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Stamp_Wood
+    second: {fileID: 2100000, guid: 4a1cdf02c2cbbd244a9cd366d80fb4f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Tax_Hat
+    second: {fileID: 2100000, guid: abaf9e03f4ad47645b007ebcf03254f6, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

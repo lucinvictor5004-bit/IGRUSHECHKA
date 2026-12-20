@@ -3,9 +3,69 @@ guid: 723479edcfdd6084eb55700c37ac4a25
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Badge_Orange
+    second: {fileID: 2100000, guid: 5928c5fa7816849469f2ed6acca3f2c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Brass
+    second: {fileID: 2100000, guid: 9a8327d1010c3f84aaa413c828ccd195, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Briefcase_Leather
+    second: {fileID: 2100000, guid: 4beae658b7e04eb4fbbbcfff6ae9928a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Catfish_Belly
+    second: {fileID: 2100000, guid: 418ffe0b5b83ac048a78b2fe2d10fabc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Catfish_Skin
+    second: {fileID: 2100000, guid: 780bea88e56aeef4c8a824e8de2ab06e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eye_Hi
+    second: {fileID: 2100000, guid: b8afe7ed81e3a36489b5b6ac1be9cb3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eye_Yellow
+    second: {fileID: 2100000, guid: 8e330f32aa59f294c9f2770210cd2030, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pupil
+    second: {fileID: 2100000, guid: 1209b43b783eed24aa8da78839e90a70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Shirt_White
+    second: {fileID: 2100000, guid: 2f81e36c04aab0045ba41bbff28bc327, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Suit_Lapel
+    second: {fileID: 2100000, guid: 072c16c20f11fe64b890ecf324ec92cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Suit_Navy
+    second: {fileID: 2100000, guid: 15a177147b6d9144c9c35467e4d8e571, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Tie_Red
+    second: {fileID: 2100000, guid: 9ad9d63a5ef3c9d49a3fecaa5a3bde77, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

@@ -2,7 +2,9 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
+using ZaoLastCatch.Audio;
 using ZaoLastCatch.Boat;
+using ZaoLastCatch.Core;
 using ZaoLastCatch.Player;
 
 namespace ZaoLastCatch.Creatures
@@ -22,6 +24,10 @@ namespace ZaoLastCatch.Creatures
     /// </summary>
     public abstract class ThreatBaseAI : NetworkBehaviour
     {
+        [Header("Configuration (SO)")]
+        [SerializeField] protected ThreatConfigSO threatConfig;
+        [SerializeField] protected string threatId = "fish_inspector";
+
         [Header("Base Threat Movement")]
         [SerializeField] protected bool isWaterCreature;
         [SerializeField] protected float patrolSpeed = 3.2f;
@@ -48,11 +54,37 @@ namespace ZaoLastCatch.Creatures
         protected Transform CurrentTarget;
         protected float StateTimer;
 
+        protected float ConfiguredAttackDamage = 25f;
+
         protected virtual void Awake()
         {
+            ApplyThreatConfig();
             Agent = GetComponent<NavMeshAgent>();
             HomePosition = transform.position;
             PickNewPatrolPoint();
+        }
+
+        /// <summary>
+        /// Applies centralized ThreatConfigSO parameters when assigned (zero magic numbers).
+        /// </summary>
+        protected void ApplyThreatConfig()
+        {
+            if (threatConfig == null || string.IsNullOrEmpty(threatId))
+            {
+                return;
+            }
+
+            if (threatConfig.TryGetEntry(threatId, out ThreatTuningEntry entry))
+            {
+                telegraphDuration = entry.telegraphDuration;
+                detectionRange = entry.detectionRadius;
+                attackRange = entry.attackRange;
+                patrolSpeed = entry.patrolSpeed;
+                chaseSpeed = entry.chaseSpeed;
+                counteredDuration = entry.stunCounterplayDuration;
+                cooldownDuration = entry.respawnCooldownSeconds;
+                ConfiguredAttackDamage = entry.attackDamage;
+            }
         }
 
         public override void OnNetworkSpawn()
@@ -248,6 +280,12 @@ namespace ZaoLastCatch.Creatures
 
         private void HandleStateChanged(ThreatState previousValue, ThreatState newValue)
         {
+            if (newValue == ThreatState.Telegraph && AudioManager.Instance != null)
+            {
+                float vol = threatConfig != null ? threatConfig.telegraphAudioVolume : 0.9f;
+                AudioManager.Instance.PlaySfx(SfxId.BoatCreak, transform.position, vol);
+            }
+
             OnThreatStateChanged?.Invoke(newValue);
         }
     }

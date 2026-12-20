@@ -29,6 +29,19 @@ namespace ZaoLastCatch.Core
         RoosterEasterEgg = 4
     }
 
+    /// <summary>
+    /// Distinct reeling fight behavior pattern so each species feels unique on the line.
+    /// </summary>
+    public enum FishFightPattern
+    {
+        Steady = 0,
+        Dasher = 1,
+        Diver = 2,
+        ZigZag = 3,
+        HeavyCoop = 4,
+        ElectricPulse = 5
+    }
+
     public enum FishingZoneId
     {
         Pier = 0,
@@ -73,13 +86,21 @@ namespace ZaoLastCatch.Core
         public int basePriceRubles = 15;
 
         [Header("Fishing Fight Parameters")]
+        [Tooltip("Reeling behavior pattern that governs thrash rhythm and counter-pull feel.")]
+        public FishFightPattern fightPattern = FishFightPattern.Steady;
         [Tooltip("Pull resistance force during thrashing (higher = harder to reel).")]
         public float pullResistance = 15f;
         [Tooltip("Fish stamina pool (0..100+); depleted faster by counter-pulling.")]
         public float fishStamina = 40f;
         [Tooltip("How frequently the fish switches into aggressive thrash bursts.")]
         public float thrashFrequency = 0.35f;
+        [Tooltip("Expected bite wait time range (seconds) for this species (5–20s).")]
+        public Vector2 biteTimeRangeSeconds = new Vector2(6f, 14f);
+        [Tooltip("Target reeling mini-game duration range (seconds) for this species (5–25s).")]
+        public Vector2 targetReelTimeSeconds = new Vector2(6f, 14f);
         public Vector2 preferredDepthRange = new Vector2(1f, 6f);
+        [Tooltip("Marks comedic swamp trash catches (boots, printers, passes, kettles).")]
+        public bool isFunnyTrash;
 
         [Header("Habitat & Special Effects")]
         public FishingZoneId[] habitatZones = { FishingZoneId.Pier, FishingZoneId.ReedShallows };

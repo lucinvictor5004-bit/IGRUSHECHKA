@@ -178,6 +178,12 @@ namespace ZaoLastCatch.Core
             GameObject burstObj = new GameObject("ProceduralWaterSplash");
             burstObj.transform.position = worldPos;
             ParticleSystem fallbackPs = burstObj.AddComponent<ParticleSystem>();
+            ParticleSystemRenderer psRend = burstObj.GetComponent<ParticleSystemRenderer>();
+            if (psRend != null)
+            {
+                psRend.sharedMaterial = GetOrCreateSplashMaterial();
+            }
+
             ParticleSystem.MainModule main = fallbackPs.main;
             main.duration = 0.45f;
             main.loop = false;
@@ -199,6 +205,30 @@ namespace ZaoLastCatch.Core
 
             fallbackPs.Play();
             Destroy(burstObj, 1.5f);
+        }
+
+        private static Material _cachedSplashMat;
+
+        private static Material GetOrCreateSplashMaterial()
+        {
+            if (_cachedSplashMat != null)
+            {
+                return _cachedSplashMat;
+            }
+
+            Shader s = Shader.Find("Universal Render Pipeline/Particles/Unlit")
+                    ?? Shader.Find("Universal Render Pipeline/Unlit")
+                    ?? Shader.Find("Sprites/Default");
+            _cachedSplashMat = new Material(s);
+            if (_cachedSplashMat.HasProperty("_BaseColor"))
+            {
+                _cachedSplashMat.SetColor("_BaseColor", new Color(0.85f, 0.94f, 0.91f, 0.85f));
+            }
+            if (_cachedSplashMat.HasProperty("_Color"))
+            {
+                _cachedSplashMat.SetColor("_Color", new Color(0.85f, 0.94f, 0.91f, 0.85f));
+            }
+            return _cachedSplashMat;
         }
 
         private IEnumerator HitstopRoutine(float duration, float scale)

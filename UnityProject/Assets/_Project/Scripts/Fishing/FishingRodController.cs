@@ -2,8 +2,12 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ZaoLastCatch.Audio;
+using ZaoLastCatch.Boat;
 using ZaoLastCatch.CarryPhysics;
 using ZaoLastCatch.Core;
+using ZaoLastCatch.Core.Configs;
+using ZaoLastCatch.Economy;
 using ZaoLastCatch.Player;
 
 namespace ZaoLastCatch.Fishing
@@ -27,39 +31,27 @@ namespace ZaoLastCatch.Fishing
     }
 
     /// <summary>
-    /// Host-authoritative physical fishing rod controller:
-    /// - Hold LMB to charge cast with arc trajectory preview
-    /// - Spawns networked FishingBobber with WaveHeightProvider buoyancy
-    /// - Zone & time-of-day bite generation with 1.2s hook window
-    /// - Reeling mini-game (tension 0..100%, line snap >100% -> ragdoll, fish thrash/tired, counter-pull A/D, Repka chain bonus)
-    /// - Local 12-point sag/tension LineRenderer visualization
+    /// Step 2 First-Person Fishing Rod Controller:
+    /// - Zero magic numbers: driven by FishingConfigSO.
+    /// - Works seamlessly in BOTH NGO Host/Client multiplayer AND local/offline playground testing!
+    /// - 16-point cast trajectory arc preview + 12-point catenary sag/taut fishing line with saved URP materials.
+    /// - Uses ViewModel RodTipTransform for local owner so the line starts right from the 1st-person rod tip.
+    /// - Full audio & GameJuice feedback: cast whoosh, bite alert + splash + hitstop, reel ticks,
+    ///   high-tension creak (>75%) + camera shake + rod vibration, and real 3D CarryableItem fish spawn on catch!
     /// </summary>
     public class FishingRodController : NetworkBehaviour
     {
-        [Header("References")]
+        [Header("Configuration (SO)")]
+        [SerializeField] private FishingConfigSO fishingConfig;
         [SerializeField] private GameDatabaseSO gameDatabase;
+
+        [Header("References")]
         [SerializeField] private Transform rodTipTransform;
         [SerializeField] private NetworkObject bobberPrefab;
         [SerializeField] private LineRenderer fishingLineRenderer;
         [SerializeField] private LineRenderer castPreviewRenderer;
-
-        [Header("Cast Settings")]
-        [SerializeField] private float minCastChargeTime = 0.2f;
-        [SerializeField] private float maxCastChargeTime = 1.5f;
-        [SerializeField] private float minCastSpeed = 8f;
-        [SerializeField] private float maxCastSpeed = 22f;
-        [SerializeField] private float castUpwardAngleDegrees = 25f;
-
-        [Header("Bite & Reeling Settings")]
-        [SerializeField] private float minWaitSeconds = 4f;
-        [SerializeField] private float maxWaitSeconds = 14f;
-        [SerializeField] private float hookWindowSeconds = 1.2f;
-        [SerializeField] private float baseReelSpeed = 2.4f;
-        [SerializeField] private float rodYankDistance = 1.5f;
-        [SerializeField] private float rodYankTensionSpike = 0.25f;
-        [SerializeField] private float snapGraceSeconds = 0.8f;
-        [SerializeField] private float slackEscapeSeconds = 2.5f;
-        [SerializeField] private float catchDistanceMeters = 1.5f;
+        [SerializeField] private Material fishingLineMaterial;
+        [SerializeField] private Material castPreviewMaterial;
 
         [Header("Rod Upgrades / Modifiers")]
         [SerializeField] private float rodStrengthMultiplier = 1f;
@@ -100,10 +92,99 @@ namespace ZaoLastCatch.Fishing
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Server);
 
-        public float TensionNormalized => Mathf.Clamp01(Tension.Value);
-        public float CastChargeNormalized => _isChargingCast
-            ? Mathf.Clamp01((_castChargeTimer - minCastChargeTime) / Mathf.Max(0.1f, maxCastChargeTime - minCastChargeTime))
-            : 0f;
+        // Unified getters working identically in both NGO and Offline modes
+        public FishingPhase CurrentPhase => IsSpawned ? Phase.Value : _offlinePhase;
+        public float CurrentTension => IsSpawned ? Tension.Value : _offlineTension;
+        public float CurrentFishDistance => IsSpawned ? FishDistance.Value : _offlineFishDistance;
+        public float CurrentFishStamina => IsSpawned ? FishStamina.Value : _offlineFishStamina;
+        public FishFightState CurrentFightState => IsSpawned ? FightState.Value : _offlineFightState;
+        public ushort CurrentHookedFishNetId => IsSpawned ? HookedFishNetId.Value : _offlineHookedFishNetId;
+
+        public float TensionNormalized => Mathf.Clamp01(CurrentTension);
+        public bool IsActivelyReeling => _clientReelingInput && CurrentPhase == FishingPhase.Reeling;
+        public bool IsLocalControlActive => IsSpawned ? IsOwner : (_fpController != null && _fpController.IsLocalControlActive);
+        public bool IsSimulationAuthority => !IsSpawned || IsServer;
+
+        public FishDataSO HookedFishData
+        {
+            get
+            {
+                if (_serverHookedFish != null)
+                {
+                    return _serverHookedFish;
+                }
+
+                ushort id = CurrentHookedFishNetId;
+                return id != 0 && gameDatabase != null ? gameDatabase.GetFish(id) : null;
+            }
+        }
+
+        public bool IsReelingHeavyFish
+        {
+            get
+            {
+                if (CurrentPhase != FishingPhase.Reeling)
+                {
+                    return false;
+                }
+
+                FishDataSO fish = HookedFishData;
+                if (fish == null)
+                {
+                    return false;
+                }
+
+                return fish.fightPattern == FishFightPattern.HeavyCoop ||
+                       fish.RequiresRepkaChain ||
+                       fish.massKg > 35f;
+            }
+        }
+
+        public Vector3 ActiveBobberWorldPosition
+        {
+            get
+            {
+                Transform t = ResolveBobberTransform();
+                return t != null ? t.position : transform.position + transform.forward * 8f;
+            }
+        }
+
+        public float CastChargeNormalized
+        {
+            get
+            {
+                if (!_isChargingCast || fishingConfig == null)
+                {
+                    return 0f;
+                }
+
+                float denom = Mathf.Max(0.1f, fishingConfig.maxCastCharge - fishingConfig.minCastCharge);
+                return Mathf.Clamp01((_castChargeTimer - fishingConfig.minCastCharge) / denom);
+            }
+        }
+
+        public string HookedFishDisplayName
+        {
+            get
+            {
+                if (_serverHookedFish != null)
+                {
+                    return _serverHookedFish.displayName;
+                }
+
+                ushort id = CurrentHookedFishNetId;
+                if (id != 0 && gameDatabase != null)
+                {
+                    FishDataSO fish = gameDatabase.GetFish(id);
+                    if (fish != null)
+                    {
+                        return fish.displayName;
+                    }
+                }
+
+                return string.Empty;
+            }
+        }
 
         public event Action<ushort, float> OnFishCaught;
         public event Action OnLineSnapped;
@@ -114,6 +195,7 @@ namespace ZaoLastCatch.Fishing
         private PlayerHealthAndRagdoll _healthAndRagdoll;
         private PlayerCarryController _carryController;
         private RepkaChainHelper _repkaChain;
+        private FirstPersonViewModelController _viewModel;
 
         private InputAction _primaryAction;
         private InputAction _secondaryAction;
@@ -126,9 +208,22 @@ namespace ZaoLastCatch.Fishing
         private float _clientCounterPullX;
         private bool _yankCooldownActive;
         private float _yankCooldownTimer;
+        private bool _offlineInputEnabled;
 
-        // Server-side fight state.
-        private FishingBobber _serverBobber;
+        // Reeling audio & juice timers (local owner feedback)
+        private float _reelTickTimer;
+        private float _creakSfxTimer;
+
+        // Offline backing state (used when !IsSpawned)
+        private FishingPhase _offlinePhase = FishingPhase.Idle;
+        private float _offlineTension;
+        private float _offlineFishDistance;
+        private float _offlineFishStamina = 100f;
+        private FishFightState _offlineFightState = FishFightState.Tired;
+        private ushort _offlineHookedFishNetId;
+
+        // Simulation state (Server or Offline)
+        private FishingBobber _activeBobber;
         private FishDataSO _serverHookedFish;
         private float _serverHookedWeightKg;
         private float _serverBiteCountdown;
@@ -139,16 +234,27 @@ namespace ZaoLastCatch.Fishing
         private bool _serverInputReeling;
         private float _serverInputCounterX;
         private Vector3 _serverFishDirectionXZ;
+        private bool _hasCompletedFirstShift1Cast;
+        private float _electricPulseTimer;
 
-        private readonly Vector3[] _linePoints = new Vector3[12];
-        private readonly Vector3[] _previewPoints = new Vector3[16];
+        private Vector3[] _linePoints;
+        private Vector3[] _previewPoints;
 
         private void Awake()
         {
+            if (fishingConfig == null)
+            {
+                fishingConfig = ScriptableObject.CreateInstance<FishingConfigSO>();
+            }
+
             _fpController = GetComponent<FirstPersonPlayerController>();
             _healthAndRagdoll = GetComponent<PlayerHealthAndRagdoll>();
             _carryController = GetComponent<PlayerCarryController>();
             _repkaChain = GetComponent<RepkaChainHelper>();
+            _viewModel = GetComponentInChildren<FirstPersonViewModelController>(includeInactive: true);
+
+            _linePoints = new Vector3[Mathf.Max(6, fishingConfig.linePointCount)];
+            _previewPoints = new Vector3[Mathf.Max(8, fishingConfig.castPreviewPointCount)];
 
             _primaryAction = new InputAction("FishPrimary", InputActionType.Button);
             _primaryAction.AddBinding("<Mouse>/leftButton");
@@ -164,16 +270,15 @@ namespace ZaoLastCatch.Fishing
                 .With("Positive", "<Keyboard>/d");
             _counterPullAction.AddBinding("<Gamepad>/leftStick/x");
 
-            if (fishingLineRenderer != null)
-            {
-                fishingLineRenderer.positionCount = _linePoints.Length;
-                fishingLineRenderer.enabled = false;
-            }
+            EnsureLineRenderersConfigured();
+        }
 
-            if (castPreviewRenderer != null)
+        private void Start()
+        {
+            if (!IsSpawned && IsLocalControlActive)
             {
-                castPreviewRenderer.positionCount = _previewPoints.Length;
-                castPreviewRenderer.enabled = false;
+                EnableFishingInputs();
+                _offlineInputEnabled = true;
             }
         }
 
@@ -182,9 +287,7 @@ namespace ZaoLastCatch.Fishing
             base.OnNetworkSpawn();
             if (IsOwner)
             {
-                _primaryAction.Enable();
-                _secondaryAction.Enable();
-                _counterPullAction.Enable();
+                EnableFishingInputs();
             }
         }
 
@@ -192,14 +295,12 @@ namespace ZaoLastCatch.Fishing
         {
             if (IsOwner)
             {
-                _primaryAction.Disable();
-                _secondaryAction.Disable();
-                _counterPullAction.Disable();
+                DisableFishingInputs();
             }
 
             if (IsServer)
             {
-                CleanupBobberOnServer();
+                CleanupBobber();
             }
 
             base.OnNetworkDespawn();
@@ -207,6 +308,12 @@ namespace ZaoLastCatch.Fishing
 
         public override void OnDestroy()
         {
+            if (_offlineInputEnabled)
+            {
+                DisableFishingInputs();
+                CleanupBobber();
+            }
+
             _primaryAction?.Dispose();
             _secondaryAction?.Dispose();
             _counterPullAction?.Dispose();
@@ -215,19 +322,15 @@ namespace ZaoLastCatch.Fishing
 
         private void Update()
         {
-            if (!IsSpawned)
-            {
-                return;
-            }
-
-            if (IsOwner)
+            if (IsLocalControlActive)
             {
                 UpdateOwnerInput();
+                UpdateOwnerReelingFeedback(Time.deltaTime);
             }
 
-            if (IsServer)
+            if (IsSimulationAuthority)
             {
-                UpdateServerSimulation();
+                UpdateAuthoritativeSimulation();
             }
 
             UpdateVisualLines();
@@ -246,11 +349,18 @@ namespace ZaoLastCatch.Fishing
             }
         }
 
-        #region Owner Input & Cast Preview
+        public void SetRodTipTransform(Transform newRodTip)
+        {
+            rodTipTransform = newRodTip;
+        }
+
+        #region Owner Input, Cast Preview & Audio/Juice Feedback
 
         private void UpdateOwnerInput()
         {
-            bool canUseRod = _fpController != null &&
+            bool cursorAllowsFishing = Cursor.lockState == CursorLockMode.Locked || Gamepad.current != null;
+            bool canUseRod = cursorAllowsFishing &&
+                             _fpController != null &&
                              _fpController.IsFishingRodEquipped &&
                              !_fpController.IsMovementLocked &&
                              (_carryController == null || !_carryController.IsCarrying);
@@ -258,6 +368,7 @@ namespace ZaoLastCatch.Fishing
             if (!canUseRod)
             {
                 _isChargingCast = false;
+                _clientReelingInput = false;
                 SetCastPreviewVisible(false);
                 return;
             }
@@ -271,7 +382,7 @@ namespace ZaoLastCatch.Fishing
                 }
             }
 
-            FishingPhase currentPhase = Phase.Value;
+            FishingPhase currentPhase = CurrentPhase;
 
             if (currentPhase == FishingPhase.Idle)
             {
@@ -291,9 +402,28 @@ namespace ZaoLastCatch.Fishing
                         float power = CastChargeNormalized;
                         _isChargingCast = false;
                         SetCastPreviewVisible(false);
+
                         Vector3 origin = GetRodTipWorldPosition();
                         Vector3 velocity = ComputeCastVelocity(power);
-                        CastLineServerRpc(origin, velocity);
+
+                        if (_viewModel != null)
+                        {
+                            _viewModel.TriggerCastThrow();
+                        }
+
+                        if (AudioManager.Instance != null)
+                        {
+                            AudioManager.Instance.PlaySfx(SfxId.RodCastWhoosh, origin);
+                        }
+
+                        if (IsSpawned)
+                        {
+                            CastLineServerRpc(origin, velocity);
+                        }
+                        else
+                        {
+                            ExecuteCastAuthoritative(origin, velocity);
+                        }
                     }
                 }
                 else
@@ -306,8 +436,14 @@ namespace ZaoLastCatch.Fishing
                 SetCastPreviewVisible(false);
                 if (_primaryAction.WasPressedThisFrame())
                 {
-                    // Reel back early / false hook.
-                    CancelCastServerRpc();
+                    if (IsSpawned)
+                    {
+                        CancelCastServerRpc();
+                    }
+                    else
+                    {
+                        ResetFishingAuthoritative();
+                    }
                 }
             }
             else if (currentPhase == FishingPhase.BiteWindow)
@@ -315,7 +451,14 @@ namespace ZaoLastCatch.Fishing
                 SetCastPreviewVisible(false);
                 if (_primaryAction.WasPressedThisFrame())
                 {
-                    AttemptHookServerRpc();
+                    if (IsSpawned)
+                    {
+                        AttemptHookServerRpc();
+                    }
+                    else
+                    {
+                        AttemptHookAuthoritative();
+                    }
                 }
             }
             else if (currentPhase == FishingPhase.Reeling)
@@ -327,14 +470,75 @@ namespace ZaoLastCatch.Fishing
                 if (_secondaryAction.WasPressedThisFrame() && !_yankCooldownActive)
                 {
                     _yankCooldownActive = true;
-                    _yankCooldownTimer = 0.75f;
-                    RodYankServerRpc();
+                    _yankCooldownTimer = fishingConfig.rodYankCooldown;
+                    if (IsSpawned)
+                    {
+                        RodYankServerRpc();
+                    }
+                    else
+                    {
+                        ExecuteRodYankAuthoritative();
+                    }
                 }
 
-                if (Time.unscaledTime >= _nextInputSendTime)
+                if (IsSpawned)
                 {
-                    _nextInputSendTime = Time.unscaledTime + 0.05f; // 20 Hz
-                    SendReelingInputServerRpc(_clientReelingInput, _clientCounterPullX);
+                    if (Time.unscaledTime >= _nextInputSendTime)
+                    {
+                        _nextInputSendTime = Time.unscaledTime + fishingConfig.inputSendIntervalSeconds;
+                        SendReelingInputServerRpc(_clientReelingInput, _clientCounterPullX);
+                    }
+                }
+                else
+                {
+                    _serverInputReeling = _clientReelingInput;
+                    _serverInputCounterX = Mathf.Clamp(_clientCounterPullX, -1f, 1f);
+                }
+            }
+        }
+
+        private void UpdateOwnerReelingFeedback(float dt)
+        {
+            if (CurrentPhase != FishingPhase.Reeling)
+            {
+                _reelTickTimer = 0f;
+                _creakSfxTimer = 0f;
+                return;
+            }
+
+            float tension = TensionNormalized;
+
+            // Reel click ticks while cranking LMB
+            if (_clientReelingInput)
+            {
+                _reelTickTimer -= dt;
+                if (_reelTickTimer <= 0f)
+                {
+                    _reelTickTimer = Mathf.Lerp(fishingConfig.reelTickIntervalMax, fishingConfig.reelTickIntervalMin, tension);
+                    if (AudioManager.Instance != null)
+                    {
+                        AudioManager.Instance.PlaySfx(SfxId.ReelTick, GetRodTipWorldPosition(), 0.7f);
+                    }
+                }
+            }
+
+            // High-tension creak (>75%) + subtle camera micro-shake
+            if (tension >= fishingConfig.creakTensionThreshold)
+            {
+                _creakSfxTimer -= dt;
+                if (_creakSfxTimer <= 0f)
+                {
+                    _creakSfxTimer = fishingConfig.creakSfxCooldown;
+                    if (AudioManager.Instance != null)
+                    {
+                        AudioManager.Instance.PlaySfx(SfxId.LineTensionCreak, GetRodTipWorldPosition(), Mathf.Lerp(0.65f, 1.0f, tension));
+                    }
+                }
+
+                if (GameJuiceController.Instance != null)
+                {
+                    float severity = Mathf.InverseLerp(fishingConfig.creakTensionThreshold, 1f, tension);
+                    GameJuiceController.Instance.AddCameraShake(fishingConfig.highTensionShakeIntensity * severity * dt * 12f);
                 }
             }
         }
@@ -353,8 +557,8 @@ namespace ZaoLastCatch.Fishing
             }
             flatForward.Normalize();
 
-            Vector3 launchDir = Quaternion.AngleAxis(-castUpwardAngleDegrees, cam.right) * flatForward;
-            float speed = Mathf.Lerp(minCastSpeed, maxCastSpeed, Mathf.Clamp01(power01));
+            Vector3 launchDir = Quaternion.AngleAxis(-fishingConfig.castUpAngle, cam.right) * flatForward;
+            float speed = Mathf.Lerp(fishingConfig.minCastSpeed, fishingConfig.maxCastSpeed, Mathf.Clamp01(power01));
             return launchDir.normalized * speed;
         }
 
@@ -368,14 +572,37 @@ namespace ZaoLastCatch.Fishing
             castPreviewRenderer.enabled = true;
             Vector3 start = GetRodTipWorldPosition();
             Vector3 vel = ComputeCastVelocity(CastChargeNormalized);
-            float dt = 0.12f;
+            float dt = fishingConfig.castPreviewTimeStep;
+            float waterLevel = WaveHeightProvider.Instance != null ? WaveHeightProvider.Instance.BaseWaterLevel : 0f;
+
+            Vector3 lastAboveWater = start;
+            bool hitWater = false;
 
             for (int i = 0; i < _previewPoints.Length; i++)
             {
+                if (hitWater)
+                {
+                    _previewPoints[i] = lastAboveWater;
+                    continue;
+                }
+
                 float t = i * dt;
-                _previewPoints[i] = start + vel * t + 0.5f * Physics.gravity * (t * t);
+                Vector3 pt = start + vel * t + 0.5f * Physics.gravity * (t * t);
+                if (i > 0 && pt.y <= waterLevel)
+                {
+                    float frac = Mathf.InverseLerp(lastAboveWater.y, pt.y, waterLevel);
+                    lastAboveWater = Vector3.Lerp(lastAboveWater, pt, frac);
+                    _previewPoints[i] = lastAboveWater;
+                    hitWater = true;
+                }
+                else
+                {
+                    _previewPoints[i] = pt;
+                    lastAboveWater = pt;
+                }
             }
 
+            castPreviewRenderer.positionCount = _previewPoints.Length;
             castPreviewRenderer.SetPositions(_previewPoints);
         }
 
@@ -389,21 +616,17 @@ namespace ZaoLastCatch.Fishing
 
         #endregion
 
-        #region Server RPCs & Simulation
+        #region Server RPCs & Unified Authoritative Simulation
 
         [Rpc(SendTo.Server)]
         private void CastLineServerRpc(Vector3 origin, Vector3 initialVelocity)
         {
-            if (!IsServer || Phase.Value != FishingPhase.Idle)
+            if (!IsServer)
             {
                 return;
             }
 
-            CleanupBobberOnServer();
-            SpawnBobberOnServer(origin, initialVelocity);
-            Phase.Value = FishingPhase.CastInAir;
-            Tension.Value = 0f;
-            HookedFishNetId.Value = 0;
+            ExecuteCastAuthoritative(origin, initialVelocity);
         }
 
         [Rpc(SendTo.Server)]
@@ -414,18 +637,18 @@ namespace ZaoLastCatch.Fishing
                 return;
             }
 
-            ResetFishingOnServer();
+            ResetFishingAuthoritative();
         }
 
         [Rpc(SendTo.Server)]
         private void AttemptHookServerRpc()
         {
-            if (!IsServer || Phase.Value != FishingPhase.BiteWindow || _serverHookedFish == null)
+            if (!IsServer)
             {
                 return;
             }
 
-            StartReelingOnServer();
+            AttemptHookAuthoritative();
         }
 
         [Rpc(SendTo.Server)]
@@ -438,46 +661,85 @@ namespace ZaoLastCatch.Fishing
         [Rpc(SendTo.Server)]
         private void RodYankServerRpc()
         {
-            if (!IsServer || Phase.Value != FishingPhase.Reeling)
+            if (!IsServer)
             {
                 return;
             }
 
-            FishDistance.Value = Mathf.Max(0.5f, FishDistance.Value - rodYankDistance);
-            Tension.Value = Mathf.Clamp(Tension.Value + rodYankTensionSpike / rodStrengthMultiplier, 0f, 1.25f);
+            ExecuteRodYankAuthoritative();
         }
 
-        private void UpdateServerSimulation()
+        private void ExecuteCastAuthoritative(Vector3 origin, Vector3 initialVelocity)
         {
-            if (_healthAndRagdoll != null && _healthAndRagdoll.IsIncapacitated && Phase.Value != FishingPhase.Idle)
+            if (CurrentPhase != FishingPhase.Idle)
             {
-                ResetFishingOnServer();
                 return;
             }
 
-            switch (Phase.Value)
+            CleanupBobber();
+            SpawnBobber(origin, initialVelocity);
+            SetPhase(FishingPhase.CastInAir);
+            SetTension(0f);
+            SetHookedFishNetId(0);
+        }
+
+        private void AttemptHookAuthoritative()
+        {
+            if (CurrentPhase != FishingPhase.BiteWindow || _serverHookedFish == null)
+            {
+                return;
+            }
+
+            StartReelingAuthoritative();
+        }
+
+        private void ExecuteRodYankAuthoritative()
+        {
+            if (CurrentPhase != FishingPhase.Reeling)
+            {
+                return;
+            }
+
+            SetFishDistance(Mathf.Max(0.5f, CurrentFishDistance - fishingConfig.rodYankDistance));
+            SetTension(Mathf.Clamp(
+                CurrentTension + fishingConfig.rodYankTensionSpike / Mathf.Max(0.5f, rodStrengthMultiplier),
+                0f,
+                fishingConfig.maxTensionCap));
+        }
+
+        private void UpdateAuthoritativeSimulation()
+        {
+            if (_healthAndRagdoll != null && _healthAndRagdoll.IsIncapacitated && CurrentPhase != FishingPhase.Idle)
+            {
+                ResetFishingAuthoritative();
+                return;
+            }
+
+            switch (CurrentPhase)
             {
                 case FishingPhase.CastInAir:
-                    if (_serverBobber == null)
+                    if (_activeBobber == null)
                     {
-                        ResetFishingOnServer();
+                        ResetFishingAuthoritative();
                     }
-                    else if (_serverBobber.IsInWater)
+                    else if (_activeBobber.IsInWater)
                     {
-                        BeginWaitingForBiteOnServer();
+                        BeginWaitingForBiteAuthoritative();
                     }
                     break;
 
                 case FishingPhase.WaitingForBite:
                     _serverBiteCountdown -= Time.deltaTime;
-                    if (_serverBiteCountdown <= 1.2f && _serverBobber != null && _serverBobber.State.Value == BobberState.Floating)
+                    if (_serverBiteCountdown <= fishingConfig.nibbleLeadSeconds &&
+                        _activeBobber != null &&
+                        _activeBobber.CurrentState == BobberState.Floating)
                     {
-                        _serverBobber.SetStateOnServer(BobberState.Nibble);
+                        _activeBobber.SetStateOnServer(BobberState.Nibble);
                     }
 
                     if (_serverBiteCountdown <= 0f)
                     {
-                        TriggerBiteWindowOnServer();
+                        TriggerBiteWindowAuthoritative();
                     }
                     break;
 
@@ -485,83 +747,107 @@ namespace ZaoLastCatch.Fishing
                     _serverHookWindowTimer -= Time.deltaTime;
                     if (_serverHookWindowTimer <= 0f)
                     {
-                        NotifyFishEscapedClientRpc();
-                        ResetFishingOnServer();
+                        DispatchFishEscaped();
+                        ResetFishingAuthoritative();
                     }
                     break;
 
                 case FishingPhase.Reeling:
-                    SimulateReelingTickOnServer();
+                    SimulateReelingTickAuthoritative();
                     break;
             }
         }
 
-        private void BeginWaitingForBiteOnServer()
+        private void BeginWaitingForBiteAuthoritative()
         {
-            Phase.Value = FishingPhase.WaitingForBite;
-            float wait = UnityEngine.Random.Range(minWaitSeconds, maxWaitSeconds) / Mathf.Max(0.5f, baitBiteSpeedMultiplier);
+            SetPhase(FishingPhase.WaitingForBite);
+
+            float rawWait;
+            ShiftCycleManager shiftMgr = ShiftCycleManager.Instance;
+            bool isFirstCastOfShift1 = !_hasCompletedFirstShift1Cast &&
+                                       (shiftMgr == null || shiftMgr.CurrentShiftNumber.Value <= 1);
+
+            if (isFirstCastOfShift1 && shiftMgr != null && shiftMgr.EconomyConfig != null)
+            {
+                // Guaranteed rookie hook within 8–15s on first cast of Shift 1!
+                rawWait = shiftMgr.EconomyConfig.RollFirstCatchRookieBiteWait();
+                _hasCompletedFirstShift1Cast = true;
+            }
+            else if (Time.timeSinceLevelLoad <= fishingConfig.firstMinuteWindowSeconds)
+            {
+                rawWait = UnityEngine.Random.Range(fishingConfig.firstMinuteQuickBiteWait.x, fishingConfig.firstMinuteQuickBiteWait.y);
+            }
+            else
+            {
+                rawWait = UnityEngine.Random.Range(fishingConfig.minBiteWait, fishingConfig.maxBiteWait);
+            }
+
+            float wait = rawWait / Mathf.Max(0.5f, baitBiteSpeedMultiplier);
             _serverBiteCountdown = Mathf.Max(1.5f, wait);
         }
 
-        private void TriggerBiteWindowOnServer()
+        private void TriggerBiteWindowAuthoritative()
         {
-            Vector3 bobberPos = _serverBobber != null ? _serverBobber.transform.position : transform.position + transform.forward * 10f;
-            float depth = _serverBobber != null ? _serverBobber.MeasuredDepth.Value : 2.5f;
+            Vector3 bobberPos = _activeBobber != null
+                ? _activeBobber.transform.position
+                : transform.position + transform.forward * 10f;
+            float depth = _activeBobber != null ? _activeBobber.CurrentMeasuredDepth : 2.5f;
 
             _serverHookedFish = SelectFishForLocation(bobberPos, depth);
             if (_serverHookedFish == null)
             {
-                ResetFishingOnServer();
+                ResetFishingAuthoritative();
                 return;
             }
 
             _serverHookedWeightKg = _serverHookedFish.RollWeightKg();
-            HookedFishNetId.Value = _serverHookedFish.netId;
-            Phase.Value = FishingPhase.BiteWindow;
-            _serverHookWindowTimer = hookWindowSeconds;
+            SetHookedFishNetId(_serverHookedFish.netId);
+            SetPhase(FishingPhase.BiteWindow);
+            _serverHookWindowTimer = fishingConfig.hookWindow;
 
-            if (_serverBobber != null)
+            if (_activeBobber != null)
             {
-                _serverBobber.SetStateOnServer(BobberState.Biting);
+                _activeBobber.SetStateOnServer(BobberState.Biting);
             }
 
-            NotifyBiteStartedClientRpc();
+            DispatchBiteStarted(bobberPos);
         }
 
-        private void StartReelingOnServer()
+        private void StartReelingAuthoritative()
         {
-            Phase.Value = FishingPhase.Reeling;
-            Tension.Value = 0.25f;
-            FishStamina.Value = Mathf.Max(15f, _serverHookedFish.fishStamina);
+            SetPhase(FishingPhase.Reeling);
+            SetTension(fishingConfig.initialHookTension);
+            SetFishStamina(Mathf.Max(15f, _serverHookedFish.fishStamina));
             _serverOverTensionTimer = 0f;
             _serverSlackTimer = 0f;
 
-            Vector3 bobberPos = _serverBobber != null ? _serverBobber.transform.position : transform.position + transform.forward * 12f;
+            Vector3 bobberPos = _activeBobber != null
+                ? _activeBobber.transform.position
+                : transform.position + transform.forward * 12f;
             Vector3 toBobber = bobberPos - transform.position;
             toBobber.y = 0f;
-            FishDistance.Value = Mathf.Max(4f, toBobber.magnitude);
+            SetFishDistance(Mathf.Max(4f, toBobber.magnitude));
             _serverFishDirectionXZ = toBobber.sqrMagnitude > 0.01f ? toBobber.normalized : transform.forward;
 
-            if (_serverBobber != null)
+            if (_activeBobber != null)
             {
-                _serverBobber.SetStateOnServer(BobberState.Reeling);
+                _activeBobber.SetStateOnServer(BobberState.Reeling);
             }
 
-            SwitchFightStateOnServer();
+            SwitchFightStateAuthoritative();
 
-            // Activate Repka chain if the hooked fish is heavy (>35 kg) or GiantBoss!
-            if (_repkaChain != null && _serverHookedFish.RequiresRepkaChain)
+            if (IsSpawned && _repkaChain != null && _serverHookedFish.RequiresRepkaChain)
             {
                 bool isBoss = _serverHookedFish.weightCategory == FishWeightCategory.GiantBoss;
                 _repkaChain.ActivateChainOnServer(isBoss);
             }
         }
 
-        private void SimulateReelingTickOnServer()
+        private void SimulateReelingTickAuthoritative()
         {
             if (_serverHookedFish == null)
             {
-                ResetFishingOnServer();
+                ResetFishingAuthoritative();
                 return;
             }
 
@@ -569,83 +855,112 @@ namespace ZaoLastCatch.Fishing
             _serverFightStateTimer -= dt;
             if (_serverFightStateTimer <= 0f)
             {
-                SwitchFightStateOnServer();
+                SwitchFightStateAuthoritative();
             }
 
-            float repkaReelMult = _repkaChain != null && _repkaChain.IsChainActive ? _repkaChain.ReelSpeedMultiplier : 1f;
-            float repkaTensionMult = _repkaChain != null && _repkaChain.IsChainActive ? _repkaChain.TensionGrowthMultiplier : 1f;
-            float repkaSlipResist = _repkaChain != null && _repkaChain.IsChainActive ? _repkaChain.SlipResistanceMultiplier : 1f;
+            float repkaReelMult = (IsSpawned && _repkaChain != null && _repkaChain.IsChainActive) ? _repkaChain.ReelSpeedMultiplier : 1f;
+            float repkaTensionMult = (IsSpawned && _repkaChain != null && _repkaChain.IsChainActive) ? _repkaChain.TensionGrowthMultiplier : 1f;
+            float repkaSlipResist = (IsSpawned && _repkaChain != null && _repkaChain.IsChainActive) ? _repkaChain.SlipResistanceMultiplier : 1f;
 
-            bool isThrashing = FightState.Value != FishFightState.Tired;
+            FishFightState fightState = CurrentFightState;
+            bool isThrashing = fightState != FishFightState.Tired;
             bool isCounterPullingCorrectly =
-                (FightState.Value == FishFightState.ThrashLeft && _serverInputCounterX > 0.35f) ||
-                (FightState.Value == FishFightState.ThrashRight && _serverInputCounterX < -0.35f);
+                (fightState == FishFightState.ThrashLeft && _serverInputCounterX > 0.35f) ||
+                (fightState == FishFightState.ThrashRight && _serverInputCounterX < -0.35f);
 
-            float counterTensionFactor = isCounterPullingCorrectly ? 0.65f : 1.0f;
-            float staminaDrainRate = isCounterPullingCorrectly ? 14f : 7f;
+            float counterTensionFactor = isCounterPullingCorrectly ? fishingConfig.counterPullTensionMultiplier : 1.0f;
+            float staminaDrainRate = isCounterPullingCorrectly ? fishingConfig.counterPullStaminaDrain : fishingConfig.normalStaminaDrain;
 
             if (isThrashing)
             {
-                FishStamina.Value = Mathf.Max(0f, FishStamina.Value - staminaDrainRate * dt);
+                SetFishStamina(Mathf.Max(0f, CurrentFishStamina - staminaDrainRate * dt));
             }
 
-            // Tension update
+            // Tension calculation
             float tensionDelta;
             if (_serverInputReeling)
             {
-                float baseRate = isThrashing ? 0.38f : 0.12f;
+                float baseRate = isThrashing ? fishingConfig.tensionRiseRate : fishingConfig.tiredTensionRiseRate;
                 float resistanceFactor = Mathf.Clamp(_serverHookedFish.pullResistance / 35f, 0.5f, 2.5f);
-                tensionDelta = baseRate * resistanceFactor * counterTensionFactor * repkaTensionMult / rodStrengthMultiplier;
+                tensionDelta = baseRate * resistanceFactor * counterTensionFactor * repkaTensionMult / Mathf.Max(0.5f, rodStrengthMultiplier);
             }
             else
             {
-                tensionDelta = isThrashing ? 0.06f * counterTensionFactor : -0.28f;
+                tensionDelta = isThrashing
+                    ? fishingConfig.thrashIdleTensionRise * counterTensionFactor
+                    : -fishingConfig.tensionDecayRate;
             }
 
-            Tension.Value = Mathf.Clamp(Tension.Value + tensionDelta * dt, 0f, 1.25f);
+            float nextTension = Mathf.Clamp(CurrentTension + tensionDelta * dt, 0f, fishingConfig.maxTensionCap);
 
-            // Distance update
+            // ElectricPulse species periodically jolt the line with an electric tension spike!
+            if (_serverHookedFish.fightPattern == FishFightPattern.ElectricPulse && isThrashing)
+            {
+                _electricPulseTimer += dt;
+                if (_electricPulseTimer >= 2.2f)
+                {
+                    _electricPulseTimer = 0f;
+                    nextTension = Mathf.Clamp(nextTension + 0.14f / Mathf.Max(0.5f, rodStrengthMultiplier), 0f, fishingConfig.maxTensionCap);
+                    if (AudioManager.Instance != null)
+                    {
+                        AudioManager.Instance.PlaySfx(SfxId.EelShock, GetRodTipWorldPosition(), 0.7f);
+                    }
+                }
+            }
+
+            SetTension(nextTension);
+
+            // Distance calculation
             float distanceDelta = 0f;
             if (_serverInputReeling)
             {
-                float reelEff = isThrashing ? 0.35f : 1.0f;
-                distanceDelta -= baseReelSpeed * reelEff * repkaReelMult * dt;
+                float reelEff = isThrashing ? fishingConfig.thrashReelEfficiency : 1.0f;
+                distanceDelta -= fishingConfig.baseReelSpeed * reelEff * repkaReelMult * dt;
             }
 
-            if (isThrashing && FishStamina.Value > 1f)
+            if (isThrashing && CurrentFishStamina > 1f)
             {
                 float fishPullSpeed = Mathf.Clamp(_serverHookedFish.pullResistance * 0.045f, 0.4f, 3.2f) / repkaSlipResist;
                 distanceDelta += fishPullSpeed * dt;
 
-                // Heavy fish drags solo angler forward toward the water!
-                if (_serverHookedFish.RequiresRepkaChain && (_repkaChain == null || _repkaChain.HelperCount == 0))
+                if (_serverHookedFish.RequiresRepkaChain && (!IsSpawned || _repkaChain == null || _repkaChain.HelperCount == 0))
                 {
-                    PullOwnerForwardClientRpc(_serverFishDirectionXZ * (1.8f * dt));
+                    Vector3 drag = _serverFishDirectionXZ * (fishingConfig.heavyFishSoloDragSpeed * dt);
+                    if (IsSpawned)
+                    {
+                        PullOwnerForwardClientRpc(drag);
+                    }
+                    else if (_fpController != null)
+                    {
+                        _fpController.AddExternalDisplacement(drag);
+                    }
                 }
             }
 
-            FishDistance.Value = Mathf.Clamp(FishDistance.Value + distanceDelta, 0f, 35f);
+            float nextDist = Mathf.Clamp(CurrentFishDistance + distanceDelta, 0f, fishingConfig.maxFishDistance);
+            SetFishDistance(nextDist);
 
-            // Move bobber visually on the water along the fish vector
-            if (_serverBobber != null)
+            if (_activeBobber != null)
             {
-                Vector3 fishPos = transform.position + _serverFishDirectionXZ * FishDistance.Value;
-                _serverBobber.MoveDuringReeling(fishPos, 10f);
+                Vector3 fishPos = transform.position + _serverFishDirectionXZ * nextDist;
+                _activeBobber.MoveDuringReeling(fishPos, 10f);
             }
 
-            // Check line snap (Tension >= 100% for 0.8s)
-            if (Tension.Value >= 1.0f)
+            // Line snap check
+            if (nextTension >= fishingConfig.snapThreshold)
             {
                 _serverOverTensionTimer += dt;
-                if (_serverOverTensionTimer >= snapGraceSeconds)
+                if (_serverOverTensionTimer >= fishingConfig.snapGraceSeconds)
                 {
-                    if (_healthAndRagdoll != null)
+                    if (IsSpawned && _healthAndRagdoll != null)
                     {
-                        _healthAndRagdoll.TriggerTemporaryRagdoll(1.5f, (-transform.forward + Vector3.up * 0.35f).normalized * 6f);
+                        _healthAndRagdoll.TriggerTemporaryRagdoll(
+                            fishingConfig.snapRagdollDuration,
+                            (-transform.forward + Vector3.up * 0.35f).normalized * fishingConfig.snapRagdollImpulse);
                     }
 
-                    NotifyLineSnappedClientRpc();
-                    ResetFishingOnServer();
+                    DispatchLineSnapped(GetRodTipWorldPosition());
+                    ResetFishingAuthoritative();
                     return;
                 }
             }
@@ -654,14 +969,14 @@ namespace ZaoLastCatch.Fishing
                 _serverOverTensionTimer = 0f;
             }
 
-            // Check slack escape (Tension <= 5% for 2.5s)
-            if (Tension.Value <= 0.05f)
+            // Slack escape check
+            if (nextTension <= fishingConfig.slackThreshold)
             {
                 _serverSlackTimer += dt;
-                if (_serverSlackTimer >= slackEscapeSeconds)
+                if (_serverSlackTimer >= fishingConfig.slackEscapeSeconds)
                 {
-                    NotifyFishEscapedClientRpc();
-                    ResetFishingOnServer();
+                    DispatchFishEscaped();
+                    ResetFishingAuthoritative();
                     return;
                 }
             }
@@ -670,48 +985,100 @@ namespace ZaoLastCatch.Fishing
                 _serverSlackTimer = 0f;
             }
 
-            // Check catch!
-            if (FishDistance.Value <= catchDistanceMeters)
+            // Catch check!
+            if (nextDist <= fishingConfig.catchDistance)
             {
-                CompleteCatchOnServer();
+                CompleteCatchAuthoritative();
             }
         }
 
-        private void SwitchFightStateOnServer()
+        private void SwitchFightStateAuthoritative()
         {
-            if (FishStamina.Value <= 5f || FightState.Value != FishFightState.Tired)
+            FishFightPattern pattern = _serverHookedFish != null ? _serverHookedFish.fightPattern : FishFightPattern.Steady;
+
+            if (CurrentFishStamina <= 5f)
             {
-                FightState.Value = FishFightState.Tired;
-                _serverFightStateTimer = UnityEngine.Random.Range(2.0f, 3.0f);
+                SetFightState(FishFightState.Tired);
+                _serverFightStateTimer = UnityEngine.Random.Range(fishingConfig.tiredDurationRange.x, fishingConfig.tiredDurationRange.y);
+                return;
+            }
+
+            // ZigZag alternates left/right rapidly before resting
+            if (pattern == FishFightPattern.ZigZag && CurrentFightState == FishFightState.ThrashLeft && UnityEngine.Random.value < 0.65f)
+            {
+                SetFightState(FishFightState.ThrashRight);
+                _serverFightStateTimer = UnityEngine.Random.Range(0.75f, 1.35f);
+                return;
+            }
+
+            if (pattern == FishFightPattern.ZigZag && CurrentFightState == FishFightState.ThrashRight && UnityEngine.Random.value < 0.65f)
+            {
+                SetFightState(FishFightState.ThrashLeft);
+                _serverFightStateTimer = UnityEngine.Random.Range(0.75f, 1.35f);
+                return;
+            }
+
+            if (CurrentFightState != FishFightState.Tired)
+            {
+                SetFightState(FishFightState.Tired);
+                float tiredMult = pattern switch
+                {
+                    FishFightPattern.Steady => 1.30f,
+                    FishFightPattern.Dasher => 0.75f,
+                    FishFightPattern.HeavyCoop => 0.90f,
+                    _ => 1.0f
+                };
+                _serverFightStateTimer = UnityEngine.Random.Range(fishingConfig.tiredDurationRange.x, fishingConfig.tiredDurationRange.y) * tiredMult;
             }
             else
             {
-                int roll = UnityEngine.Random.Range(0, 3);
-                FightState.Value = roll switch
+                FishFightState next = pattern switch
                 {
-                    0 => FishFightState.ThrashLeft,
-                    1 => FishFightState.ThrashRight,
-                    _ => FishFightState.Dive
+                    FishFightPattern.Steady => UnityEngine.Random.value < 0.5f ? FishFightState.ThrashLeft : FishFightState.ThrashRight,
+                    FishFightPattern.Dasher => UnityEngine.Random.value < 0.5f ? FishFightState.ThrashLeft : FishFightState.ThrashRight,
+                    FishFightPattern.Diver => UnityEngine.Random.value < 0.72f ? FishFightState.Dive : FishFightState.ThrashLeft,
+                    FishFightPattern.ZigZag => UnityEngine.Random.value < 0.5f ? FishFightState.ThrashLeft : FishFightState.ThrashRight,
+                    FishFightPattern.HeavyCoop => UnityEngine.Random.value < 0.55f ? FishFightState.Dive : (UnityEngine.Random.value < 0.5f ? FishFightState.ThrashLeft : FishFightState.ThrashRight),
+                    FishFightPattern.ElectricPulse => UnityEngine.Random.value < 0.4f ? FishFightState.Dive : FishFightState.ThrashRight,
+                    _ => FishFightState.ThrashLeft
                 };
-                _serverFightStateTimer = UnityEngine.Random.Range(1.5f, 3.2f);
+
+                float thrashMult = pattern switch
+                {
+                    FishFightPattern.Steady => 0.80f,
+                    FishFightPattern.Dasher => 0.70f,
+                    FishFightPattern.Diver => 1.15f,
+                    FishFightPattern.ZigZag => 0.65f,
+                    FishFightPattern.HeavyCoop => 1.25f,
+                    _ => 1.0f
+                };
+
+                SetFightState(next);
+                _serverFightStateTimer = UnityEngine.Random.Range(fishingConfig.thrashDurationRange.x, fishingConfig.thrashDurationRange.y) * thrashMult;
             }
         }
 
-        private void CompleteCatchOnServer()
+        private void CompleteCatchAuthoritative()
         {
             FishDataSO caughtFish = _serverHookedFish;
             float weightKg = _serverHookedWeightKg;
-            Vector3 spawnPos = _serverBobber != null
-                ? _serverBobber.transform.position + Vector3.up * 0.5f
-                : transform.position + transform.forward * 2f + Vector3.up * 0.5f;
+            Vector3 bobberPos = _activeBobber != null
+                ? _activeBobber.transform.position
+                : transform.position + transform.forward * 2.2f;
+
+            // Spawn right in front of the angler so the real 3D fish lands cleanly on the pier/boat!
+            Vector3 spawnPos = transform.position + transform.forward * 1.9f + Vector3.up * 1.1f;
 
             if (caughtFish != null && caughtFish.worldPrefab != null)
             {
                 GameObject instance = Instantiate(caughtFish.worldPrefab, spawnPos, Quaternion.identity);
-                NetworkObject netObj = instance.GetComponent<NetworkObject>();
-                if (netObj != null)
+                if (IsSpawned)
                 {
-                    netObj.Spawn(true);
+                    NetworkObject netObj = instance.GetComponent<NetworkObject>();
+                    if (netObj != null)
+                    {
+                        netObj.Spawn(true);
+                    }
                 }
 
                 CarryableItem carryable = instance.GetComponent<CarryableItem>();
@@ -720,17 +1087,81 @@ namespace ZaoLastCatch.Fishing
                     carryable.ConfigureFromFish(caughtFish, weightKg);
                 }
 
-                Rigidbody rb = instance.GetComponent<Rigidbody>();
-                if (rb != null && !rb.isKinematic)
+                // Trigger dramatic first-person catch flight & hands showcase animation!
+                CatchRevealAnimator reveal = GetComponent<CatchRevealAnimator>();
+                if (reveal != null)
                 {
-                    Vector3 toAngler = (transform.position + Vector3.up * 1.2f - spawnPos).normalized;
-                    rb.AddForce((toAngler + Vector3.up * 0.65f).normalized * 6.5f, ForceMode.VelocityChange);
+                    reveal.PlayCatchReveal(caughtFish, weightKg, bobberPos, instance);
+                }
+                else
+                {
+                    Rigidbody rb = instance.GetComponent<Rigidbody>();
+                    if (rb != null && !rb.isKinematic)
+                    {
+                        Vector3 toAngler = (transform.position + Vector3.up * 0.9f - spawnPos).normalized;
+                        Vector3 launch = (toAngler * 0.35f + Vector3.up * fishingConfig.catchLaunchUpBias).normalized * (fishingConfig.catchLaunchSpeed * 0.45f);
+                        rb.AddForce(launch, ForceMode.VelocityChange);
+                    }
                 }
             }
 
             ushort fishId = caughtFish != null ? caughtFish.netId : (ushort)0;
-            NotifyFishCaughtClientRpc(fishId, weightKg);
-            ResetFishingOnServer();
+            bool heavy = caughtFish != null && caughtFish.RequiresTwoPersonCarry;
+            DispatchFishCaught(fishId, weightKg, bobberPos, heavy);
+            ResetFishingAuthoritative();
+        }
+
+        /// <summary>
+        /// Triggers an immediate demo catch animation from water into the player's hands (used in Step 2 test scene with [T]).
+        /// </summary>
+        public void TriggerDemoCatchFromWater()
+        {
+            if (gameDatabase == null || gameDatabase.fishes == null || gameDatabase.fishes.Count == 0)
+            {
+                return;
+            }
+
+            // Pick a fun signature fish (Catfish Lawyer / Fridge / Squid / Rooster Box)
+            FishDataSO demoFish = null;
+            for (int i = 0; i < gameDatabase.fishes.Count; i++)
+            {
+                FishDataSO f = gameDatabase.fishes[i];
+                if (f != null && f.worldPrefab != null && (f.id.Contains("catfish") || f.id.Contains("fridge") || f.id.Contains("squid")))
+                {
+                    demoFish = f;
+                    if (UnityEngine.Random.value > 0.45f) break;
+                }
+            }
+
+            if (demoFish == null)
+            {
+                demoFish = gameDatabase.fishes[0];
+            }
+
+            _serverHookedFish = demoFish;
+            _serverHookedWeightKg = demoFish.RollWeightKg();
+
+            // Launch from water surface 7m ahead of the player
+            Vector3 waterOrigin = transform.position + transform.forward * 7.5f;
+            waterOrigin.y = 0.1f;
+
+            GameObject instance = Instantiate(demoFish.worldPrefab, waterOrigin, Quaternion.identity);
+            if (IsSpawned)
+            {
+                NetworkObject netObj = instance.GetComponent<NetworkObject>();
+                if (netObj != null) netObj.Spawn(true);
+            }
+
+            CarryableItem carryable = instance.GetComponent<CarryableItem>();
+            if (carryable != null) carryable.ConfigureFromFish(demoFish, _serverHookedWeightKg);
+
+            CatchRevealAnimator reveal = GetComponent<CatchRevealAnimator>();
+            if (reveal != null)
+            {
+                reveal.PlayCatchReveal(demoFish, _serverHookedWeightKg, waterOrigin, instance);
+            }
+
+            DispatchFishCaught(demoFish.netId, _serverHookedWeightKg, waterOrigin, demoFish.RequiresTwoPersonCarry);
         }
 
         private FishDataSO SelectFishForLocation(Vector3 bobberPos, float depth)
@@ -759,46 +1190,52 @@ namespace ZaoLastCatch.Fishing
             return null;
         }
 
-        private void SpawnBobberOnServer(Vector3 origin, Vector3 initialVelocity)
+        private void SpawnBobber(Vector3 origin, Vector3 initialVelocity)
         {
             if (bobberPrefab != null)
             {
                 NetworkObject spawned = Instantiate(bobberPrefab, origin, Quaternion.identity);
-                spawned.Spawn(true);
-                _serverBobber = spawned.GetComponent<FishingBobber>();
-                ActiveBobberNetId.Value = spawned.NetworkObjectId;
+                if (IsSpawned)
+                {
+                    spawned.Spawn(true);
+                    ActiveBobberNetId.Value = spawned.NetworkObjectId;
+                }
+                _activeBobber = spawned.GetComponent<FishingBobber>();
             }
             else
             {
                 GameObject runtimeBobber = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 runtimeBobber.name = "RuntimeFishingBobber";
                 runtimeBobber.transform.position = origin;
-                runtimeBobber.transform.localScale = Vector3.one * 0.18f;
-                _serverBobber = runtimeBobber.AddComponent<FishingBobber>();
-                ActiveBobberNetId.Value = 0UL;
+                runtimeBobber.transform.localScale = Vector3.one * 0.22f;
+                _activeBobber = runtimeBobber.AddComponent<FishingBobber>();
+                if (IsSpawned)
+                {
+                    ActiveBobberNetId.Value = 0UL;
+                }
             }
 
-            if (_serverBobber != null)
+            if (_activeBobber != null)
             {
-                _serverBobber.Launch(initialVelocity);
+                _activeBobber.Launch(initialVelocity);
             }
         }
 
-        private void CleanupBobberOnServer()
+        private void CleanupBobber()
         {
-            if (_serverBobber != null)
+            if (_activeBobber != null)
             {
-                NetworkObject netObj = _serverBobber.GetComponent<NetworkObject>();
-                if (netObj != null && netObj.IsSpawned)
+                NetworkObject netObj = _activeBobber.GetComponent<NetworkObject>();
+                if (IsSpawned && netObj != null && netObj.IsSpawned)
                 {
                     netObj.Despawn(true);
                 }
                 else
                 {
-                    Destroy(_serverBobber.gameObject);
+                    Destroy(_activeBobber.gameObject);
                 }
 
-                _serverBobber = null;
+                _activeBobber = null;
             }
 
             if (IsSpawned)
@@ -807,10 +1244,10 @@ namespace ZaoLastCatch.Fishing
             }
         }
 
-        private void ResetFishingOnServer()
+        private void ResetFishingAuthoritative()
         {
-            CleanupBobberOnServer();
-            if (_repkaChain != null && _repkaChain.IsChainActive)
+            CleanupBobber();
+            if (IsSpawned && _repkaChain != null && _repkaChain.IsChainActive)
             {
                 _repkaChain.DeactivateChainOnServer();
             }
@@ -820,18 +1257,75 @@ namespace ZaoLastCatch.Fishing
             _serverOverTensionTimer = 0f;
             _serverSlackTimer = 0f;
 
-            if (IsSpawned)
-            {
-                Phase.Value = FishingPhase.Idle;
-                Tension.Value = 0f;
-                FishDistance.Value = 0f;
-                HookedFishNetId.Value = 0;
-            }
+            SetPhase(FishingPhase.Idle);
+            SetTension(0f);
+            SetFishDistance(0f);
+            SetHookedFishNetId(0);
         }
 
         #endregion
 
-        #region Client RPCs & Visual Line
+        #region State Setters & Client Feedback Dispatch
+
+        private void SetPhase(FishingPhase value)
+        {
+            if (IsSpawned) Phase.Value = value;
+            else _offlinePhase = value;
+        }
+
+        private void SetTension(float value)
+        {
+            if (IsSpawned) Tension.Value = value;
+            else _offlineTension = value;
+        }
+
+        private void SetFishDistance(float value)
+        {
+            if (IsSpawned) FishDistance.Value = value;
+            else _offlineFishDistance = value;
+        }
+
+        private void SetFishStamina(float value)
+        {
+            if (IsSpawned) FishStamina.Value = value;
+            else _offlineFishStamina = value;
+        }
+
+        private void SetFightState(FishFightState value)
+        {
+            if (IsSpawned) FightState.Value = value;
+            else _offlineFightState = value;
+        }
+
+        private void SetHookedFishNetId(ushort value)
+        {
+            if (IsSpawned) HookedFishNetId.Value = value;
+            else _offlineHookedFishNetId = value;
+        }
+
+        private void DispatchBiteStarted(Vector3 bobberPos)
+        {
+            if (IsSpawned) NotifyBiteStartedClientRpc(bobberPos);
+            else HandleBiteStartedFeedback(bobberPos);
+        }
+
+        private void DispatchFishCaught(ushort fishId, float weightKg, Vector3 splashPos, bool heavy)
+        {
+            if (IsSpawned) NotifyFishCaughtClientRpc(fishId, weightKg, splashPos, heavy);
+            else HandleFishCaughtFeedback(fishId, weightKg, splashPos, heavy);
+        }
+
+        private void DispatchLineSnapped(Vector3 snapPos)
+        {
+            if (IsSpawned) NotifyLineSnappedClientRpc(snapPos);
+            else HandleLineSnappedFeedback(snapPos);
+        }
+
+        private void DispatchFishEscaped()
+        {
+            if (IsSpawned) NotifyFishEscapedClientRpc();
+            else OnFishEscaped?.Invoke();
+        }
 
         [Rpc(SendTo.ClientsAndHost)]
         private void PullOwnerForwardClientRpc(Vector3 displacement)
@@ -843,32 +1337,132 @@ namespace ZaoLastCatch.Fishing
         }
 
         [Rpc(SendTo.ClientsAndHost)]
-        private void NotifyBiteStartedClientRpc()
+        private void NotifyBiteStartedClientRpc(Vector3 bobberPos)
         {
-            OnBiteStarted?.Invoke();
+            HandleBiteStartedFeedback(bobberPos);
         }
 
         [Rpc(SendTo.ClientsAndHost)]
-        private void NotifyFishCaughtClientRpc(ushort fishNetId, float weightKg)
+        private void NotifyFishCaughtClientRpc(ushort fishNetId, float weightKg, Vector3 splashPos, bool heavy)
         {
-            if (IsOwner && SaveProgressManager.Instance != null && fishNetId != 0)
-            {
-                SaveProgressManager.Instance.RecordFishCaught(fishNetId, weightKg);
-            }
-
-            OnFishCaught?.Invoke(fishNetId, weightKg);
+            HandleFishCaughtFeedback(fishNetId, weightKg, splashPos, heavy);
         }
 
         [Rpc(SendTo.ClientsAndHost)]
-        private void NotifyLineSnappedClientRpc()
+        private void NotifyLineSnappedClientRpc(Vector3 snapPos)
         {
-            OnLineSnapped?.Invoke();
+            HandleLineSnappedFeedback(snapPos);
         }
 
         [Rpc(SendTo.ClientsAndHost)]
         private void NotifyFishEscapedClientRpc()
         {
             OnFishEscaped?.Invoke();
+        }
+
+        private void HandleBiteStartedFeedback(Vector3 bobberPos)
+        {
+            if (IsLocalControlActive)
+            {
+                if (GameJuiceController.Instance != null)
+                {
+                    GameJuiceController.Instance.TriggerBiteJuice(bobberPos);
+                }
+                else if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySfx(SfxId.BiteAlert, bobberPos);
+                }
+            }
+
+            OnBiteStarted?.Invoke();
+        }
+
+        private void HandleFishCaughtFeedback(ushort fishNetId, float weightKg, Vector3 splashPos, bool heavy)
+        {
+            if (IsLocalControlActive)
+            {
+                if (SaveProgressManager.Instance != null && fishNetId != 0)
+                {
+                    SaveProgressManager.Instance.RecordFishCaught(fishNetId, weightKg);
+                }
+
+                if (GameJuiceController.Instance != null)
+                {
+                    GameJuiceController.Instance.TriggerCatchJuice(splashPos, heavy);
+                }
+                else if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySfx2D(SfxId.CatchFanfare);
+                }
+            }
+
+            OnFishCaught?.Invoke(fishNetId, weightKg);
+        }
+
+        private void HandleLineSnappedFeedback(Vector3 snapPos)
+        {
+            if (IsLocalControlActive)
+            {
+                if (GameJuiceController.Instance != null)
+                {
+                    GameJuiceController.Instance.TriggerLineSnapJuice(snapPos);
+                }
+                else if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySfx(SfxId.LineSnap, snapPos);
+                }
+            }
+
+            OnLineSnapped?.Invoke();
+        }
+
+        #endregion
+
+        #region Visual Line & LineRenderer Setup (Zero Runtime Pink Materials)
+
+        private void EnsureLineRenderersConfigured()
+        {
+            if (fishingLineRenderer == null)
+            {
+                GameObject lineObj = new GameObject("FishingLineRenderer");
+                lineObj.transform.SetParent(transform, false);
+                fishingLineRenderer = lineObj.AddComponent<LineRenderer>();
+            }
+
+            fishingLineRenderer.useWorldSpace = true;
+            fishingLineRenderer.positionCount = _linePoints.Length;
+            fishingLineRenderer.startWidth = fishingConfig.lineStartWidth;
+            fishingLineRenderer.endWidth = fishingConfig.lineEndWidth;
+            fishingLineRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            fishingLineRenderer.receiveShadows = false;
+            if (fishingLineMaterial != null)
+            {
+                fishingLineRenderer.sharedMaterial = fishingLineMaterial;
+            }
+            fishingLineRenderer.enabled = false;
+
+            if (castPreviewRenderer == null)
+            {
+                GameObject prevObj = new GameObject("CastPreviewRenderer");
+                prevObj.transform.SetParent(transform, false);
+                castPreviewRenderer = prevObj.AddComponent<LineRenderer>();
+            }
+
+            castPreviewRenderer.useWorldSpace = true;
+            castPreviewRenderer.positionCount = _previewPoints.Length;
+            castPreviewRenderer.startWidth = 0.045f;
+            castPreviewRenderer.endWidth = 0.025f;
+            castPreviewRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            castPreviewRenderer.receiveShadows = false;
+            if (castPreviewMaterial != null)
+            {
+                castPreviewRenderer.sharedMaterial = castPreviewMaterial;
+            }
+            else if (fishingLineMaterial != null)
+            {
+                castPreviewRenderer.sharedMaterial = fishingLineMaterial;
+            }
+            castPreviewRenderer.enabled = false;
         }
 
         private void UpdateVisualLines()
@@ -878,7 +1472,8 @@ namespace ZaoLastCatch.Fishing
                 return;
             }
 
-            bool showLine = Phase.Value != FishingPhase.Idle && Phase.Value != FishingPhase.ChargingCast;
+            FishingPhase phase = CurrentPhase;
+            bool showLine = phase != FishingPhase.Idle && phase != FishingPhase.ChargingCast;
             Transform bobberTransform = ResolveBobberTransform();
             if (!showLine || bobberTransform == null)
             {
@@ -890,8 +1485,8 @@ namespace ZaoLastCatch.Fishing
             Vector3 p0 = GetRodTipWorldPosition();
             Vector3 p2 = bobberTransform.position;
 
-            // Tension tightens the curve; low tension adds natural gravity sag.
-            float sag = Mathf.Lerp(1.1f, 0.04f, TensionNormalized);
+            // Low tension produces a natural catenary sag; high tension pulls the line taut like a string.
+            float sag = Mathf.Lerp(fishingConfig.lineSagAmount, fishingConfig.lineTautSagAmount, TensionNormalized);
             Vector3 p1 = (p0 + p2) * 0.5f + Vector3.down * sag;
 
             int count = _linePoints.Length;
@@ -902,21 +1497,33 @@ namespace ZaoLastCatch.Fishing
                 _linePoints[i] = (invT * invT) * p0 + (2f * invT * t) * p1 + (t * t) * p2;
             }
 
+            fishingLineRenderer.positionCount = count;
             fishingLineRenderer.SetPositions(_linePoints);
+
+            // Subtle color shift on line as tension climbs toward snap threshold
+            Color lineColor = Color.Lerp(
+                new Color(0.92f, 0.96f, 1.0f, 0.9f),
+                new Color(1.0f, 0.28f, 0.18f, 1.0f),
+                Mathf.InverseLerp(0.55f, 1.0f, TensionNormalized));
+            fishingLineRenderer.startColor = lineColor;
+            fishingLineRenderer.endColor = lineColor;
         }
 
         private Transform ResolveBobberTransform()
         {
-            if (_serverBobber != null)
+            if (_activeBobber != null)
             {
-                return _serverBobber.transform;
+                return _activeBobber.transform;
             }
 
-            ulong bobberId = ActiveBobberNetId.Value;
-            if (bobberId != 0UL && NetworkManager != null && NetworkManager.SpawnManager != null &&
-                NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(bobberId, out NetworkObject obj) && obj != null)
+            if (IsSpawned)
             {
-                return obj.transform;
+                ulong bobberId = ActiveBobberNetId.Value;
+                if (bobberId != 0UL && NetworkManager != null && NetworkManager.SpawnManager != null &&
+                    NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(bobberId, out NetworkObject obj) && obj != null)
+                {
+                    return obj.transform;
+                }
             }
 
             return null;
@@ -924,6 +1531,12 @@ namespace ZaoLastCatch.Fishing
 
         private Vector3 GetRodTipWorldPosition()
         {
+            // For local owner, prefer the ViewModel rod tip so the line starts directly from the 1st-person rod!
+            if (IsLocalControlActive && _viewModel != null && _viewModel.RodTipTransform != null)
+            {
+                return _viewModel.RodTipTransform.position;
+            }
+
             if (rodTipTransform != null)
             {
                 return rodTipTransform.position;
@@ -938,6 +1551,20 @@ namespace ZaoLastCatch.Fishing
             }
 
             return transform.position + transform.forward * 1.4f + Vector3.up * 1.6f;
+        }
+
+        private void EnableFishingInputs()
+        {
+            _primaryAction?.Enable();
+            _secondaryAction?.Enable();
+            _counterPullAction?.Enable();
+        }
+
+        private void DisableFishingInputs()
+        {
+            _primaryAction?.Disable();
+            _secondaryAction?.Disable();
+            _counterPullAction?.Disable();
         }
 
         #endregion

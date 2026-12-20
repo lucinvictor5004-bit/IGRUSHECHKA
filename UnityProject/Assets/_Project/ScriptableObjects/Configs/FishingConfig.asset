@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40bcfbbb4f5561a40a792656c6119935, type: 3}
+  m_Name: FishingConfig
+  m_EditorClassIdentifier: 
+  minCastCharge: 0.15
+  maxCastCharge: 1.4
+  minCastSpeed: 8.5
+  maxCastSpeed: 22.5
+  castUpAngle: 28
+  castPreviewPointCount: 16
+  castPreviewTimeStep: 0.11
+  minBiteWait: 4
+  maxBiteWait: 12
+  firstMinuteQuickBiteWait: {x: 3, y: 6}
+  firstMinuteWindowSeconds: 60
+  nibbleLeadSeconds: 1.2
+  hookWindow: 1.4
+  baseReelSpeed: 2.6
+  thrashReelEfficiency: 0.35
+  tensionRiseRate: 0.38
+  tiredTensionRiseRate: 0.12
+  tensionDecayRate: 0.3
+  thrashIdleTensionRise: 0.06
+  initialHookTension: 0.25
+  maxTensionCap: 1.25
+  snapThreshold: 1
+  snapGraceSeconds: 0.85
+  slackThreshold: 0.05
+  slackEscapeSeconds: 2.5
+  catchDistance: 1.6
+  maxFishDistance: 35
+  rodYankDistance: 1.5
+  rodYankTensionSpike: 0.24
+  rodYankCooldown: 0.75
+  counterPullTensionMultiplier: 0.65
+  counterPullStaminaDrain: 15
+  normalStaminaDrain: 7.5
+  heavyFishSoloDragSpeed: 1.8
+  tiredDurationRange: {x: 2, y: 3}
+  thrashDurationRange: {x: 1.5, y: 3}
+  inputSendIntervalSeconds: 0.05
+  linePointCount: 12
+  lineSagAmount: 1.15
+  lineTautSagAmount: 0.04
+  lineStartWidth: 0.012
+  lineEndWidth: 0.008
+  reelTickIntervalMin: 0.09
+  reelTickIntervalMax: 0.24
+  creakTensionThreshold: 0.75
+  creakSfxCooldown: 0.65
+  highTensionShakeIntensity: 0.08
+  catchLaunchSpeed: 6.2
+  catchLaunchUpBias: 0.65
+  snapRagdollDuration: 1.5
+  snapRagdollImpulse: 6

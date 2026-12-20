@@ -3,9 +3,74 @@ guid: 8a3085db7ff1d71448d821e304e58dbc
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_Badge02_Mat
+    second: {fileID: 2100000, guid: 5496e2d8394deb647ba22ac5cd701278, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_BootSole_Mat
+    second: {fileID: 2100000, guid: 588ec7f01a7e06b4d830da1913960ac8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_EyeMat
+    second: {fileID: 2100000, guid: 37ef59fbe651de546a7a98421e80ba04, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_FishingCord_Mat
+    second: {fileID: 2100000, guid: 0baae96b9cfc51447a875f097cd8f586, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_Hair_Mat
+    second: {fileID: 2100000, guid: 9201b1b258221d4408c7804fadb78703, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_OversizeTee_Mat
+    second: {fileID: 2100000, guid: 205ff547358aec04bb9dccb43331a310, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_PinkToy_Mat
+    second: {fileID: 2100000, guid: bbfef3543e634d849afd8c9f474d2cab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_Shorts_Mat
+    second: {fileID: 2100000, guid: e3cde4a455aeffe418e5ee7695980705, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_Skin_Mat
+    second: {fileID: 2100000, guid: 6936a0311a8e8114ba1fe01bd52210fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nekit_YellowBoots_Mat
+    second: {fileID: 2100000, guid: 678470342a869e74fa3e0530ebbe2594, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_ArmbandOrange_Mat
+    second: {fileID: 2100000, guid: 6a434356db83a1941a5b577d4c5cf101, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_HarnessYellow_Mat
+    second: {fileID: 2100000, guid: b87338765e78cf24495961af8264e4d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Reflective_Mat
+    second: {fileID: 2100000, guid: c578feb66c123f54184d1e120ef1e073, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

@@ -4,6 +4,7 @@ using UnityEngine;
 using ZaoLastCatch.Audio;
 using ZaoLastCatch.Core;
 using ZaoLastCatch.Networking;
+using ZaoLastCatch.Player;
 
 namespace ZaoLastCatch.Economy
 {
@@ -30,6 +31,7 @@ namespace ZaoLastCatch.Economy
 
         [Header("References")]
         [SerializeField] private GameDatabaseSO gameDatabase;
+        [SerializeField] private EconomyConfigSO economyConfig;
         [SerializeField] private DayNightAtmosphereController atmosphereController;
 
         [Header("Timing Defaults")]
@@ -79,13 +81,31 @@ namespace ZaoLastCatch.Economy
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Server);
 
+        public EconomyConfigSO EconomyConfig => economyConfig;
+        public string LastReprimandTitle { get; private set; } = string.Empty;
         public float RemainingShiftSeconds => Mathf.Max(0f, ShiftDurationSeconds.Value - ShiftElapsedSeconds.Value);
         public ShiftPhase CurrentDayPhase => atmosphereController != null ? atmosphereController.CurrentPhase : ShiftPhase.Day;
         public bool IsBossShift => CurrentShiftNumber.Value >= 5;
+        public int ActivePlayerCount => GetCurrentPlayerCount();
+
+        public float GetScaledThreatCountMultiplier()
+        {
+            return economyConfig != null
+                ? economyConfig.GetThreatCountMultiplier(GetCurrentPlayerCount())
+                : 1.0f;
+        }
+
+        public float GetScaledRewardMultiplier()
+        {
+            return economyConfig != null
+                ? economyConfig.GetRewardMultiplier(GetCurrentPlayerCount())
+                : 1.0f;
+        }
 
         public event Action<ShiftCycleState> OnCycleStateChanged;
         public event Action<int, int> OnQuotaProgressChanged;
         public event Action<int> OnBudgetChanged;
+        public event Action<string, int> OnQuotaFailedWithReprimand;
 
         private float _stateTimer;
         private bool _sirenTriggeredThisShift;
@@ -209,8 +229,7 @@ namespace ZaoLastCatch.Economy
                 return;
             }
 
-            // 30% budget penalty for retrying the failed shift (GDD 2.1).
-            BrigadeBudgetRubles.Value = Mathf.RoundToInt(BrigadeBudgetRubles.Value * 0.7f);
+            // Reprimand 25% bonus deduction was already applied during evaluation (never wipes gear/progress!).
             StartBriefingOnServer(CurrentShiftNumber.Value);
         }
 
@@ -239,14 +258,27 @@ namespace ZaoLastCatch.Economy
             ShiftConfigSO cfg = gameDatabase != null ? gameDatabase.GetShift(CurrentShiftNumber.Value) : null;
 
             int playerCount = GetCurrentPlayerCount();
-            CurrentQuotaRubles.Value = cfg != null ? cfg.GetScaledQuota(playerCount) : defaultBaseQuota * CurrentShiftNumber.Value;
-            ShiftDurationSeconds.Value = cfg != null ? cfg.durationSeconds : defaultShiftDuration;
+            if (economyConfig != null)
+            {
+                CurrentQuotaRubles.Value = economyConfig.GetScaledQuota(CurrentShiftNumber.Value, playerCount);
+                ShiftDurationSeconds.Value = economyConfig.shiftDurationSeconds;
+                briefingDurationSeconds = economyConfig.briefingDurationSeconds;
+                sirenWarningSeconds = economyConfig.sirenWarningSeconds;
+                evaluationPauseSeconds = economyConfig.evaluationPauseSeconds;
+            }
+            else
+            {
+                CurrentQuotaRubles.Value = cfg != null ? cfg.GetScaledQuota(playerCount) : defaultBaseQuota * CurrentShiftNumber.Value;
+                ShiftDurationSeconds.Value = cfg != null ? cfg.durationSeconds : defaultShiftDuration;
+            }
+
             ShiftElapsedSeconds.Value = 0f;
             CollectedShiftRubles.Value = 0;
             IsBunkerOpen.Value = true;
             _sirenTriggeredThisShift = false;
             _stateTimer = briefingDurationSeconds;
 
+            ReviveAllDownedPlayersOnServer();
             CycleState.Value = ShiftCycleState.Briefing;
 
             string startLine = cfg != null && !string.IsNullOrWhiteSpace(cfg.zinaidaStartLine)
@@ -255,6 +287,29 @@ namespace ZaoLastCatch.Economy
             DispatcherZinaidaController.Instance?.SpeakPresetOnServer(
                 IsBossShift ? ZinaidaLineType.BossSpawned : ZinaidaLineType.ShiftStart,
                 startLine);
+        }
+
+        private void ReviveAllDownedPlayersOnServer()
+        {
+            if (!IsServer || NetworkManager == null || NetworkManager.ConnectedClientsList == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < NetworkManager.ConnectedClientsList.Count; i++)
+            {
+                NetworkObject playerObj = NetworkManager.ConnectedClientsList[i].PlayerObject;
+                if (playerObj == null)
+                {
+                    continue;
+                }
+
+                PlayerHealthAndRagdoll health = playerObj.GetComponent<PlayerHealthAndRagdoll>();
+                if (health != null && (health.IsDowned.Value || health.IsSoldAsBiomass.Value))
+                {
+                    health.ReviveForNewShiftOnServer();
+                }
+            }
         }
 
         private void BeginActiveShiftOnServer()
@@ -273,11 +328,14 @@ namespace ZaoLastCatch.Economy
         private void FinalizeQuotaEvaluationOnServer()
         {
             ShiftConfigSO cfg = gameDatabase != null ? gameDatabase.GetShift(CurrentShiftNumber.Value) : null;
+            int playerCount = GetCurrentPlayerCount();
 
             if (CollectedShiftRubles.Value >= CurrentQuotaRubles.Value)
             {
                 int surplus = CollectedShiftRubles.Value - CurrentQuotaRubles.Value;
-                int shiftBonus = 50 + CurrentShiftNumber.Value * 25;
+                int shiftBonus = economyConfig != null
+                    ? economyConfig.GetShiftCompletionBonus(CurrentShiftNumber.Value, playerCount)
+                    : 50 + CurrentShiftNumber.Value * 25;
                 BrigadeBudgetRubles.Value += surplus + shiftBonus;
 
                 if (CurrentShiftNumber.Value >= 5)
@@ -296,10 +354,58 @@ namespace ZaoLastCatch.Economy
             }
             else
             {
+                // Funny reprimand penalty: 25% bonus deduction, NEVER wipes gear or progression!
+                int penalty = economyConfig != null
+                    ? economyConfig.CalculateFailurePenaltyRubles(BrigadeBudgetRubles.Value)
+                    : Mathf.RoundToInt(BrigadeBudgetRubles.Value * 0.25f);
+                if (penalty > 0)
+                {
+                    BrigadeBudgetRubles.Value = Mathf.Max(0, BrigadeBudgetRubles.Value - penalty);
+                }
+
+                string reprimand = economyConfig != null
+                    ? economyConfig.GetRandomReprimandTitle()
+                    : "Штраф-выговор от Гендира (-25% премии)";
+                LastReprimandTitle = reprimand;
+
                 CycleState.Value = ShiftCycleState.QuotaFailed;
-                DispatcherZinaidaController.Instance?.SpeakPresetOnServer(
-                    ZinaidaLineType.ShiftFail,
-                    cfg != null ? cfg.zinaidaFailLine : null);
+                NotifyReprimandClientRpc(reprimand, penalty);
+
+                string failLine = $"{reprimand}! Снаряжение и лодка сохранены — закрывайте недостачу на повторной смене!";
+                DispatcherZinaidaController.Instance?.SpeakPresetOnServer(ZinaidaLineType.ShiftFail, failLine);
+            }
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        private void NotifyReprimandClientRpc(string reprimandTitle, int penaltyRubles)
+        {
+            LastReprimandTitle = reprimandTitle;
+            OnQuotaFailedWithReprimand?.Invoke(reprimandTitle, penaltyRubles);
+        }
+
+        [Rpc(SendTo.Server)]
+        public void DebugAddRublesServerRpc(int amount)
+        {
+            if (!IsServer)
+            {
+                return;
+            }
+
+            BrigadeBudgetRubles.Value = Mathf.Max(0, BrigadeBudgetRubles.Value + amount);
+            CollectedShiftRubles.Value = Mathf.Max(0, CollectedShiftRubles.Value + amount);
+        }
+
+        [Rpc(SendTo.Server)]
+        public void DebugCompleteQuotaServerRpc()
+        {
+            if (!IsServer)
+            {
+                return;
+            }
+
+            if (CollectedShiftRubles.Value < CurrentQuotaRubles.Value)
+            {
+                CollectedShiftRubles.Value = CurrentQuotaRubles.Value;
             }
         }
 

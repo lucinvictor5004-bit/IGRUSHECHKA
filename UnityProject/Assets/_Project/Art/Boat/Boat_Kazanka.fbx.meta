@@ -3,9 +3,74 @@ guid: a9b14f12c8872e04093fdce4f7ad6d04
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Blue_Tape
+    second: {fileID: 2100000, guid: c0ef672eed4feec4aa052266d53046de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_Gunwale
+    second: {fileID: 2100000, guid: 9d998a92938842f43b2d49e5baf402b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_Hull
+    second: {fileID: 2100000, guid: 85e2fef92d22d964f94e4fd85ee15737, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_HullInner
+    second: {fileID: 2100000, guid: 8e1614ee5db558b4f95782fa6b508b4f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_Metal
+    second: {fileID: 2100000, guid: 84d0ef098d62c0a43baa67aa9f2c524e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_Rust
+    second: {fileID: 2100000, guid: 7765f11c7e03b4d4ea5596a58519b122, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_Wood
+    second: {fileID: 2100000, guid: 5ec96fe643e60f84c93f269d9584607a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Kazanka_WoodLight
+    second: {fileID: 2100000, guid: 554e8b542ab3747468eea45b15e1d8f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Motor_Veterok
+    second: {fileID: 2100000, guid: 581be4633161ac248b625310850c3c07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rubber_Dark
+    second: {fileID: 2100000, guid: dbc3f8202b2cea744b2eb12a0e68064b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Searchlight_Glow
+    second: {fileID: 2100000, guid: 91685a35cc790e946aa7db3e3da84806, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_ZAO_Orange
+    second: {fileID: 2100000, guid: 64ec077d22ff5494ead70c575e5a7f61, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_ZAO_Sign
+    second: {fileID: 2100000, guid: d25c01eef009eb5418d2534384911252, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

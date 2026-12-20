@@ -3,9 +3,69 @@ guid: be92f741f1af6b1409fbda29b6101822
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_1C_Case
+    second: {fileID: 2100000, guid: 35f49ca0cfbef464da9d5d639979a678, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_1C_Screen
+    second: {fileID: 2100000, guid: 5829151ba343ac64889a8b65bcd7b668, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_Belly
+    second: {fileID: 2100000, guid: 81e536b1525e5db46a6f263d1031f861, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_BlueInk
+    second: {fileID: 2100000, guid: 06a02c17f10334f428da0a45e5beaf31, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_Brass
+    second: {fileID: 2100000, guid: 199cdd6a4a31a3841994fcacb14e3cf2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_CyanGlow
+    second: {fileID: 2100000, guid: d946fbb4b62a5e14596466c1fe665c91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_EyeGlow
+    second: {fileID: 2100000, guid: 604f73afa204a9c429d6e6a4134acfb3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_Fridge
+    second: {fileID: 2100000, guid: 4513c4783ae42cb49b8cb2d7cd585dd2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_Safe
+    second: {fileID: 2100000, guid: ef184016c0d2fdc469e2a598a69c14c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_Skin
+    second: {fileID: 2100000, guid: e47ce4688f983b147a276095a29a93c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_StampWood
+    second: {fileID: 2100000, guid: cb7615ba8cbb8fb40b6c92f96c41228c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Boss_Teeth
+    second: {fileID: 2100000, guid: a6286b0c4cee0194e9aa5032d0ef5e21, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

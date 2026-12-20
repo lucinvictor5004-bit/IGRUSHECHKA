@@ -63,6 +63,7 @@ namespace ZaoLastCatch.Player
         public float OxygenNormalized => Mathf.Clamp01(_currentOxygen / Mathf.Max(1f, maxOxygenSeconds));
         public bool IsUnderwater { get; private set; }
         public bool IsIncapacitated => IsDowned.Value || IsRagdolled.Value || IsSoldAsBiomass.Value;
+        public bool IsGodMode { get; set; }
 
         public event Action<float, DamageSource> OnDamaged;
         public event Action OnPlayerDowned;
@@ -184,7 +185,7 @@ namespace ZaoLastCatch.Player
         /// </summary>
         public void ApplyDamage(float amount, DamageSource source)
         {
-            if (!IsServer || amount <= 0f || IsDowned.Value || IsSoldAsBiomass.Value)
+            if (!IsServer || amount <= 0f || IsGodMode || IsDowned.Value || IsSoldAsBiomass.Value)
             {
                 return;
             }
@@ -246,6 +247,31 @@ namespace ZaoLastCatch.Player
             _tempRagdollTimer = 0f;
             _currentOxygen = maxOxygenSeconds;
             CurrentHp.Value = Mathf.Clamp(targetHp, 10f, maxHp);
+
+            if (bodyCarryable != null)
+            {
+                bodyCarryable.enabled = false;
+            }
+
+            NotifyRevivedClientRpc();
+        }
+
+        /// <summary>
+        /// Full revival at the start of a new shift (also restores players sold as biomass!).
+        /// </summary>
+        public void ReviveForNewShiftOnServer()
+        {
+            if (!IsServer)
+            {
+                return;
+            }
+
+            IsSoldAsBiomass.Value = false;
+            IsDowned.Value = false;
+            IsRagdolled.Value = false;
+            _tempRagdollTimer = 0f;
+            _currentOxygen = maxOxygenSeconds;
+            CurrentHp.Value = maxHp;
 
             if (bodyCarryable != null)
             {

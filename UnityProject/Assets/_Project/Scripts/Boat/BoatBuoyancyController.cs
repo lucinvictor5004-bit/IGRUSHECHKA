@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using ZaoLastCatch.Audio;
 using ZaoLastCatch.CarryPhysics;
+using ZaoLastCatch.Core;
+using ZaoLastCatch.Economy;
 using ZaoLastCatch.Networking;
 using ZaoLastCatch.Player;
 
@@ -16,6 +19,9 @@ namespace ZaoLastCatch.Boat
     [RequireComponent(typeof(Rigidbody))]
     public class BoatBuoyancyController : NetworkBehaviour, IInteractable
     {
+        [Header("Configuration (SO)")]
+        [SerializeField] private BoatConfigSO boatConfig;
+
         [Header("Buoyancy Points (6 Points: Bow/Mid/Stern x Port/Starboard)")]
         [SerializeField] private Transform[] buoyancyPoints;
         [SerializeField] private float hullMassKg = 220f;
@@ -86,6 +92,7 @@ namespace ZaoLastCatch.Boat
 
         private void Awake()
         {
+            ApplyBoatConfig();
             _rb = GetComponent<Rigidbody>();
             _rb.mass = hullMassKg;
             _rb.centerOfMass = centerOfMassOffset;
@@ -94,6 +101,38 @@ namespace ZaoLastCatch.Boat
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
 
             EnsureSixBuoyancyPoints();
+        }
+
+        private void ApplyBoatConfig()
+        {
+            if (boatConfig == null)
+            {
+                return;
+            }
+
+            hullMassKg = boatConfig.hullMassKg;
+            centerOfMassOffset = boatConfig.centerOfMassOffset;
+            buoyancyForcePerPoint = boatConfig.buoyancyForcePerPoint;
+            maxSubmersionDepth = boatConfig.maxSubmersionDepth;
+            waterLinearDrag = boatConfig.waterLinearDrag;
+            waterAngularDrag = boatConfig.waterAngularDrag;
+            estimatedPlayerMassKg = boatConfig.estimatedPlayerMassKg;
+            baseMaxCargoKg = boatConfig.baseMaxCargoKg;
+            upgradedMaxCargoKg = boatConfig.upgradedMaxCargoKg;
+            deckWeightTorqueMultiplier = boatConfig.deckWeightTorqueMultiplier;
+            baseCapsizeRollDegrees = boatConfig.baseCapsizeRollDegrees;
+            upgradedCapsizeRollDegrees = boatConfig.upgradedCapsizeRollDegrees;
+            capsizeHoldSeconds = boatConfig.capsizeHoldSeconds;
+            rightingRequiredSeconds = boatConfig.rightingRequiredSeconds;
+            rightingMaxDistance = boatConfig.rightingMaxDistance;
+        }
+
+        private int GetRequiredRightingHelpers()
+        {
+            int connected = NetworkManager != null && NetworkManager.ConnectedClientsIds != null
+                ? NetworkManager.ConnectedClientsIds.Count
+                : 1;
+            return connected <= 1 ? 1 : 2;
         }
 
         public override void OnNetworkSpawn()
@@ -258,7 +297,8 @@ namespace ZaoLastCatch.Boat
                 RightingHelperCount.Value = activeRighters;
             }
 
-            if (activeRighters >= 2)
+            int requiredRighters = GetRequiredRightingHelpers();
+            if (activeRighters >= requiredRighters)
             {
                 _rightingTimer += dt;
                 RightingProgress.Value = Mathf.Clamp01(_rightingTimer / Mathf.Max(0.5f, rightingRequiredSeconds));
@@ -293,6 +333,38 @@ namespace ZaoLastCatch.Boat
                 helm.ForceEjectPilotOnServer();
             }
 
+            // Eject all passengers standing on deck into the water with a comical splash impulse!
+            float ejectImpulse = boatConfig != null ? boatConfig.capsizeEjectImpulse : 5.5f;
+            foreach (Transform playerT in _playersOnDeck)
+            {
+                if (playerT == null)
+                {
+                    continue;
+                }
+
+                Vector3 outDir = (playerT.position - transform.position);
+                outDir.y = 0f;
+                if (outDir.sqrMagnitude < 0.05f)
+                {
+                    outDir = transform.right * rollSign;
+                }
+                Vector3 ejectVec = (outDir.normalized * 0.8f + Vector3.up * 0.55f).normalized * ejectImpulse;
+
+                PlayerHealthAndRagdoll ragdoll = playerT.GetComponent<PlayerHealthAndRagdoll>();
+                if (ragdoll != null && !ragdoll.IsDowned.Value)
+                {
+                    ragdoll.TriggerTemporaryRagdoll(1.1f, ejectVec);
+                }
+
+                DeckRelativeSync deckSync = playerT.GetComponent<DeckRelativeSync>();
+                if (deckSync != null)
+                {
+                    deckSync.ExitBoatDeck();
+                }
+            }
+
+            _playersOnDeck.Clear();
+            DispatcherZinaidaController.Instance?.SpeakPresetOnServer(ZinaidaLineType.BoatCapsized);
             NotifyBoatCapsizedClientRpc();
         }
 
@@ -333,6 +405,11 @@ namespace ZaoLastCatch.Boat
         [Rpc(SendTo.ClientsAndHost)]
         private void NotifyBoatCapsizedClientRpc()
         {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySfx(SfxId.WaterSplashHeavy, transform.position, 1.0f);
+            }
+
             OnBoatCapsized?.Invoke();
         }
 
@@ -412,7 +489,13 @@ namespace ZaoLastCatch.Boat
                 return string.Empty;
             }
 
-            return $"[E] Перевернуть лодку — нужно 2 игрока ({RightingHelperCount.Value}/2)";
+            int req = GetRequiredRightingHelpers();
+            string basePrompt = boatConfig != null && !string.IsNullOrWhiteSpace(boatConfig.capsizeRecoveryPrompt)
+                ? boatConfig.capsizeRecoveryPrompt
+                : "[E] Перевернуть лодку «Казанка-М»";
+            return req <= 1
+                ? $"{basePrompt} (удерживайте [E])"
+                : $"{basePrompt} — нужно {req} игрока ({RightingHelperCount.Value}/{req})";
         }
 
         public bool CanInteract(GameObject interactor)

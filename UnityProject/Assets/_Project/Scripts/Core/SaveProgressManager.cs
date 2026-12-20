@@ -18,8 +18,9 @@ namespace ZaoLastCatch.Core
     {
         public float mouseSensitivity = 1.0f;
         public float gamepadSensitivity = 1.0f;
-        public float fieldOfView = 82f;
+        public float fieldOfView = 80f;
         public bool invertY;
+        public bool enableHeadbob = true;
         public float masterVolume = 0.85f;
         public float voiceVolume = 1.0f;
         public float micNoiseGate = 0.08f;

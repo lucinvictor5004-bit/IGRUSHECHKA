@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3746cf912310742bf01ca26992de6f, type: 3}
+  m_Name: Fish_14_rooster_box
+  m_EditorClassIdentifier: 
+  netId: 14
+  id: fish_14_rooster_box
+  displayName: "\u041A\u043E\u0440\u043E\u0431\u043A\u0430 \xAB\u041F\u0415\u0422\u0423\u0425\u0418
+    \u041D\u0410 \u041F\u041B\u0415\u041C\u042F\xBB"
+  encyclopediaDescription: "\u041B\u0435\u0433\u0435\u043D\u0434\u0430\u0440\u043D\u0430\u044F
+    \u043F\u0430\u0441\u0445\u0430\u043B\u043A\u0430 \u042D\u043B\u044C\u0434\u0430\u0440\u0430.
+    \u041A\u0443\u043A\u0430\u0440\u0435\u043A\u0430\u0435\u0442 \u043D\u0430 \u0432\u0435\u0441\u044C
+    \u0417\u0430\u0442\u043E\u043D \u0438 \u043F\u0440\u0438\u0432\u043B\u0435\u043A\u0430\u0435\u0442
+    \u0445\u0438\u0449\u043D\u0438\u043A\u043E\u0432!"
+  weightCategory: 1
+  rarity: 3
+  massKg: 22
+  weightRangeKg: {x: 19, y: 26}
+  basePriceRubles: 185
+  fightPattern: 3
+  pullResistance: 28
+  fishStamina: 48
+  thrashFrequency: 0.6
+  biteTimeRangeSeconds: {x: 10, y: 18}
+  targetReelTimeSeconds: {x: 10, y: 16}
+  preferredDepthRange: {x: 1, y: 6}
+  isFunnyTrash: 0
+  habitatZones: 0000000001000000
+  activeTimeMask: 7
+  uniqueEffect: 4
+  sinksInWater: 0
+  worldPrefab: {fileID: 2002103936652358636, guid: 37367af3e9dce054cb5e9f13b9b1c458, type: 3}
+  encyclopediaIcon: {fileID: 0}

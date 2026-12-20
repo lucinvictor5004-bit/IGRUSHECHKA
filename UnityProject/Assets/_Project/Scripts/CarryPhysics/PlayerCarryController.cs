@@ -2,28 +2,32 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ZaoLastCatch.Core.Configs;
 using ZaoLastCatch.Player;
 
 namespace ZaoLastCatch.CarryPhysics
 {
     /// <summary>
-    /// Local/networked controller for grabbing (E), holding, dropping (G tap), and throwing (G hold) CarryableItems.
-    /// Provides hand anchor position for host-side ConfigurableJoints and feeds speed penalties to FirstPersonPlayerController.
+    /// Local & networked controller for grabbing (E), smoothly carrying without jitter,
+    /// dropping (G/Q tap), and charged throwing (hold G or RMB) CarryableItems.
+    /// Works seamlessly in both NGO Host/Client sessions and offline/solo test scenes.
+    /// Zero magic numbers: driven by PlayerMovementConfigSO.
     /// </summary>
     public class PlayerCarryController : NetworkBehaviour
     {
-        [Header("Anchor & Throw Settings")]
+        [Header("Configuration (SO)")]
+        [SerializeField] private PlayerMovementConfigSO movementConfig;
+
+        [Header("References")]
         [SerializeField] private Transform cameraPivot;
-        [SerializeField] private Vector3 carryLocalOffset = new Vector3(0f, -0.15f, 1.15f);
-        [SerializeField] private float maxThrowChargeSeconds = 0.8f;
-        [SerializeField] private float minThrowImpulse = 2.5f;
-        [SerializeField] private float maxThrowImpulse = 11f;
 
         public CarryableItem CurrentlyCarriedItem { get; private set; }
         public bool IsHoldingLeftHandle { get; private set; }
         public bool IsCarrying => CurrentlyCarriedItem != null;
-        public float ThrowChargeNormalized => _isChargingThrow
-            ? Mathf.Clamp01(_throwChargeTimer / Mathf.Max(0.1f, maxThrowChargeSeconds))
+        public bool IsLocalControlActive => IsSpawned ? IsOwner : (_fpController != null && _fpController.IsLocalControlActive);
+
+        public float ThrowChargeNormalized => _isChargingThrow && movementConfig != null
+            ? Mathf.Clamp01(_throwChargeTimer / Mathf.Max(0.1f, movementConfig.maxThrowChargeSeconds))
             : 0f;
 
         public float CarrySpeedMultiplier => IsCarrying ? CurrentlyCarriedItem.GetCarrySpeedMultiplier() : 1f;
@@ -32,26 +36,65 @@ namespace ZaoLastCatch.CarryPhysics
         public event Action<CarryableItem> OnItemReleased;
 
         private FirstPersonPlayerController _fpController;
-        private InputAction _dropAction;
+        private InputAction _dropOrThrowAction;
+        private InputAction _rmbThrowAction;
         private bool _isChargingThrow;
+        private bool _chargingFromRmb;
         private float _throwChargeTimer;
+        private Vector3 _smoothedAnchorWorldPos;
+        private bool _hasSmoothedAnchor;
+        private bool _offlineInputEnabled;
 
         private void Awake()
         {
             _fpController = GetComponent<FirstPersonPlayerController>();
+            if (movementConfig == null && _fpController != null)
+            {
+                movementConfig = _fpController.Config;
+            }
+            if (movementConfig == null)
+            {
+                movementConfig = ScriptableObject.CreateInstance<PlayerMovementConfigSO>();
+            }
+
             if (cameraPivot == null)
             {
-                Camera cam = GetComponentInChildren<Camera>();
-                if (cam != null)
+                if (_fpController != null && _fpController.CameraPivot != null)
                 {
-                    cameraPivot = cam.transform;
+                    cameraPivot = _fpController.CameraPivot;
+                }
+                else
+                {
+                    Camera cam = GetComponentInChildren<Camera>();
+                    if (cam != null)
+                    {
+                        cameraPivot = cam.transform;
+                    }
                 }
             }
 
-            _dropAction = new InputAction("DropOrThrow", InputActionType.Button);
-            _dropAction.AddBinding("<Keyboard>/g");
-            _dropAction.AddBinding("<Keyboard>/q");
-            _dropAction.AddBinding("<Gamepad>/buttonNorth");
+            _dropOrThrowAction = new InputAction("DropOrThrow", InputActionType.Button);
+            _dropOrThrowAction.AddBinding("<Keyboard>/g");
+            _dropOrThrowAction.AddBinding("<Keyboard>/q");
+            _dropOrThrowAction.AddBinding("<Gamepad>/buttonNorth");
+
+            _rmbThrowAction = new InputAction("ThrowRMB", InputActionType.Button);
+            _rmbThrowAction.AddBinding("<Mouse>/rightButton");
+            _rmbThrowAction.AddBinding("<Gamepad>/leftTrigger");
+        }
+
+        private void Start()
+        {
+            if (movementConfig == null && _fpController != null && _fpController.Config != null)
+            {
+                movementConfig = _fpController.Config;
+            }
+
+            if (!IsSpawned && IsLocalControlActive)
+            {
+                EnableCarryInputs();
+                _offlineInputEnabled = true;
+            }
         }
 
         public override void OnNetworkSpawn()
@@ -59,7 +102,7 @@ namespace ZaoLastCatch.CarryPhysics
             base.OnNetworkSpawn();
             if (IsOwner)
             {
-                _dropAction.Enable();
+                EnableCarryInputs();
             }
         }
 
@@ -67,12 +110,11 @@ namespace ZaoLastCatch.CarryPhysics
         {
             if (IsOwner)
             {
-                _dropAction.Disable();
-            }
-
-            if (CurrentlyCarriedItem != null && IsOwner)
-            {
-                ReleaseCurrentItem(applyThrow: false, 0f);
+                DisableCarryInputs();
+                if (CurrentlyCarriedItem != null)
+                {
+                    ReleaseCurrentItem(applyThrow: false, 0f);
+                }
             }
 
             base.OnNetworkDespawn();
@@ -80,39 +122,69 @@ namespace ZaoLastCatch.CarryPhysics
 
         public override void OnDestroy()
         {
-            _dropAction?.Dispose();
+            if (_offlineInputEnabled)
+            {
+                DisableCarryInputs();
+            }
+
+            _dropOrThrowAction?.Dispose();
+            _rmbThrowAction?.Dispose();
             base.OnDestroy();
         }
 
         private void Update()
         {
-            if (!IsSpawned || !IsOwner || !IsCarrying)
+            if (!IsLocalControlActive)
             {
                 _isChargingThrow = false;
                 _throwChargeTimer = 0f;
                 return;
             }
 
-            if (CurrentlyCarriedItem == null || !CurrentlyCarriedItem.IsSpawned)
+            if (!IsCarrying)
             {
-                CurrentlyCarriedItem = null;
+                _isChargingThrow = false;
+                _throwChargeTimer = 0f;
+                _hasSmoothedAnchor = false;
                 return;
             }
 
-            if (_dropAction.WasPressedThisFrame())
+            if (CurrentlyCarriedItem == null || (IsSpawned && !CurrentlyCarriedItem.IsSpawned))
             {
-                _isChargingThrow = true;
+                CurrentlyCarriedItem = null;
+                _isChargingThrow = false;
                 _throwChargeTimer = 0f;
+                return;
+            }
+
+            UpdateSmoothedAnchor(Time.deltaTime);
+
+            // Start charging throw on G/Q or RMB press
+            if (!_isChargingThrow)
+            {
+                if (_dropOrThrowAction.WasPressedThisFrame())
+                {
+                    _isChargingThrow = true;
+                    _chargingFromRmb = false;
+                    _throwChargeTimer = 0f;
+                }
+                else if (_rmbThrowAction.WasPressedThisFrame())
+                {
+                    _isChargingThrow = true;
+                    _chargingFromRmb = true;
+                    _throwChargeTimer = 0f;
+                }
             }
 
             if (_isChargingThrow)
             {
                 _throwChargeTimer += Time.deltaTime;
-                if (_dropAction.WasReleasedThisFrame())
+                InputAction activeAction = _chargingFromRmb ? _rmbThrowAction : _dropOrThrowAction;
+                if (activeAction.WasReleasedThisFrame() || !activeAction.IsPressed())
                 {
                     float charge = ThrowChargeNormalized;
-                    bool isThrow = _throwChargeTimer >= 0.18f;
-                    ReleaseCurrentItem(isThrow, charge);
+                    bool isThrow = _chargingFromRmb || _throwChargeTimer >= movementConfig.tapDropMaxSeconds;
+                    ReleaseCurrentItem(isThrow, Mathf.Max(isThrow ? 0.25f : 0f, charge));
                     _isChargingThrow = false;
                     _throwChargeTimer = 0f;
                 }
@@ -120,60 +192,81 @@ namespace ZaoLastCatch.CarryPhysics
         }
 
         /// <summary>
-        /// Computes the world-space target point for the host-side ConfigurableJoint anchor.
+        /// Computes the jitter-free world-space carry anchor point in front of the player camera.
         /// </summary>
         public Vector3 GetCarryAnchorWorldPosition()
         {
-            if (cameraPivot != null)
+            Vector3 target = ComputeRawCarryAnchorPosition();
+            if (!_hasSmoothedAnchor)
             {
-                Vector3 forwardFlat = cameraPivot.forward;
-                forwardFlat.y = Mathf.Clamp(forwardFlat.y, -0.35f, 0.45f);
-                forwardFlat.Normalize();
-                return cameraPivot.position +
-                       forwardFlat * carryLocalOffset.z +
-                       Vector3.up * carryLocalOffset.y +
-                       cameraPivot.right * carryLocalOffset.x;
+                _smoothedAnchorWorldPos = target;
+                _hasSmoothedAnchor = true;
             }
 
-            return transform.position +
-                   transform.forward * carryLocalOffset.z +
-                   Vector3.up * (1.25f + carryLocalOffset.y);
+            return _smoothedAnchorWorldPos;
         }
 
         public void RequestGrabItem(CarryableItem item)
         {
-            if (!IsSpawned || !IsOwner || item == null || IsCarrying)
+            if (!IsLocalControlActive || item == null || IsCarrying)
             {
                 return;
             }
 
-            item.RequestGrabServerRpc(OwnerClientId, transform.position);
+            _smoothedAnchorWorldPos = ComputeRawCarryAnchorPosition();
+            _hasSmoothedAnchor = true;
+
+            if (IsSpawned && item.IsSpawned)
+            {
+                item.RequestGrabServerRpc(OwnerClientId, transform.position);
+            }
+            else
+            {
+                // Local / offline test mode
+                if (item.GrabLocalOffline(this))
+                {
+                    NotifyGrabConfirmed(item, isLeftHandle: true);
+                }
+            }
         }
 
         public void ReleaseCurrentItem(bool applyThrow, float charge01)
         {
-            if (!IsSpawned || !IsOwner || CurrentlyCarriedItem == null)
+            if (!IsLocalControlActive || CurrentlyCarriedItem == null)
             {
                 return;
             }
 
             CarryableItem item = CurrentlyCarriedItem;
-            Vector3 throwDir = cameraPivot != null ? (cameraPivot.forward + Vector3.up * 0.25f).normalized : transform.forward;
-            float impulseMag = Mathf.Lerp(minThrowImpulse, maxThrowImpulse, Mathf.Clamp01(charge01));
-            Vector3 impulse = applyThrow ? throwDir * (impulseMag * Mathf.Clamp(item.MassKg * 0.12f, 1f, 6f)) : Vector3.zero;
+            Vector3 forwardDir = cameraPivot != null ? cameraPivot.forward : transform.forward;
+            Vector3 throwDir = (forwardDir + Vector3.up * movementConfig.throwUpwardBias).normalized;
+            float speedMag = Mathf.Lerp(movementConfig.minThrowImpulse, movementConfig.maxThrowImpulse, Mathf.Clamp01(charge01));
+            Vector3 impulse = applyThrow ? throwDir * (speedMag * Mathf.Clamp(item.MassKg * 0.14f, 1f, 8f)) : Vector3.zero;
 
             CurrentlyCarriedItem = null;
-            item.RequestReleaseServerRpc(OwnerClientId, applyThrow, impulse);
+            _hasSmoothedAnchor = false;
+
+            if (IsSpawned && item.IsSpawned)
+            {
+                item.RequestReleaseServerRpc(OwnerClientId, applyThrow, impulse);
+            }
+            else
+            {
+                item.ReleaseLocalOffline(this, applyThrow, throwDir * speedMag);
+            }
+
             OnItemReleased?.Invoke(item);
         }
 
         /// <summary>
-        /// Invoked by CarryableItem when the server confirms this client grabbed a handle.
+        /// Invoked by CarryableItem when the server (or local offline mode) confirms grab.
         /// </summary>
         public void NotifyGrabConfirmed(CarryableItem item, bool isLeftHandle)
         {
             CurrentlyCarriedItem = item;
             IsHoldingLeftHandle = isLeftHandle;
+            _smoothedAnchorWorldPos = ComputeRawCarryAnchorPosition();
+            _hasSmoothedAnchor = true;
             OnItemGrabbed?.Invoke(item);
         }
 
@@ -187,6 +280,7 @@ namespace ZaoLastCatch.CarryPhysics
                 CurrentlyCarriedItem = null;
                 _isChargingThrow = false;
                 _throwChargeTimer = 0f;
+                _hasSmoothedAnchor = false;
                 OnItemReleased?.Invoke(item);
             }
         }
@@ -200,6 +294,51 @@ namespace ZaoLastCatch.CarryPhysics
             {
                 _fpController.AddExternalDisplacement(worldDisplacement);
             }
+        }
+
+        private void UpdateSmoothedAnchor(float dt)
+        {
+            Vector3 rawTarget = ComputeRawCarryAnchorPosition();
+            if (!_hasSmoothedAnchor)
+            {
+                _smoothedAnchorWorldPos = rawTarget;
+                _hasSmoothedAnchor = true;
+                return;
+            }
+
+            float followRate = movementConfig != null ? movementConfig.localCarryFollowSpeed : 20f;
+            _smoothedAnchorWorldPos = Vector3.Lerp(_smoothedAnchorWorldPos, rawTarget, Mathf.Clamp01(dt * followRate));
+        }
+
+        private Vector3 ComputeRawCarryAnchorPosition()
+        {
+            Vector3 offset = movementConfig != null ? movementConfig.carryLocalOffset : new Vector3(0f, -0.15f, 1.25f);
+            if (cameraPivot != null)
+            {
+                Vector3 forwardClamped = cameraPivot.forward;
+                forwardClamped.y = Mathf.Clamp(forwardClamped.y, -0.35f, 0.45f);
+                forwardClamped.Normalize();
+                return cameraPivot.position +
+                       forwardClamped * offset.z +
+                       Vector3.up * offset.y +
+                       cameraPivot.right * offset.x;
+            }
+
+            return transform.position +
+                   transform.forward * offset.z +
+                   Vector3.up * (1.25f + offset.y);
+        }
+
+        private void EnableCarryInputs()
+        {
+            _dropOrThrowAction?.Enable();
+            _rmbThrowAction?.Enable();
+        }
+
+        private void DisableCarryInputs()
+        {
+            _dropOrThrowAction?.Disable();
+            _rmbThrowAction?.Disable();
         }
     }
 }

@@ -3,9 +3,99 @@ guid: 4dc81b8bb5e552b49820a76a301d9b27
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_Badge05_Mat
+    second: {fileID: 2100000, guid: d616ab85c0f3b0b47a91dad4c1039a43, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_BlackPants_Mat
+    second: {fileID: 2100000, guid: 37b3873e095e65546910edd529d278f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_Boots_Mat
+    second: {fileID: 2100000, guid: a33543a3b2cc46c4fbad3cf70e27dbe5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_CompTee_Mat
+    second: {fileID: 2100000, guid: 051f20de492f4d44e9cac17e92474653, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_EyeMat
+    second: {fileID: 2100000, guid: febc55496f01ead4b911f6bd97a70694, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_GreenPatch_Mat
+    second: {fileID: 2100000, guid: 68a52a15892c2fa4fa5fa4e6cfa1c93f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_Hair_Mat
+    second: {fileID: 2100000, guid: 77820b97fe2e556449758b4342b14b63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_KraftCardboard_Mat
+    second: {fileID: 2100000, guid: 97632e57122dfef428c8d553456dc3cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_MA1Bomber_Mat
+    second: {fileID: 2100000, guid: 2e94fd11da4f07c45ae9498cacbe9d4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_PatchR_Mat
+    second: {fileID: 2100000, guid: 5524ffd88f4b22642aa3a6cdad2dea0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_RoosterFeather_Mat
+    second: {fileID: 2100000, guid: 25928bcf5fc318a4ebf121fe8937f287, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_RoostersBoxTxt_Mat
+    second: {fileID: 2100000, guid: 0c77904a76305da40bf6d5d6b4b97947, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_Skin_Mat
+    second: {fileID: 2100000, guid: 5785e39158d7a734c95b4ca5f3a2ba8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_Smiley12_Mat
+    second: {fileID: 2100000, guid: fdd2e201f364d2f44bd29211bb6158f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eldar_WhiteLogo_Mat
+    second: {fileID: 2100000, guid: b24793895001e27458d3ad77cab32270, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Buckle_Mat
+    second: {fileID: 2100000, guid: 4da3034a5f1a19749b43d99b6a197c4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_Orange_Mat
+    second: {fileID: 2100000, guid: ca396888f812b93459fc89536af18e6b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZAO_YellowTrim_Mat
+    second: {fileID: 2100000, guid: f317b0b597ff7944f97fe152e1dba95e, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
