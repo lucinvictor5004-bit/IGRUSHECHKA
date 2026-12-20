@@ -167,8 +167,7 @@ namespace ZaoLastCatch.Networking
                     var loginOptions = new LoginOptions
                     {
                         DisplayName = string.IsNullOrWhiteSpace(displayName) ? "Рыбак" : displayName.Trim(),
-                        EnableTTS = false,
-                        DisableAutomaticChannelTransmissionSwap = true
+                        EnableTTS = false
                     };
 
                     await VivoxService.Instance.LoginAsync(loginOptions);

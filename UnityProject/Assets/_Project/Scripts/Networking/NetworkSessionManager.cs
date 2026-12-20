@@ -784,5 +784,6 @@ namespace ZaoLastCatch.Networking
 
             return sb.ToString();
         }
+        #endregion
     }
 }

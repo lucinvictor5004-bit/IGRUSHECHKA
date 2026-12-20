@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3746cf912310742bf01ca26992de6f, type: 3}
+  m_Name: Fish_04_fish_04_pike_stapler
+  m_EditorClassIdentifier: 
+  netId: 4
+  id: fish_04_pike_stapler
+  displayName: "\u0429\u0443\u043A\u0430-\u0421\u0442\u0435\u043F\u043B\u0435\u0440"
+  encyclopediaDescription: "\u041A\u043B\u0430\u0446\u0430\u0435\u0442 \u0447\u0435\u043B\u044E\u0441\u0442\u044F\u043C\u0438
+    \u0438 \u0441\u0448\u0438\u0432\u0430\u0435\u0442 \u0448\u0442\u0430\u043D\u044B
+    \u043D\u0430\u043F\u0430\u0440\u043D\u0438\u043A\u043E\u0432 \u0441\u043A\u0440\u0435\u043F\u043A\u043E\u0439
+    \u211610."
+  weightCategory: 1
+  rarity: 1
+  massKg: 16
+  weightRangeKg: {x: 13.6, y: 18.4}
+  basePriceRubles: 75
+  pullResistance: 32
+  fishStamina: 55
+  thrashFrequency: 0.35
+  preferredDepthRange: {x: 1, y: 6}
+  habitatZones: 0100000002000000
+  activeTimeMask: 7
+  uniqueEffect: 0
+  sinksInWater: 0
+  worldPrefab: {fileID: 1816144818486664865, guid: cfb121cb7ea42f848a511babe725ca5b, type: 3}
+  encyclopediaIcon: {fileID: 0}

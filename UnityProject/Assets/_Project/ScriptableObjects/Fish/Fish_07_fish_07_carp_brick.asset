@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3746cf912310742bf01ca26992de6f, type: 3}
+  m_Name: Fish_07_fish_07_carp_brick
+  m_EditorClassIdentifier: 
+  netId: 7
+  id: fish_07_carp_brick
+  displayName: "\u041A\u0430\u0440\u043F-\u041A\u0438\u0440\u043F\u0438\u0447"
+  encyclopediaDescription: "\u0410\u043D\u043E\u043C\u0430\u043B\u044C\u043D\u0430\u044F
+    \u043F\u043B\u043E\u0442\u043D\u043E\u0441\u0442\u044C: \u0442\u043E\u043D\u0435\u0442
+    \u043A\u0430\u043C\u043D\u0435\u043C \u0437\u0430 3 \u0441\u0435\u043A\u0443\u043D\u0434\u044B
+    \u0438 \u0434\u0430\u0451\u0442 \u0434\u0432\u043E\u0439\u043D\u043E\u0439 \u043A\u0440\u0435\u043D."
+  weightCategory: 1
+  rarity: 1
+  massKg: 28
+  weightRangeKg: {x: 23.800001, y: 32.2}
+  basePriceRubles: 85
+  pullResistance: 34
+  fishStamina: 60
+  thrashFrequency: 0.35
+  preferredDepthRange: {x: 1, y: 6}
+  habitatZones: 02000000
+  activeTimeMask: 7
+  uniqueEffect: 0
+  sinksInWater: 1
+  worldPrefab: {fileID: 1816144818486664865, guid: cfb121cb7ea42f848a511babe725ca5b, type: 3}
+  encyclopediaIcon: {fileID: 0}

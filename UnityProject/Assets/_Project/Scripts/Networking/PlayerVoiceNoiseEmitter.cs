@@ -162,7 +162,7 @@ namespace ZaoLastCatch.Networking
             ReportVoiceNoiseServerRpc(quantized);
         }
 
-        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner, Delivery = RpcDelivery.Unreliable)]
+        [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable)]
         private void ReportVoiceNoiseServerRpc(byte quantizedLoudness)
         {
             float normalized = quantizedLoudness / 255f;

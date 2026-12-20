@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fe4241ce44efdd429d59a44cb68b752, type: 3}
+  m_Name: SfxLibrary
+  m_EditorClassIdentifier: 
+  rodCastWhoosh: {fileID: 8300000, guid: 07bba9db728b4ab4981f0c9d52a86381, type: 3}
+  waterSplashSmall: {fileID: 8300000, guid: 16c2fb3c9ab69114aa86bdbc5afb2a69, type: 3}
+  waterSplashHeavy: {fileID: 8300000, guid: 070a7b838d3e10146a5814ff3628aafa, type: 3}
+  biteAlert: {fileID: 8300000, guid: dcbf03bdd6577bf47a587253066ab59b, type: 3}
+  reelTick: {fileID: 8300000, guid: 3946b273e5723044a9109c936b226e8e, type: 3}
+  lineTensionCreak: {fileID: 8300000, guid: eca39f95e977bfb4fa5b0c3a262e03bf, type: 3}
+  lineSnap: {fileID: 8300000, guid: 1af1d334f837b494c893d96a67e56236, type: 3}
+  catchFanfare: {fileID: 8300000, guid: 69cc33cdf6b388d4a81c116903b32466, type: 3}
+  ragdollBonk: {fileID: 8300000, guid: 80985636ded7f184b9df39cb434cc08c, type: 3}
+  eelShock: {fileID: 8300000, guid: 32c990cd17bf7764ca0ac7924f91be0e, type: 3}
+  boatCreak: {fileID: 8300000, guid: 1b6d79160a77fd24bb7377aeafe41b17, type: 3}
+  boatMotorLoop: {fileID: 8300000, guid: a514fa163ea81994a8915f1e8d364178, type: 3}
+  scaleWeighDing: {fileID: 8300000, guid: 2bbd9e73777835c4aaf04db0fd13cf37, type: 3}
+  shiftSiren: {fileID: 8300000, guid: 8f238d3b3e7ee1941a197846f39b6255, type: 3}
+  uiClick: {fileID: 8300000, guid: 07a4ce37c59ff7f44a49a4ec76a43da8, type: 3}
+  defibZap: {fileID: 8300000, guid: ac7803d0c8d61d94489da334094270a5, type: 3}
+  swampDayLoop: {fileID: 8300000, guid: 300b890a48872014bad932db68f27775, type: 3}
+  swampNightLoop: {fileID: 8300000, guid: 593f29c059005bc42ad14bd5184b36f8, type: 3}

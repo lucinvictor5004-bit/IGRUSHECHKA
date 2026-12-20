@@ -977,9 +977,8 @@ namespace ZaoLastCatch.Editor
         {
             GameObject managersRoot = new GameObject("--- ZAO MANAGERS ---");
 
-            // NetworkManager + UnityTransport + PlayerPrefab + NetworkPrefabsList
+            // NetworkManager + UnityTransport + PlayerPrefab + NetworkPrefabsList (MUST be root object in NGO)
             GameObject netMgrObj = new GameObject("NetworkManager");
-            netMgrObj.transform.SetParent(managersRoot.transform, false);
             NetworkManager netMgr = netMgrObj.AddComponent<NetworkManager>();
             UnityTransport transport = netMgrObj.AddComponent<UnityTransport>();
             netMgr.NetworkConfig = new NetworkConfig

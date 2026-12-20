@@ -165,7 +165,7 @@ namespace ZaoLastCatch.Networking
         /// Клиент запрашивает смену персонажа (0=Игорь, 1=Некит, 2=Наруто, 3=УНТР, 4=Эльдар, 5=Спарта).
         /// Защищает от дублирования, пока число игроков &lt;= 6.
         /// </summary>
-        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        [Rpc(SendTo.Server)]
         public void RequestSelectCharacterServerRpc(byte characterIndex, RpcParams rpcParams = default)
         {
             if (characterIndex >= CharacterNames.Length)
@@ -200,7 +200,7 @@ namespace ZaoLastCatch.Networking
         /// <summary>
         /// Клиент переключает флаг готовности в лобби.
         /// </summary>
-        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        [Rpc(SendTo.Server)]
         public void RequestSetReadyServerRpc(bool isReady, RpcParams rpcParams = default)
         {
             ulong senderId = rpcParams.Receive.SenderClientId;
@@ -223,7 +223,7 @@ namespace ZaoLastCatch.Networking
         /// <summary>
         /// Клиент обновляет своё отображаемое имя в ростере.
         /// </summary>
-        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        [Rpc(SendTo.Server)]
         public void RequestSetPlayerNameServerRpc(FixedString32Bytes playerName, RpcParams rpcParams = default)
         {
             ulong senderId = rpcParams.Receive.SenderClientId;

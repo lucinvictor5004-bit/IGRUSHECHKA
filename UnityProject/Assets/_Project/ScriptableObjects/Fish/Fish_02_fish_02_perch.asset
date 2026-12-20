@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac3746cf912310742bf01ca26992de6f, type: 3}
+  m_Name: Fish_02_fish_02_perch
+  m_EditorClassIdentifier: 
+  netId: 2
+  id: fish_02_perch
+  displayName: "\u041E\u043A\u0443\u043D\u044C-\u0413\u043E\u043F\u043D\u0438\u043A"
+  encyclopediaDescription: "\u0429\u0451\u043B\u043A\u0430\u0435\u0442 \u043F\u043B\u0430\u0432\u043D\u0438\u043A\u043E\u043C
+    \u0432 \u0440\u0443\u043A\u0430\u0445 \u0438 \u0442\u0440\u0435\u0431\u0443\u0435\u0442
+    \u0441\u0435\u043C\u0435\u0447\u0435\u043A."
+  weightCategory: 0
+  rarity: 0
+  massKg: 3.5
+  weightRangeKg: {x: 2.9750001, y: 4.025}
+  basePriceRubles: 25
+  pullResistance: 16
+  fishStamina: 32
+  thrashFrequency: 0.35
+  preferredDepthRange: {x: 1, y: 6}
+  habitatZones: 0100000002000000
+  activeTimeMask: 3
+  uniqueEffect: 0
+  sinksInWater: 0
+  worldPrefab: {fileID: 1816144818486664865, guid: cfb121cb7ea42f848a511babe725ca5b, type: 3}
+  encyclopediaIcon: {fileID: 0}

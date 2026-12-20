@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d65169964f59924b877ae962dd4aa31, type: 3}
+  m_Name: Item_12_gear_radio
+  m_EditorClassIdentifier: 
+  netId: 12
+  id: gear_radio
+  category: 3
+  displayName: "\u0420\u0430\u0446\u0438\u044F \xAB\u0413\u0440\u0430\u043D\u0438\u0442-2\xBB"
+  funnyDescription: "\u0421\u0432\u044F\u0437\u044C \u043D\u0430 \u0432\u0441\u0435
+    320 \u043C. \u041E\u0441\u0442\u043E\u0440\u043E\u0436\u043D\u043E: \u043E\u0440
+    \u0432 \u0440\u0430\u0446\u0438\u044E \u0441\u043B\u044B\u0448\u0435\u043D \u043C\u043E\u043D\u0441\u0442\u0440\u0430\u043C
+    \u0432\u043E\u043A\u0440\u0443\u0433 \u0441\u043B\u0443\u0448\u0430\u0442\u0435\u043B\u044F!"
+  priceRubles: 75
+  requiredShift: 1
+  isConsumable: 0
+  weightKg: 1.5
+  primaryBonusValue: 1
+  secondaryBonusValue: 0
+  bonusTag: radio
+  handViewPrefab: {fileID: 0}
+  worldPrefab: {fileID: 0}
+  icon: {fileID: 0}
