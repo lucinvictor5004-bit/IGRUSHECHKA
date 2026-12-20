@@ -449,54 +449,20 @@ namespace ZaoLastCatch.CarryPhysics
         private void AttachHandleOnServer(bool isLeft, ulong clientId, PlayerCarryController holder)
         {
             _rb.isKinematic = false;
+            _rb.useGravity = false;
+            _rb.linearDamping = 6f;
+            _rb.angularDamping = 6f;
             _rb.WakeUp();
-
-            Transform handle = isLeft ? handleLeft : handleRight;
-            GameObject anchorObj = new GameObject($"CarryAnchor_{(isLeft ? "L" : "R")}_{clientId}");
-            anchorObj.transform.position = holder.GetCarryAnchorWorldPosition();
-            anchorObj.transform.rotation = holder.transform.rotation;
-
-            Rigidbody anchorRb = anchorObj.AddComponent<Rigidbody>();
-            anchorRb.isKinematic = true;
-            anchorRb.interpolation = RigidbodyInterpolation.Interpolate;
-
-            ConfigurableJoint joint = gameObject.AddComponent<ConfigurableJoint>();
-            joint.connectedBody = anchorRb;
-            joint.autoConfigureConnectedAnchor = false;
-            joint.anchor = transform.InverseTransformPoint(handle.position);
-            joint.connectedAnchor = Vector3.zero;
-            joint.xMotion = ConfigurableJointMotion.Free;
-            joint.yMotion = ConfigurableJointMotion.Free;
-            joint.zMotion = ConfigurableJointMotion.Free;
-            joint.angularXMotion = ConfigurableJointMotion.Free;
-            joint.angularYMotion = ConfigurableJointMotion.Free;
-            joint.angularZMotion = ConfigurableJointMotion.Free;
-
-            JointDrive drive = new JointDrive
-            {
-                positionSpring = jointPositionSpring,
-                positionDamper = jointPositionDamper,
-                maximumForce = jointMaximumForce
-            };
-
-            joint.xDrive = drive;
-            joint.yDrive = drive;
-            joint.zDrive = drive;
-            joint.enableCollision = false;
 
             if (isLeft)
             {
                 ReleaseHandleInternal(isLeft: true, applyThrow: false, Vector3.zero);
-                _leftAnchorRb = anchorRb;
-                _leftJoint = joint;
                 _leftHolderController = holder;
                 HolderLeftClientId.Value = clientId;
             }
             else
             {
                 ReleaseHandleInternal(isLeft: false, applyThrow: false, Vector3.zero);
-                _rightAnchorRb = anchorRb;
-                _rightJoint = joint;
                 _rightHolderController = holder;
                 HolderRightClientId.Value = clientId;
             }
@@ -545,9 +511,15 @@ namespace ZaoLastCatch.CarryPhysics
                 }
             }
 
-            if (applyThrow && _rb != null && !_rb.isKinematic && ActiveHolderCount == 0)
+            if (_rb != null && !_rb.isKinematic && ActiveHolderCount == 0)
             {
-                _rb.AddForce(throwImpulse, ForceMode.Impulse);
+                _rb.useGravity = true;
+                _rb.linearDamping = 0.35f;
+                _rb.angularDamping = 0.8f;
+                if (applyThrow)
+                {
+                    _rb.AddForce(throwImpulse, ForceMode.Impulse);
+                }
             }
         }
 
@@ -606,30 +578,43 @@ namespace ZaoLastCatch.CarryPhysics
 
         private void UpdateAnchorTransforms()
         {
-            if (_leftAnchorRb != null)
+            if (_leftHolderController == null && HolderLeftClientId.Value != NoHolderClientId)
             {
-                if (_leftHolderController == null)
-                {
-                    ReleaseHandleInternal(isLeft: true, applyThrow: false, Vector3.zero);
-                }
-                else
-                {
-                    _leftAnchorRb.MovePosition(_leftHolderController.GetCarryAnchorWorldPosition());
-                    _leftAnchorRb.MoveRotation(_leftHolderController.transform.rotation);
-                }
+                ReleaseHandleInternal(isLeft: true, applyThrow: false, Vector3.zero);
+            }
+            if (_rightHolderController == null && HolderRightClientId.Value != NoHolderClientId)
+            {
+                ReleaseHandleInternal(isLeft: false, applyThrow: false, Vector3.zero);
             }
 
-            if (_rightAnchorRb != null)
+            if (_leftHolderController == null && _rightHolderController == null)
             {
-                if (_rightHolderController == null)
-                {
-                    ReleaseHandleInternal(isLeft: false, applyThrow: false, Vector3.zero);
-                }
-                else
-                {
-                    _rightAnchorRb.MovePosition(_rightHolderController.GetCarryAnchorWorldPosition());
-                    _rightAnchorRb.MoveRotation(_rightHolderController.transform.rotation);
-                }
+                return;
+            }
+
+            Vector3 targetPos;
+            Vector3 lookFwd;
+            if (_leftHolderController != null && _rightHolderController != null)
+            {
+                targetPos = (_leftHolderController.GetCarryAnchorWorldPosition() + _rightHolderController.GetCarryAnchorWorldPosition()) * 0.5f;
+                lookFwd = (_leftHolderController.transform.forward + _rightHolderController.transform.forward).normalized;
+            }
+            else
+            {
+                PlayerCarryController single = _leftHolderController != null ? _leftHolderController : _rightHolderController;
+                targetPos = single.GetCarryAnchorWorldPosition();
+                lookFwd = single.transform.forward;
+            }
+
+            Vector3 toTarget = targetPos - _rb.position;
+            _rb.useGravity = false;
+            _rb.linearVelocity = Vector3.ClampMagnitude(toTarget * 15f, 14f);
+
+            Vector3 flatFwd = Vector3.ProjectOnPlane(lookFwd, Vector3.up);
+            if (flatFwd.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRot = Quaternion.LookRotation(flatFwd.normalized, Vector3.up);
+                _rb.MoveRotation(Quaternion.Slerp(_rb.rotation, targetRot, Mathf.Clamp01(Time.fixedDeltaTime * 9f)));
             }
         }
 

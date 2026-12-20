@@ -71,15 +71,21 @@ namespace ZaoLastCatch.Networking
                 }
             }
 
-            if (!autoStartLocalHost)
-            {
-                return;
-            }
-
             NetworkManager nm = NetworkManager.Singleton;
             if (nm == null)
             {
                 nm = FindFirstObjectByType<NetworkManager>();
+            }
+
+            if (nm != null)
+            {
+                // ALWAYS subscribe so EVERY joining online friend spawns on top of the pier (never at 0,0,0 under pier!)
+                SubscribeCallbacks(nm);
+            }
+
+            if (!autoStartLocalHost)
+            {
+                return;
             }
 
             if (nm == null)
@@ -121,7 +127,7 @@ namespace ZaoLastCatch.Networking
                 rod?.TriggerDemoCatchFromWater();
             }
 
-            if (_escapeAction != null && _escapeAction.WasPressedThisFrame())
+            if (_escapeAction != null && _escapeAction.WasPressedThisFrame() && FindFirstObjectByType<ZaoLastCatch.UI.MainMenuAndLobbyUI>() == null)
             {
                 bool lockCursor = Cursor.lockState != CursorLockMode.Locked;
                 Cursor.lockState = lockCursor ? CursorLockMode.Locked : CursorLockMode.None;
@@ -186,14 +192,20 @@ namespace ZaoLastCatch.Networking
             if (NetworkManager.Singleton.ConnectedClients.TryGetValue(clientId, out NetworkClient client) &&
                 client.PlayerObject != null)
             {
+                // Spread friends gently along the pier deck so they never spawn inside each other or under the pier
+                int slot = (int)(clientId % 6UL);
+                float offsetX = (slot - 0.5f) * 1.15f * (slot == 0 ? 0f : 1f);
+                float offsetZ = (slot >= 3) ? -1.2f : 0f;
+                Vector3 safePos = playerSpawnPoint.position + new Vector3(offsetX, 0.25f, offsetZ);
+
                 FirstPersonPlayerController fp = client.PlayerObject.GetComponent<FirstPersonPlayerController>();
                 if (fp != null)
                 {
-                    TeleportPlayerToSpawn(fp);
+                    fp.TeleportTo(safePos, playerSpawnPoint.rotation);
                 }
                 else
                 {
-                    client.PlayerObject.transform.SetPositionAndRotation(playerSpawnPoint.position, playerSpawnPoint.rotation);
+                    client.PlayerObject.transform.SetPositionAndRotation(safePos, playerSpawnPoint.rotation);
                 }
             }
         }

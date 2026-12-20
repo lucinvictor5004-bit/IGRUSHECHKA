@@ -56,11 +56,25 @@ namespace ZaoLastCatch.Player
         private float _walkBobTimer;
         private float _breathTimer;
         private float _castThrowImpulse;
+        private float _throwItemImpulse;
         private float _rodEquipBlend = 1f;
         private float _flashlightEquipBlend;
         private float _carryBlend;
         private float _trophyHoldBlend;
         private bool _isLocalOwner;
+
+        // Cached FP_Arms bones for vivid per-arm procedural animation (Idle, Walk, Cast, Reel, Carry, Throw)
+        private Transform _leftArmBone;
+        private Transform _rightArmBone;
+        private Transform _leftHandBone;
+        private Transform _rightHandBone;
+        private Quaternion _leftArmBindRot = Quaternion.identity;
+        private Quaternion _rightArmBindRot = Quaternion.identity;
+        private Quaternion _leftHandBindRot = Quaternion.identity;
+        private Quaternion _rightHandBindRot = Quaternion.identity;
+        private Vector3 _leftArmBindPos;
+        private Vector3 _rightArmBindPos;
+        private bool _wasCarryingLastFrame;
 
         private void Awake()
         {
@@ -83,6 +97,7 @@ namespace ZaoLastCatch.Player
             {
                 _armsBaseLocalPos = armsPivot.localPosition;
                 _armsBaseLocalRot = armsPivot.localRotation;
+                CacheFpArmBones();
             }
 
             if (fishingRodPivot != null)
@@ -270,16 +285,35 @@ namespace ZaoLastCatch.Player
             }
 
             // 4. Carry & Trophy Showcase & Cast motion on arms root (so hand + rod always move as one unit!)
+            if (_wasCarryingLastFrame && !isCarrying)
+            {
+                _throwItemImpulse = 1.0f;
+            }
+            _wasCarryingLastFrame = isCarrying;
+            _throwItemImpulse = Mathf.MoveTowards(_throwItemImpulse, 0f, dt * 4.5f);
+
             float castCharge = _fishingRod != null ? _fishingRod.CastChargeNormalized : 0f;
-            Vector3 carryPos = Vector3.Lerp(Vector3.zero, carryArmsOffset, _carryBlend);
+            float throwCharge = _carryController != null ? _carryController.ThrowChargeNormalized : 0f;
+            FishingPhase fishPhase = _fishingRod != null ? _fishingRod.CurrentPhase : FishingPhase.Idle;
+            bool isReelingNow = _fishingRod != null && _fishingRod.IsActivelyReeling;
+            float tensionNow = _fishingRod != null ? _fishingRod.TensionNormalized : 0f;
+
+            Vector3 carryPos = Vector3.Lerp(Vector3.zero, carryArmsOffset + new Vector3(0f, 0.06f, 0.08f), _carryBlend);
             carryPos += new Vector3(0f, 0.14f * _trophyHoldBlend, 0.12f * _trophyHoldBlend);
-            Quaternion carryRot = Quaternion.Slerp(Quaternion.identity, Quaternion.Euler(carryArmsEuler), _carryBlend);
+            carryPos += new Vector3(0f, -throwCharge * 0.06f, -throwCharge * 0.12f + _throwItemImpulse * 0.16f);
+            Quaternion carryRot = Quaternion.Slerp(Quaternion.identity, Quaternion.Euler(carryArmsEuler + new Vector3(12f, 0f, 0f)), _carryBlend);
+            Quaternion throwRot = Quaternion.Euler(-throwCharge * 18f + _throwItemImpulse * 22f, 0f, 0f);
 
-            Vector3 castArmOffset = new Vector3(0f, castCharge * 0.06f, -castCharge * 0.08f) + new Vector3(0f, -_castThrowImpulse * 0.03f, _castThrowImpulse * 0.08f);
-            Quaternion castArmRot = Quaternion.Euler(-castCharge * 14f - _castThrowImpulse * 18f, 0f, 0f);
+            Vector3 castArmOffset = new Vector3(0f, castCharge * 0.09f, -castCharge * 0.11f) + new Vector3(0f, -_castThrowImpulse * 0.05f, _castThrowImpulse * 0.12f);
+            Quaternion castArmRot = Quaternion.Euler(-castCharge * 24f + _castThrowImpulse * 28f, 0f, 0f);
 
-            armsPivot.localPosition = _armsBaseLocalPos + _currentSwayPos + breathOffset + walkBobOffset + carryPos + castArmOffset;
-            armsPivot.localRotation = _armsBaseLocalRot * carryRot * castArmRot * Quaternion.Euler(0f, 0f, _currentStrafeTilt);
+            // Vivid idle/walk/reel breathing on root
+            Vector3 vividWalkBob = walkBobOffset * 1.85f;
+            Vector3 vividBreath = breathOffset * 1.75f;
+            armsPivot.localPosition = _armsBaseLocalPos + _currentSwayPos + vividBreath + vividWalkBob + carryPos + castArmOffset;
+            armsPivot.localRotation = _armsBaseLocalRot * carryRot * throwRot * castArmRot * Quaternion.Euler(0f, 0f, _currentStrafeTilt * 1.35f);
+
+            AnimateIndividualArmBones(dt, moveNorm, grounded, castCharge, throwCharge, fishPhase, isReelingNow, tensionNow);
 
             // 5. Fishing Rod pose (Idle / CastCharge / CastThrow / Reeling)
             UpdateFishingRodPose(dt);
@@ -386,6 +420,85 @@ namespace ZaoLastCatch.Player
                     rodBaseLocalEuler.x + chargePitch + throwPitch + reelEuler.x,
                     rodBaseLocalEuler.y + reelEuler.y,
                     rodBaseLocalEuler.z + reelEuler.z);
+            }
+        }
+
+        private void CacheFpArmBones()
+        {
+            if (armsPivot == null) return;
+            Transform[] all = armsPivot.GetComponentsInChildren<Transform>(includeInactive: true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                string n = all[i].name.ToLowerInvariant();
+                if (_leftArmBone == null && (n.Contains("arm_l") || n.Contains("upperarm_l") || n.Contains("forearm_l") || n == "l_arm"))
+                {
+                    _leftArmBone = all[i];
+                    _leftArmBindRot = all[i].localRotation;
+                    _leftArmBindPos = all[i].localPosition;
+                }
+                else if (_rightArmBone == null && (n.Contains("arm_r") || n.Contains("upperarm_r") || n.Contains("forearm_r") || n == "r_arm"))
+                {
+                    _rightArmBone = all[i];
+                    _rightArmBindRot = all[i].localRotation;
+                    _rightArmBindPos = all[i].localPosition;
+                }
+                else if (_leftHandBone == null && (n.Contains("hand_l") || n.Contains("wrist_l")))
+                {
+                    _leftHandBone = all[i];
+                    _leftHandBindRot = all[i].localRotation;
+                }
+                else if (_rightHandBone == null && (n.Contains("hand_r") || n.Contains("wrist_r")))
+                {
+                    _rightHandBone = all[i];
+                    _rightHandBindRot = all[i].localRotation;
+                }
+            }
+        }
+
+        private void AnimateIndividualArmBones(
+            float dt,
+            float moveNorm,
+            bool grounded,
+            float castCharge,
+            float throwCharge,
+            FishingPhase phase,
+            bool isReeling,
+            float tension)
+        {
+            float walkSin = grounded && moveNorm > 0.05f ? Mathf.Sin(_walkBobTimer) * Mathf.Clamp01(moveNorm) : 0f;
+            float idleWave = Mathf.Sin(_breathTimer * 1.2f);
+            float reelCrank = isReeling ? Mathf.Sin(Time.time * 16f) : 0f;
+            float biteShake = phase == FishingPhase.BiteWindow ? Mathf.Sin(Time.time * 30f) * 6f : 0f;
+
+            if (_leftArmBone != null)
+            {
+                float lPitch = idleWave * 2.5f + walkSin * 11f - _carryBlend * 18f - throwCharge * 16f + _throwItemImpulse * 26f + (isReeling ? -10f : 0f);
+                float lYaw = _carryBlend * 14f;
+                float lRoll = walkSin * 4f + _carryBlend * 10f;
+                _leftArmBone.localRotation = _leftArmBindRot * Quaternion.Euler(lPitch, lYaw, lRoll);
+            }
+
+            if (_rightArmBone != null)
+            {
+                float rPitch = -idleWave * 2.5f - walkSin * 11f - castCharge * 22f + _castThrowImpulse * 34f
+                             - _carryBlend * 18f - throwCharge * 16f + _throwItemImpulse * 26f
+                             + (isReeling ? (-12f * tension + reelCrank * 9f) : 0f) + biteShake;
+                float rYaw = -_carryBlend * 14f + (isReeling ? Mathf.Cos(Time.time * 16f) * 5f : 0f);
+                float rRoll = -walkSin * 4f - _carryBlend * 10f + (isReeling ? reelCrank * 6f : 0f);
+                _rightArmBone.localRotation = _rightArmBindRot * Quaternion.Euler(rPitch, rYaw, rRoll);
+            }
+
+            if (_leftHandBone != null)
+            {
+                _leftHandBone.localRotation = _leftHandBindRot * Quaternion.Euler(idleWave * 3f + _carryBlend * 15f, 0f, 0f);
+            }
+
+            if (_rightHandBone != null)
+            {
+                _rightHandBone.localRotation = _rightHandBindRot * Quaternion.Euler(
+                    -idleWave * 2.5f + (isReeling ? reelCrank * 12f : 0f) + _castThrowImpulse * 18f,
+                    0f,
+                    isReeling ? Mathf.Cos(Time.time * 16f) * 8f : 0f);
             }
         }
 

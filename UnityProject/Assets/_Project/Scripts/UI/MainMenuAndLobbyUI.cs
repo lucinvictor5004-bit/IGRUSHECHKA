@@ -1098,35 +1098,46 @@ namespace ZaoLastCatch.UI
 
                 _charCardBorders[i] = UguiFactory.CreateAccentStripe(card.transform, CharacterColors[i], 5f, atTop: true);
 
-                // Avatar circle monogram
-                RectTransform avaRt = UguiFactory.CreateRect("Avatar", card.transform);
-                UguiFactory.SetAnchors(avaRt, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -20f), new Vector2(48f, 48f));
-                Image avaImg = avaRt.gameObject.AddComponent<Image>();
-                avaImg.sprite = UguiFactory.GetCircleSprite();
-                avaImg.color = CharacterColors[i];
-                avaImg.raycastTarget = false;
-                Text mono = UguiFactory.CreateText("Mono", avaRt, charName.Substring(0, 1), 22, TextAnchor.MiddleCenter, ZaoPalette.PanelDarker, FontStyle.Bold, false);
-                UguiFactory.Stretch(mono.rectTransform);
+                // Real 3D Rendered Character Portrait Preview (Resources/Portraits/Char_0..5)
+                Image portraitFrame = UguiFactory.CreatePanel("PortraitFrame", card.transform, new Color(0.06f, 0.08f, 0.11f, 0.96f), CharacterColors[i], false);
+                UguiFactory.SetAnchors(portraitFrame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(12f, -2f), new Vector2(104f, 128f));
+
+                Texture2D charTex = Resources.Load<Texture2D>($"Portraits/Char_{i}");
+                if (charTex != null)
+                {
+                    GameObject rawObj = new GameObject("PortraitRaw");
+                    rawObj.transform.SetParent(portraitFrame.transform, false);
+                    RectTransform rawRt = rawObj.AddComponent<RectTransform>();
+                    UguiFactory.Stretch(rawRt, 3f, 3f, 3f, 3f);
+                    RawImage rawImg = rawObj.AddComponent<RawImage>();
+                    rawImg.texture = charTex;
+                    rawImg.raycastTarget = false;
+                }
+                else
+                {
+                    Text mono = UguiFactory.CreateText("Mono", portraitFrame.transform, charName.Substring(0, 1), 32, TextAnchor.MiddleCenter, CharacterColors[i], FontStyle.Bold, false);
+                    UguiFactory.Stretch(mono.rectTransform);
+                }
 
                 // Character name
                 Text cName = UguiFactory.CreateText("Name", card.transform, charName, 22, TextAnchor.MiddleLeft, ZaoPalette.PaperWhite, FontStyle.Bold);
-                UguiFactory.SetAnchors(cName.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(76f, -18f), new Vector2(-156f, 30f));
+                UguiFactory.SetAnchors(cName.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(128f, -14f), new Vector2(-216f, 30f));
 
                 // Ready checkmark badge
                 Image readyBadge = UguiFactory.CreatePanel("ReadyBadge", card.transform, new Color(0.14f, 0.42f, 0.20f, 0.95f), ZaoPalette.QuotaGreen, false);
-                UguiFactory.SetAnchors(readyBadge.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-12f, -16f), new Vector2(86f, 26f));
+                UguiFactory.SetAnchors(readyBadge.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-10f, -14f), new Vector2(82f, 26f));
                 Text rTxt = UguiFactory.CreateText("RTxt", readyBadge.transform, "✓ ГОТОВ", 13, TextAnchor.MiddleCenter, ZaoPalette.QuotaGreen, FontStyle.Bold);
                 UguiFactory.Stretch(rTxt.rectTransform);
                 readyBadge.gameObject.SetActive(false);
                 _charReadyBadges[i] = readyBadge.gameObject;
 
                 // Role tagline
-                Text tagline = UguiFactory.CreateText("Tagline", card.transform, CharacterTaglines[i], 14, TextAnchor.UpperLeft, ZaoPalette.MutedText);
-                UguiFactory.SetAnchors(tagline.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -24f), new Vector2(-32f, -92f));
+                Text tagline = UguiFactory.CreateText("Tagline", card.transform, CharacterTaglines[i], 13, TextAnchor.UpperLeft, ZaoPalette.MutedText);
+                UguiFactory.SetAnchors(tagline.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(58f, -12f), new Vector2(-144f, -86f));
 
                 // Status text
                 _charCardStatus[i] = UguiFactory.CreateText("Status", card.transform, "Свободен", 14, TextAnchor.MiddleLeft, ZaoPalette.MutedText, FontStyle.Bold);
-                UguiFactory.SetAnchors(_charCardStatus[i].rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(16f, 10f), new Vector2(-32f, 22f));
+                UguiFactory.SetAnchors(_charCardStatus[i].rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(128f, 12f), new Vector2(-140f, 22f));
             }
 
             // Live Microphone Level Meter panel

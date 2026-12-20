@@ -14,7 +14,7 @@ namespace ZaoLastCatch.Economy
     /// updates encyclopedia via SaveProgressManager, plays sfx_scale_weigh_ding, and notifies Zinaida.
     /// </summary>
     [RequireComponent(typeof(Collider))]
-    public class ScalesDeliveryZone : NetworkBehaviour
+    public class ScalesDeliveryZone : NetworkBehaviour, IInteractable
     {
         [Header("References")]
         [SerializeField] private GameDatabaseSO gameDatabase;
@@ -105,6 +105,71 @@ namespace ZaoLastCatch.Economy
             }
         }
 
+        public string GetPromptText(GameObject interactor)
+        {
+            if (interactor != null)
+            {
+                PlayerCarryController carry = interactor.GetComponentInParent<PlayerCarryController>();
+                if (carry != null && carry.IsCarrying && carry.CurrentlyCarriedItem != null)
+                {
+                    CarryableItem it = carry.CurrentlyCarriedItem;
+                    return $"[E] Сдать на весы: {it.ItemDisplayName} (+{it.GetCurrentSaleValue()} ₽)";
+                }
+            }
+
+            if (ShiftCycleManager.Instance != null && ShiftCycleManager.Instance.IsSpawned)
+            {
+                int col = ShiftCycleManager.Instance.CollectedShiftRubles.Value;
+                int quota = ShiftCycleManager.Instance.CurrentQuotaRubles.Value;
+                return col >= quota
+                    ? $"[E] СДАТЬ СМЕНУ И ПОЛУЧИТЬ ПРЕМИЮ! ({col}/{quota} ₽)"
+                    : $"[E] Завершить смену досрочно ({col}/{quota} ₽)";
+            }
+
+            return "[E] Весы ЗАО (Сдать улов / смену)";
+        }
+
+        public bool CanInteract(GameObject interactor) => true;
+
+        public void Interact(GameObject interactor)
+        {
+            if (interactor == null) return;
+            PlayerCarryController carry = interactor.GetComponentInParent<PlayerCarryController>();
+            if (carry != null && carry.IsCarrying && carry.CurrentlyCarriedItem != null)
+            {
+                CarryableItem held = carry.CurrentlyCarriedItem;
+                carry.ReleaseCurrentItem(applyThrow: false, 0f);
+                if (IsSpawned && held.IsSpawned)
+                {
+                    SubmitItemByNetIdServerRpc(held.NetworkObjectId);
+                }
+                else
+                {
+                    WeighCarryableOnServer(held);
+                }
+                return;
+            }
+
+            if (ShiftCycleManager.Instance != null && ShiftCycleManager.Instance.IsSpawned)
+            {
+                ShiftCycleManager.Instance.RequestFinishShiftServerRpc();
+            }
+        }
+
+        [Rpc(SendTo.Server)]
+        private void SubmitItemByNetIdServerRpc(ulong itemNetObjId)
+        {
+            if (!IsServer || NetworkManager == null) return;
+            if (NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(itemNetObjId, out NetworkObject obj))
+            {
+                CarryableItem item = obj.GetComponent<CarryableItem>();
+                if (item != null)
+                {
+                    WeighCarryableOnServer(item);
+                }
+            }
+        }
+
         [Rpc(SendTo.ClientsAndHost)]
         private void NotifyItemWeighedClientRpc(string displayName, float weightKg, int rublesAwarded, ushort fishNetId)
         {
@@ -118,6 +183,7 @@ namespace ZaoLastCatch.Economy
                 SaveProgressManager.Instance.RecordFishCaught(fishNetId, weightKg);
             }
 
+            ZaoLastCatch.UI.GameHudUI.PushEvent($"Сдано: {displayName} (+{rublesAwarded} ₽)", new Color(0.39f, 0.83f, 0.44f, 1f));
             OnItemWeighed?.Invoke(displayName, weightKg, rublesAwarded);
         }
     }

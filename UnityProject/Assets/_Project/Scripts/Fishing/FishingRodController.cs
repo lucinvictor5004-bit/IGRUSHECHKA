@@ -105,6 +105,22 @@ namespace ZaoLastCatch.Fishing
         public bool IsLocalControlActive => IsSpawned ? IsOwner : (_fpController != null && _fpController.IsLocalControlActive);
         public bool IsSimulationAuthority => !IsSpawned || IsServer;
 
+        // Chaotic Stardew/Webfishing-style Catch-Zone Mini-Game State (driven smoothly on local owner!)
+        public float MiniGameFishPos01 { get; private set; } = 0.5f;
+        public float MiniGameBarCenter01 { get; private set; } = 0.5f;
+        public float MiniGameBarHalfWidth { get; private set; } = 0.16f;
+        public float MiniGameProgress01 { get; private set; } = 0.28f;
+        public bool IsFishInCatchZone => Mathf.Abs(MiniGameFishPos01 - MiniGameBarCenter01) <= MiniGameBarHalfWidth;
+        public bool IsSuperYankReady => _superYankReadyTimer > 0f;
+
+        private float _miniGameBarVel;
+        private float _miniGameFishTarget = 0.5f;
+        private float _miniGameFishRetargetTimer;
+        private float _superYankCooldown = 3.2f;
+        private float _superYankReadyTimer;
+        private bool _miniGameInitialized;
+        private bool _miniGameFinishSent;
+
         public FishDataSO HookedFishData
         {
             get
@@ -467,19 +483,7 @@ namespace ZaoLastCatch.Fishing
                 _clientReelingInput = _primaryAction.IsPressed();
                 _clientCounterPullX = _counterPullAction.ReadValue<float>();
 
-                if (_secondaryAction.WasPressedThisFrame() && !_yankCooldownActive)
-                {
-                    _yankCooldownActive = true;
-                    _yankCooldownTimer = fishingConfig.rodYankCooldown;
-                    if (IsSpawned)
-                    {
-                        RodYankServerRpc();
-                    }
-                    else
-                    {
-                        ExecuteRodYankAuthoritative();
-                    }
-                }
+                UpdateChaoticCatchZoneMiniGame(Time.deltaTime);
 
                 if (IsSpawned)
                 {
@@ -494,6 +498,146 @@ namespace ZaoLastCatch.Fishing
                     _serverInputReeling = _clientReelingInput;
                     _serverInputCounterX = Mathf.Clamp(_clientCounterPullX, -1f, 1f);
                 }
+            }
+            else
+            {
+                _miniGameInitialized = false;
+                _miniGameFinishSent = false;
+            }
+        }
+
+        private void UpdateChaoticCatchZoneMiniGame(float dt)
+        {
+            if (!_miniGameInitialized)
+            {
+                _miniGameInitialized = true;
+                _miniGameFinishSent = false;
+                MiniGameFishPos01 = 0.55f;
+                MiniGameBarCenter01 = 0.50f;
+                _miniGameBarVel = 0f;
+                MiniGameProgress01 = 0.28f;
+                _miniGameFishTarget = UnityEngine.Random.Range(0.20f, 0.85f);
+                _miniGameFishRetargetTimer = 0.65f;
+                _superYankCooldown = 2.8f;
+                _superYankReadyTimer = 0f;
+
+                FishDataSO fish = HookedFishData;
+                MiniGameBarHalfWidth = fish != null && fish.rarity >= FishRarity.Rare ? 0.135f : 0.175f;
+            }
+
+            // 1. Bouncy green catch-zone bar: Hold LMB -> accelerates RIGHT, Release -> drifts LEFT (+ A/D nudge!)
+            float pushAccel = _clientReelingInput ? 2.85f : -2.35f;
+            pushAccel += _clientCounterPullX * 1.45f;
+            _miniGameBarVel += pushAccel * dt;
+            _miniGameBarVel = Mathf.Clamp(_miniGameBarVel, -1.65f, 1.65f);
+            MiniGameBarCenter01 += _miniGameBarVel * dt;
+
+            float minBar = MiniGameBarHalfWidth;
+            float maxBar = 1f - MiniGameBarHalfWidth;
+            if (MiniGameBarCenter01 < minBar)
+            {
+                MiniGameBarCenter01 = minBar;
+                _miniGameBarVel = Mathf.Abs(_miniGameBarVel) * 0.35f; // Fun bouncy wall!
+            }
+            else if (MiniGameBarCenter01 > maxBar)
+            {
+                MiniGameBarCenter01 = maxBar;
+                _miniGameBarVel = -Mathf.Abs(_miniGameBarVel) * 0.35f;
+            }
+
+            // 2. Chaotic fish darting based on FishFightPattern
+            FishFightPattern pat = HookedFishData != null ? HookedFishData.fightPattern : FishFightPattern.Steady;
+            _miniGameFishRetargetTimer -= dt;
+            if (_miniGameFishRetargetTimer <= 0f)
+            {
+                _miniGameFishTarget = UnityEngine.Random.Range(0.08f, 0.92f);
+                _miniGameFishRetargetTimer = pat switch
+                {
+                    FishFightPattern.ZigZag => UnityEngine.Random.Range(0.32f, 0.65f),
+                    FishFightPattern.Dasher => UnityEngine.Random.Range(0.40f, 0.85f),
+                    FishFightPattern.ElectricPulse => UnityEngine.Random.Range(0.38f, 0.78f),
+                    FishFightPattern.HeavyCoop => UnityEngine.Random.Range(0.85f, 1.45f),
+                    _ => UnityEngine.Random.Range(0.65f, 1.25f)
+                };
+            }
+
+            float fishSpeed = pat switch
+            {
+                FishFightPattern.ZigZag => 1.35f,
+                FishFightPattern.Dasher => 1.20f,
+                FishFightPattern.ElectricPulse => 1.15f,
+                FishFightPattern.HeavyCoop => 0.72f,
+                _ => 0.82f
+            };
+            MiniGameFishPos01 = Mathf.MoveTowards(MiniGameFishPos01, _miniGameFishTarget, fishSpeed * dt);
+
+            // 3. Super-Yank QTE burst ([RMB] when glowing!)
+            if (_superYankReadyTimer > 0f)
+            {
+                _superYankReadyTimer -= dt;
+                if (_secondaryAction.WasPressedThisFrame())
+                {
+                    _superYankReadyTimer = 0f;
+                    _superYankCooldown = UnityEngine.Random.Range(3.2f, 4.8f);
+                    MiniGameProgress01 = Mathf.Clamp01(MiniGameProgress01 + 0.24f);
+                    AudioManager.Instance?.PlaySfx(SfxId.WaterSplashHeavy, GetRodTipWorldPosition(), 0.9f);
+                    GameJuiceController.Instance?.AddCameraShake(0.45f);
+                    ZaoLastCatch.UI.GameHudUI.ShowToast("СУПЕР-РЫВОК!", "Отличный пинок катушки (+24%)!");
+                }
+            }
+            else
+            {
+                _superYankCooldown -= dt;
+                if (_superYankCooldown <= 0f)
+                {
+                    _superYankReadyTimer = 1.65f;
+                    AudioManager.Instance?.PlaySfx(SfxId.BiteAlert, GetRodTipWorldPosition(), 0.75f);
+                }
+            }
+
+            // 4. Fill catch progress when fish is inside green catch zone!
+            if (IsFishInCatchZone)
+            {
+                MiniGameProgress01 = Mathf.Clamp01(MiniGameProgress01 + 0.22f * dt);
+            }
+            else
+            {
+                MiniGameProgress01 = Mathf.Clamp01(MiniGameProgress01 - 0.085f * dt);
+            }
+
+            if (MiniGameProgress01 >= 1f && !_miniGameFinishSent)
+            {
+                _miniGameFinishSent = true;
+                if (IsSpawned)
+                {
+                    CompleteCatchFromMiniGameServerRpc();
+                }
+                else
+                {
+                    CompleteCatchAuthoritative();
+                }
+            }
+            else if (MiniGameProgress01 <= 0.001f && !_miniGameFinishSent)
+            {
+                _miniGameFinishSent = true;
+                if (IsSpawned)
+                {
+                    CancelCastServerRpc();
+                }
+                else
+                {
+                    DispatchFishEscaped();
+                    ResetFishingAuthoritative();
+                }
+            }
+        }
+
+        [Rpc(SendTo.Server)]
+        private void CompleteCatchFromMiniGameServerRpc()
+        {
+            if (IsServer && CurrentPhase == FishingPhase.Reeling)
+            {
+                CompleteCatchAuthoritative();
             }
         }
 
@@ -876,19 +1020,22 @@ namespace ZaoLastCatch.Fishing
                 SetFishStamina(Mathf.Max(0f, CurrentFishStamina - staminaDrainRate * dt));
             }
 
-            // Tension calculation
+            // Intuitive tension curve:
+            // - Hold LMB while fish is Tired -> gentle tension rise + fast reel-in
+            // - Hold LMB while fish is Thrashing -> rapid tension rise (danger!)
+            // - Release LMB -> ALWAYS cools tension cleanly so player has crisp control!
             float tensionDelta;
             if (_serverInputReeling)
             {
-                float baseRate = isThrashing ? fishingConfig.tensionRiseRate : fishingConfig.tiredTensionRiseRate;
-                float resistanceFactor = Mathf.Clamp(_serverHookedFish.pullResistance / 35f, 0.5f, 2.5f);
+                float baseRate = isThrashing ? (fishingConfig.tensionRiseRate * 1.15f) : (fishingConfig.tiredTensionRiseRate * 0.65f);
+                float resistanceFactor = Mathf.Clamp(_serverHookedFish.pullResistance / 40f, 0.5f, 2.2f);
                 tensionDelta = baseRate * resistanceFactor * counterTensionFactor * repkaTensionMult / Mathf.Max(0.5f, rodStrengthMultiplier);
             }
             else
             {
                 tensionDelta = isThrashing
-                    ? fishingConfig.thrashIdleTensionRise * counterTensionFactor
-                    : -fishingConfig.tensionDecayRate;
+                    ? -fishingConfig.tensionDecayRate * 0.72f
+                    : -fishingConfig.tensionDecayRate * 1.15f;
             }
 
             float nextTension = Mathf.Clamp(CurrentTension + tensionDelta * dt, 0f, fishingConfig.maxTensionCap);
@@ -910,17 +1057,17 @@ namespace ZaoLastCatch.Fishing
 
             SetTension(nextTension);
 
-            // Distance calculation
+            // Distance calculation (snappy, rewarding reel-in when fish is tired)
             float distanceDelta = 0f;
             if (_serverInputReeling)
             {
-                float reelEff = isThrashing ? fishingConfig.thrashReelEfficiency : 1.0f;
+                float reelEff = isThrashing ? (fishingConfig.thrashReelEfficiency * 0.75f) : 1.55f;
                 distanceDelta -= fishingConfig.baseReelSpeed * reelEff * repkaReelMult * dt;
             }
 
             if (isThrashing && CurrentFishStamina > 1f)
             {
-                float fishPullSpeed = Mathf.Clamp(_serverHookedFish.pullResistance * 0.045f, 0.4f, 3.2f) / repkaSlipResist;
+                float fishPullSpeed = Mathf.Clamp(_serverHookedFish.pullResistance * 0.032f, 0.35f, 2.4f) / repkaSlipResist;
                 distanceDelta += fishPullSpeed * dt;
 
                 if (_serverHookedFish.RequiresRepkaChain && (!IsSpawned || _repkaChain == null || _repkaChain.HelperCount == 0))
@@ -969,11 +1116,11 @@ namespace ZaoLastCatch.Fishing
                 _serverOverTensionTimer = 0f;
             }
 
-            // Slack escape check
-            if (nextTension <= fishingConfig.slackThreshold)
+            // Forgiving slack check (only escapes if completely AFK for > 8s, never while resting tension!)
+            if (nextTension <= fishingConfig.slackThreshold && !_serverInputReeling)
             {
                 _serverSlackTimer += dt;
-                if (_serverSlackTimer >= fishingConfig.slackEscapeSeconds)
+                if (_serverSlackTimer >= Mathf.Max(8.0f, fishingConfig.slackEscapeSeconds))
                 {
                     DispatchFishEscaped();
                     ResetFishingAuthoritative();

@@ -79,6 +79,8 @@ namespace ZaoLastCatch.Player
         public bool IsCrouching => _isCrouching;
         public bool IsSprinting => _isSprinting;
         public bool IsGrounded => _cc != null && _cc.isGrounded;
+        public bool IsSwimming => _isSwimming;
+        private bool _isSwimming;
         public float HorizontalSpeed => new Vector2(_horizontalVelocity.x, _horizontalVelocity.z).magnitude;
         public float NormalizedMoveSpeed => movementConfig != null
             ? Mathf.Clamp01(HorizontalSpeed / Mathf.Max(0.1f, movementConfig.sprintSpeed))
@@ -247,6 +249,19 @@ namespace ZaoLastCatch.Player
             InitializeLocalOwnerMode(IsOwner);
             TrySubscribeCharacterRoster();
             RefreshCharacterModelFromRoster();
+
+            // Client-authoritative spawn placement: guarantee every joining friend starts ON TOP of the pier deck!
+            if (IsOwner)
+            {
+                GameObject sp = GameObject.Find("PlayerSpawnPoint");
+                if (sp != null)
+                {
+                    int slot = (int)(OwnerClientId % 6UL);
+                    float offsetX = (slot == 0) ? 0f : ((slot % 2 == 1 ? 1f : -1f) * (1.25f * ((slot + 1) / 2)));
+                    float offsetZ = (slot >= 3) ? -1.1f : 0f;
+                    TeleportTo(sp.transform.position + new Vector3(offsetX, 0.35f, offsetZ), sp.transform.rotation);
+                }
+            }
         }
 
         public override void OnNetworkDespawn()
@@ -762,8 +777,66 @@ namespace ZaoLastCatch.Player
                 _airbornePeakDownSpeed = 0f;
             }
 
-            // 6. Gravity & Move
-            _verticalVelocity += movementConfig.gravity * dt;
+            // 5.5 Real Buoyant Swimming in Water (never fall into the abyss!)
+            float waterY = ZaoLastCatch.Boat.WaveHeightProvider.Instance != null
+                ? ZaoLastCatch.Boat.WaveHeightProvider.Instance.GetHeightAt(transform.position)
+                : 0f;
+            bool wasSwimming = _isSwimming;
+            if (!_isSwimming && transform.position.y < waterY - 0.72f)
+            {
+                _isSwimming = true;
+                _verticalVelocity *= 0.25f;
+                ZaoLastCatch.Audio.AudioManager.Instance?.PlaySfx(ZaoLastCatch.Audio.SfxId.WaterSplashHeavy, transform.position, 0.75f);
+            }
+            else if (_isSwimming && transform.position.y > waterY - 0.25f && _verticalVelocity > 1.5f)
+            {
+                _isSwimming = false;
+            }
+
+            if (_isSwimming)
+            {
+                float swimSpeed = _isSprinting ? 5.2f : 3.6f;
+                Vector3 swimHoriz = wishDir * swimSpeed;
+                _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, swimHoriz, 12f * dt);
+
+                float targetSwimY = waterY - 1.02f;
+                bool jumpHeld = _jumpAction != null && _jumpAction.IsPressed();
+                bool jumpTapped = _jumpAction != null && _jumpAction.WasPressedThisFrame();
+
+                if (jumpTapped && transform.position.y >= waterY - 1.35f)
+                {
+                    // Hop cleanly up onto pier, bridge, or boat!
+                    _verticalVelocity = 7.4f;
+                }
+                else if (jumpHeld)
+                {
+                    _verticalVelocity = Mathf.Lerp(_verticalVelocity, 3.2f, Mathf.Clamp01(dt * 8f));
+                }
+                else if (crouchHeld)
+                {
+                    _verticalVelocity = Mathf.Lerp(_verticalVelocity, -2.6f, Mathf.Clamp01(dt * 8f));
+                }
+                else
+                {
+                    float depthError = targetSwimY - transform.position.y;
+                    float desiredVy = Mathf.Clamp(depthError * 5.5f, -3.5f, 4.5f);
+                    _verticalVelocity = Mathf.Lerp(_verticalVelocity, desiredVy, Mathf.Clamp01(dt * 7f));
+                }
+
+                // Never sink deeper than 2.4m below surface
+                if (transform.position.y < waterY - 2.4f && _verticalVelocity < 0f)
+                {
+                    _verticalVelocity = 2.5f;
+                }
+
+                _coyoteTimer = movementConfig.coyoteTime;
+                _airbornePeakDownSpeed = 0f;
+            }
+            else
+            {
+                // 6. Gravity & Move
+                _verticalVelocity += movementConfig.gravity * dt;
+            }
 
             Vector3 frameDisplacement = (_horizontalVelocity + Vector3.up * _verticalVelocity) * dt;
             frameDisplacement += _pendingExternalDisplacement;

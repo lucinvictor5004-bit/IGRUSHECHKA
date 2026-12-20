@@ -197,12 +197,42 @@ namespace ZaoLastCatch.Player
 
             if (_activeAnimator != null)
             {
-                _hasValidController = _activeAnimator.runtimeAnimatorController != null;
+                // Cache humanoid bones while Animator is still valid, then disable Animator so
+                // generated Anim_Idle (RootT.y=0) NEVER pulls networked friends halfway into the pier!
                 CacheHumanoidBones(_activeAnimator, _activeModelRoot != null ? _activeModelRoot : transform);
+                _activeAnimator.enabled = false;
+                _hasValidController = false;
             }
             else if (_activeModelRoot != null)
             {
                 CacheHumanoidBones(null, _activeModelRoot);
+            }
+
+            // Ensure visual feet sit cleanly at player root Y = 0 (full ~1.82m height)
+            if (_activeModelRoot != null && !standaloneIdleMode)
+            {
+                Renderer[] rends = _activeModelRoot.GetComponentsInChildren<Renderer>(includeInactive: false);
+                if (rends.Length > 0)
+                {
+                    Bounds b = rends[0].bounds;
+                    for (int i = 1; i < rends.Length; i++) b.Encapsulate(rends[i].bounds);
+                    if (b.size.y > 0.25f)
+                    {
+                        float targetHeight = 1.82f;
+                        if (b.size.y < 1.35f || b.size.y > 2.25f)
+                        {
+                            float factor = targetHeight / b.size.y;
+                            _activeModelRoot.localScale *= factor;
+                            b = rends[0].bounds;
+                            for (int i = 1; i < rends.Length; i++) b.Encapsulate(rends[i].bounds);
+                        }
+                        float footDelta = transform.position.y - b.min.y;
+                        if (Mathf.Abs(footDelta) > 0.03f)
+                        {
+                            _activeModelRoot.position += new Vector3(0f, footDelta, 0f);
+                        }
+                    }
+                }
             }
         }
 

@@ -1047,25 +1047,25 @@ namespace ZaoLastCatch.Editor
                 $"{Step3MatRoot}/Mat_Step3_WarmWood.mat",
                 isStatic: true);
 
-            // Invisible ScalesDeliveryZone trigger cleanly above the pier's scales platform (ZERO yellow cube!)
+            // ScalesDeliveryZone trigger on the LEFT orange scales platform (matches Base_PierAndBooth visual!)
             GameObject scalesObj = new GameObject("BunkerScalesDeliveryZone");
             scalesObj.transform.SetParent(pierRoot.transform, false);
-            scalesObj.transform.position = new Vector3(pierBounds.center.x + 3.2f, deckTopY + 0.9f, pierBounds.center.z - 1.5f);
+            scalesObj.transform.position = new Vector3(pierBounds.center.x - 3.3f, deckTopY + 1.0f, pierBounds.center.z + 1.2f);
             scalesObj.AddComponent<NetworkObject>();
             BoxCollider scalesTrigger = scalesObj.AddComponent<BoxCollider>();
             scalesTrigger.isTrigger = true;
-            scalesTrigger.size = new Vector3(3.2f, 2.2f, 3.2f);
+            scalesTrigger.size = new Vector3(4.2f, 2.6f, 4.2f);
             ScalesDeliveryZone scales = scalesObj.AddComponent<ScalesDeliveryZone>();
             SetSerializedField(scales, "gameDatabase", database);
 
-            // Invisible ShopTerminalController trigger right at Booth-1 window (ZERO green cube!)
+            // ShopTerminalController trigger right at Booth-1 window on the RIGHT side of the pier!
             GameObject shopObj = new GameObject("ZAO_Snab_ShopTerminal");
             shopObj.transform.SetParent(pierRoot.transform, false);
-            shopObj.transform.position = new Vector3(pierBounds.center.x - 2.8f, deckTopY + 1.15f, pierBounds.center.z - 2.2f);
+            shopObj.transform.position = new Vector3(pierBounds.center.x + 3.1f, deckTopY + 1.15f, pierBounds.center.z + 0.8f);
             shopObj.AddComponent<NetworkObject>();
             BoxCollider shopTrigger = shopObj.AddComponent<BoxCollider>();
             shopTrigger.isTrigger = true;
-            shopTrigger.size = new Vector3(1.8f, 2.2f, 1.8f);
+            shopTrigger.size = new Vector3(2.8f, 2.4f, 2.8f);
             ShopTerminalController shop = shopObj.AddComponent<ShopTerminalController>();
             SetSerializedField(shop, "gameDatabase", database);
 
@@ -1177,15 +1177,15 @@ namespace ZaoLastCatch.Editor
 
             float bridgeY = Mathf.Clamp(deckTopY + 0.12f, 1.30f, 1.75f);
 
-            // West chain: Pier West Edge -> Reed Shallows (-75, +45)
+            // West chain: starts overlapping Pier West Edge -> Reed Shallows (-75, +45) (ZERO gap at pier!)
             Vector3[] westPath =
             {
-                new Vector3(pierBounds.min.x - 1.5f, bridgeY, pierBounds.center.z + 1.0f),
+                new Vector3(pierBounds.min.x + 0.8f, bridgeY, pierBounds.center.z + 1.0f),
                 new Vector3(-24f, bridgeY, 12f),
                 new Vector3(-48f, bridgeY, 27f),
                 new Vector3(-72f, bridgeY, 42f)
             };
-            placed += PlaceBridgeChain(bridgesRoot.transform, bridgeFbx, "WestBridge", westPath, segmentLength: 3.85f);
+            placed += PlaceBridgeChain(bridgesRoot.transform, bridgeFbx, "WestBridge", westPath, segmentLength: 3.35f);
 
             // 3 Wooden Fishing Platforms branching off Reed Shallows walkways
             Vector3[] reedPlatforms =
@@ -1205,15 +1205,15 @@ namespace ZaoLastCatch.Editor
                     isStatic: true);
             }
 
-            // East chain: Pier East Edge -> Flooded Garages (+75, +55)
+            // East chain: starts overlapping Pier East Edge -> Flooded Garages (+75, +55) (ZERO gap at pier!)
             Vector3[] eastPath =
             {
-                new Vector3(pierBounds.max.x + 1.5f, bridgeY, pierBounds.center.z - 2.0f),
+                new Vector3(pierBounds.max.x - 0.8f, bridgeY, pierBounds.center.z - 2.0f),
                 new Vector3(28f, bridgeY, 14f),
                 new Vector3(54f, bridgeY, 34f),
                 new Vector3(76f, bridgeY, 52f)
             };
-            placed += PlaceBridgeChain(bridgesRoot.transform, bridgeFbx, "EastBridge", eastPath, segmentLength: 3.85f);
+            placed += PlaceBridgeChain(bridgesRoot.transform, bridgeFbx, "EastBridge", eastPath, segmentLength: 3.35f);
 
             // Small wooden landing jetty onto Eastern Bank near Abandoned Warehouse
             float bankY = SampleTerrainY(terrain, 92f, 56f);
@@ -1239,6 +1239,24 @@ namespace ZaoLastCatch.Editor
                 float dist = new Vector2(delta.x, delta.z).magnitude;
                 int steps = Mathf.Max(1, Mathf.CeilToInt(dist / segmentLength));
                 Quaternion rot = Quaternion.LookRotation(new Vector3(delta.x, 0f, delta.z).normalized, Vector3.up);
+
+                // ONE continuous seamless invisible walkable BoxCollider across the entire span (ZERO holes/gaps!)
+                GameObject spanColObj = new GameObject($"{prefix}_ContinuousWalkway_{w}");
+                spanColObj.transform.SetParent(parent, false);
+                spanColObj.transform.SetPositionAndRotation((a + b) * 0.5f, rot);
+                spanColObj.isStatic = true;
+                BoxCollider spanCol = spanColObj.AddComponent<BoxCollider>();
+                spanCol.center = new Vector3(0f, -0.14f, 0f);
+                spanCol.size = new Vector3(2.85f, 0.36f, dist + 2.2f);
+
+                // Wooden junction deck at every bend so corners are 100% solid & seamless visually + physically
+                CreateStyledBox(
+                    parent, $"{prefix}_BendDeck_{w}",
+                    b + new Vector3(0f, -0.14f, 0f),
+                    new Vector3(3.4f, 0.28f, 3.4f),
+                    rot,
+                    $"{Step3MatRoot}/Mat_Step3_WarmWood.mat",
+                    isStatic: true);
 
                 for (int s = 0; s < steps; s++)
                 {

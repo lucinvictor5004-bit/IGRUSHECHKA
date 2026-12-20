@@ -26,6 +26,13 @@ namespace ZaoLastCatch.CarryPhysics
         public bool IsCarrying => CurrentlyCarriedItem != null;
         public bool IsLocalControlActive => IsSpawned ? IsOwner : (_fpController != null && _fpController.IsLocalControlActive);
 
+        public NetworkVariable<float> SyncedAimPitch { get; } = new NetworkVariable<float>(
+            0f,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner);
+
+        private float _nextPitchSyncTime;
+
         public float ThrowChargeNormalized => _isChargingThrow && movementConfig != null
             ? Mathf.Clamp01(_throwChargeTimer / Mathf.Max(0.1f, movementConfig.maxThrowChargeSeconds))
             : 0f;
@@ -159,6 +166,17 @@ namespace ZaoLastCatch.CarryPhysics
 
             UpdateSmoothedAnchor(Time.deltaTime);
 
+            if (IsSpawned && IsOwner && cameraPivot != null && Time.unscaledTime >= _nextPitchSyncTime)
+            {
+                _nextPitchSyncTime = Time.unscaledTime + 0.066f;
+                float pitch = cameraPivot.localEulerAngles.x;
+                if (pitch > 180f) pitch -= 360f;
+                if (Mathf.Abs(SyncedAimPitch.Value - pitch) > 1.5f)
+                {
+                    SyncedAimPitch.Value = Mathf.Clamp(pitch, -45f, 45f);
+                }
+            }
+
             // Start charging throw on G/Q or RMB press
             if (!_isChargingThrow)
             {
@@ -193,9 +211,15 @@ namespace ZaoLastCatch.CarryPhysics
 
         /// <summary>
         /// Computes the jitter-free world-space carry anchor point in front of the player camera.
+        /// For remote clients on the Server, always computes live from transform + SyncedAimPitch.
         /// </summary>
         public Vector3 GetCarryAnchorWorldPosition()
         {
+            if (!IsLocalControlActive)
+            {
+                return ComputeRawCarryAnchorPosition();
+            }
+
             Vector3 target = ComputeRawCarryAnchorPosition();
             if (!_hasSmoothedAnchor)
             {
@@ -312,8 +336,8 @@ namespace ZaoLastCatch.CarryPhysics
 
         private Vector3 ComputeRawCarryAnchorPosition()
         {
-            Vector3 offset = movementConfig != null ? movementConfig.carryLocalOffset : new Vector3(0f, -0.15f, 1.25f);
-            if (cameraPivot != null)
+            Vector3 offset = movementConfig != null ? movementConfig.carryLocalOffset : new Vector3(0f, -0.18f, 1.32f);
+            if (IsLocalControlActive && cameraPivot != null)
             {
                 Vector3 forwardClamped = cameraPivot.forward;
                 forwardClamped.y = Mathf.Clamp(forwardClamped.y, -0.35f, 0.45f);
@@ -324,9 +348,12 @@ namespace ZaoLastCatch.CarryPhysics
                        cameraPivot.right * offset.x;
             }
 
-            return transform.position +
-                   transform.forward * offset.z +
-                   Vector3.up * (1.25f + offset.y);
+            // Server-side live anchor for remote clients (uses synced player transform + SyncedAimPitch)
+            float pitch = IsSpawned ? SyncedAimPitch.Value : 0f;
+            Quaternion aimRot = Quaternion.Euler(Mathf.Clamp(pitch, -30f, 35f), transform.eulerAngles.y, 0f);
+            Vector3 eyePos = transform.position + Vector3.up * 1.50f;
+            Vector3 fwd = aimRot * Vector3.forward;
+            return eyePos + fwd * offset.z + Vector3.up * offset.y;
         }
 
         private void EnableCarryInputs()

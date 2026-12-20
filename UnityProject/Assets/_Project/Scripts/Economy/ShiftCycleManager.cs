@@ -318,6 +318,26 @@ namespace ZaoLastCatch.Economy
             IsBunkerOpen.Value = true;
         }
 
+        /// <summary>
+        /// Allows any player at the Pier Scales to finish the shift immediately (quota met or early turn-in).
+        /// </summary>
+        [Rpc(SendTo.Server)]
+        public void RequestFinishShiftServerRpc()
+        {
+            if (!IsServer)
+            {
+                return;
+            }
+
+            if (CycleState.Value == ShiftCycleState.Briefing ||
+                CycleState.Value == ShiftCycleState.ActiveShift ||
+                CycleState.Value == ShiftCycleState.SirenAvral)
+            {
+                IsBunkerOpen.Value = false;
+                FinalizeQuotaEvaluationOnServer();
+            }
+        }
+
         private void CloseBunkerAndEvaluateOnServer()
         {
             IsBunkerOpen.Value = false;

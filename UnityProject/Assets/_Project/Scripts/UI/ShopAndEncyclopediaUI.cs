@@ -267,42 +267,67 @@ namespace ZaoLastCatch.UI
                 bool isOwned = !item.isConsumable && IsItemOwned(item.netId);
                 bool canAfford = budget >= item.priceRubles && terminalReady && !isOwned;
 
-                Image card = UguiFactory.CreatePanel($"ShopCard_{item.netId}", _shopContent, ZaoPalette.PanelCard, ZaoPalette.BorderSubtle, false);
-                card.gameObject.AddComponent<LayoutElement>().preferredHeight = 112f;
-                UguiFactory.CreateAccentStripe(card.transform, GetCategoryColor(item.category), 5f, atTop: false);
+                Color catColor = GetCategoryColor(item.category);
+                Image card = UguiFactory.CreatePanel($"ShopCard_{item.netId}", _shopContent,
+                    isOwned ? new Color(0.11f, 0.17f, 0.14f, 0.94f) : new Color(0.10f, 0.13f, 0.17f, 0.94f),
+                    isOwned ? ZaoPalette.QuotaGreen : (canAfford ? ZaoPalette.ZaoOrange : ZaoPalette.BorderSubtle), false);
+                card.gameObject.AddComponent<LayoutElement>().preferredHeight = 128f;
+                UguiFactory.CreateAccentStripe(card.transform, catColor, 6f, atTop: false);
 
-                // Category badge + Name
+                // Stylized Icon Tile on left of card
+                Image iconTile = UguiFactory.CreatePanel("IconTile", card.transform, new Color(0.06f, 0.08f, 0.11f, 0.95f), catColor, false);
+                UguiFactory.SetAnchors(iconTile.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(78f, 78f));
+                RectTransform icRt = UguiFactory.CreateRect("ItemIcon", iconTile.transform);
+                UguiFactory.SetAnchors(icRt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52f, 52f));
+                Image icImg = icRt.gameObject.AddComponent<Image>();
+                icImg.sprite = item.category switch
+                {
+                    ShopItemCategory.Rod => UguiFactory.GetRodIcon(),
+                    ShopItemCategory.BoatUpgrade => UguiFactory.GetFlashlightIcon(),
+                    ShopItemCategory.Bait => UguiFactory.GetHandsIcon(),
+                    _ => UguiFactory.GetDefibIcon()
+                };
+                icImg.color = catColor;
+                icImg.raycastTarget = false;
+
+                // Category Pill + Name
                 string catLabel = GetCategoryDisplayName(item.category);
-                Text nameTxt = UguiFactory.CreateText("Name", card.transform,
-                    $"<color=#FF6B1A>[{catLabel}]</color>  {item.displayName}",
-                    20, TextAnchor.MiddleLeft, ZaoPalette.PaperWhite, FontStyle.Bold);
-                UguiFactory.SetAnchors(nameTxt.rectTransform, new Vector2(0f, 1f), new Vector2(0.72f, 1f), new Vector2(0f, 1f), new Vector2(18f, -10f), new Vector2(-18f, 30f));
+                Image catPill = UguiFactory.CreatePanel("CatPill", card.transform, new Color(catColor.r * 0.25f, catColor.g * 0.25f, catColor.b * 0.25f, 0.95f), catColor, false);
+                UguiFactory.SetAnchors(catPill.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(110f, -12f), new Vector2(110f, 22f));
+                Text catTxt = UguiFactory.CreateText("CatTxt", catPill.transform, catLabel, 12, TextAnchor.MiddleCenter, catColor, FontStyle.Bold, false);
+                UguiFactory.Stretch(catTxt.rectTransform);
+
+                Text nameTxt = UguiFactory.CreateText("Name", card.transform, item.displayName, 21, TextAnchor.MiddleLeft, ZaoPalette.PaperWhite, FontStyle.Bold);
+                UguiFactory.SetAnchors(nameTxt.rectTransform, new Vector2(0f, 1f), new Vector2(0.72f, 1f), new Vector2(0f, 1f), new Vector2(228f, -10f), new Vector2(-228f, 28f));
 
                 // Effect summary
                 string effectStr = BuildEffectSummary(item);
-                Text effectTxt = UguiFactory.CreateText("Effect", card.transform, effectStr, 15, TextAnchor.MiddleLeft, ZaoPalette.CyanAccent, FontStyle.Bold);
-                UguiFactory.SetAnchors(effectTxt.rectTransform, new Vector2(0f, 1f), new Vector2(0.72f, 1f), new Vector2(0f, 1f), new Vector2(18f, -42f), new Vector2(-18f, 22f));
+                Text effectTxt = UguiFactory.CreateText("Effect", card.transform, "★ " + effectStr, 14, TextAnchor.MiddleLeft, ZaoPalette.CyanAccent, FontStyle.Bold);
+                UguiFactory.SetAnchors(effectTxt.rectTransform, new Vector2(0f, 1f), new Vector2(0.72f, 1f), new Vector2(0f, 1f), new Vector2(110f, -44f), new Vector2(-110f, 22f));
 
-                // Funny description
-                Text descTxt = UguiFactory.CreateText("Desc", card.transform, item.funnyDescription, 15, TextAnchor.UpperLeft, ZaoPalette.MutedText);
-                UguiFactory.SetAnchors(descTxt.rectTransform, new Vector2(0f, 0f), new Vector2(0.72f, 0f), new Vector2(0f, 0f), new Vector2(18f, 8f), new Vector2(-18f, 38f));
+                // Funny description (anchored cleanly below Effect with zero overlap)
+                Text descTxt = UguiFactory.CreateText("Desc", card.transform, item.funnyDescription, 14, TextAnchor.UpperLeft, ZaoPalette.MutedText);
+                UguiFactory.SetAnchors(descTxt.rectTransform, new Vector2(0f, 1f), new Vector2(0.72f, 1f), new Vector2(0f, 1f), new Vector2(110f, -70f), new Vector2(-110f, 48f));
 
-                // Price + Buy / Owned button
-                Text priceTxt = UguiFactory.CreateText("Price", card.transform, $"{item.priceRubles} ₽", 22, TextAnchor.MiddleRight,
+                // Glowing Price Pill + Buy / Owned button
+                Image pricePill = UguiFactory.CreatePanel("PricePill", card.transform, new Color(0.06f, 0.08f, 0.10f, 0.95f),
+                    budget >= item.priceRubles ? ZaoPalette.WarningYellow : ZaoPalette.DangerRed, false);
+                UguiFactory.SetAnchors(pricePill.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -14f), new Vector2(168f, 34f));
+                Text priceTxt = UguiFactory.CreateText("Price", pricePill.transform, $"{item.priceRubles} ₽", 20, TextAnchor.MiddleCenter,
                     budget >= item.priceRubles ? ZaoPalette.WarningYellow : ZaoPalette.DangerRed, FontStyle.Bold);
-                UguiFactory.SetAnchors(priceTxt.rectTransform, new Vector2(0.72f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -14f), new Vector2(-12f, 30f));
+                UguiFactory.Stretch(priceTxt.rectTransform);
 
                 if (isOwned)
                 {
                     Image badge = UguiFactory.CreatePanel("OwnedBadge", card.transform, new Color(0.14f, 0.36f, 0.18f, 0.95f), ZaoPalette.QuotaGreen, false);
-                    UguiFactory.SetAnchors(badge.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-20f, 16f), new Vector2(160f, 38f));
+                    UguiFactory.SetAnchors(badge.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-20f, 16f), new Vector2(168f, 42f));
                     Text ownedTxt = UguiFactory.CreateText("OwnedTxt", badge.transform, "✓ КУПЛЕНО", 16, TextAnchor.MiddleCenter, ZaoPalette.QuotaGreen, FontStyle.Bold);
                     UguiFactory.Stretch(ownedTxt.rectTransform);
                 }
                 else
                 {
                     ushort targetId = item.netId;
-                    Button buyBtn = UguiFactory.CreateButton("BuyBtn", card.transform, "КУПИТЬ", () =>
+                    Button buyBtn = UguiFactory.CreateButton("BuyBtn", card.transform, canAfford ? "КУПИТЬ" : "МАЛО ₽", () =>
                     {
                         if (ShopTerminalController.Instance != null)
                         {
@@ -310,7 +335,7 @@ namespace ZaoLastCatch.UI
                         }
                     }, isPrimary: canAfford, fontSize: 17);
                     buyBtn.interactable = canAfford;
-                    UguiFactory.SetAnchors(buyBtn.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-20f, 16f), new Vector2(160f, 38f));
+                    UguiFactory.SetAnchors(buyBtn.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-20f, 16f), new Vector2(168f, 42f));
                 }
             }
         }

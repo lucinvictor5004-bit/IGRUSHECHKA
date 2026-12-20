@@ -103,6 +103,10 @@ namespace ZaoLastCatch.UI
         private Text _reelHintText;
         private Image _tensionFill;
         private Image _catchProgressFill;
+        private RectTransform _miniGameTrackRect;
+        private RectTransform _miniGameZoneRect;
+        private Image _miniGameZoneImage;
+        private RectTransform _miniGameFishIconRect;
         private CanvasGroup _repkaGroup;
         private Text _repkaText;
         private float _reelStartDistance = 12f;
@@ -608,26 +612,51 @@ namespace ZaoLastCatch.UI
 
             if (isReeling)
             {
-                float tension = _localRod.TensionNormalized;
-                _tensionFill.fillAmount = tension;
-                _tensionFill.color = tension < 0.55f
-                    ? ZaoPalette.QuotaGreen
-                    : (tension < 0.80f ? ZaoPalette.WarningYellow : ZaoPalette.DangerRed);
+                float fishPos = _localRod.MiniGameFishPos01;
+                float barCenter = _localRod.MiniGameBarCenter01;
+                float barHalf = _localRod.MiniGameBarHalfWidth;
+                float progress = _localRod.MiniGameProgress01;
+                bool inZone = _localRod.IsFishInCatchZone;
+                bool superYank = _localRod.IsSuperYankReady;
 
-                float dist = _localRod.CurrentFishDistance;
-                float catchProgress = 1f - Mathf.Clamp01(dist / Mathf.Max(1f, _reelStartDistance));
-                _catchProgressFill.fillAmount = catchProgress;
+                if (_miniGameZoneRect != null)
+                {
+                    _miniGameZoneRect.anchorMin = new Vector2(Mathf.Clamp01(barCenter - barHalf), 0f);
+                    _miniGameZoneRect.anchorMax = new Vector2(Mathf.Clamp01(barCenter + barHalf), 1f);
+                    _miniGameZoneRect.offsetMin = Vector2.zero;
+                    _miniGameZoneRect.offsetMax = Vector2.zero;
+                }
+                if (_miniGameZoneImage != null)
+                {
+                    _miniGameZoneImage.color = inZone
+                        ? new Color(0.28f, 0.88f, 0.42f, 0.85f)
+                        : new Color(0.95f, 0.45f, 0.14f, 0.62f);
+                }
+                if (_miniGameFishIconRect != null)
+                {
+                    _miniGameFishIconRect.anchorMin = new Vector2(fishPos, 0.5f);
+                    _miniGameFishIconRect.anchorMax = new Vector2(fishPos, 0.5f);
+                    _miniGameFishIconRect.anchoredPosition = Vector2.zero;
+                }
+
+                _catchProgressFill.fillAmount = progress;
+                _catchProgressFill.color = inZone ? ZaoPalette.QuotaGreen : ZaoPalette.ZaoOrange;
 
                 string fishName = string.IsNullOrEmpty(_localRod.HookedFishDisplayName) ? "Улов" : _localRod.HookedFishDisplayName;
-                _reelHeaderText.text = $"{fishName}  •  Натяжение: {Mathf.RoundToInt(tension * 100f)}%  •  {dist:F1} м";
+                _reelHeaderText.text = $"{fishName}  •  ПОИМКА: {Mathf.RoundToInt(progress * 100f)}%";
 
-                _reelHintText.text = _localRod.CurrentFightState switch
+                if (superYank)
                 {
-                    FishFightState.ThrashLeft => "РЫВОК ВЛЕВО — тяни [D]!",
-                    FishFightState.ThrashRight => "РЫВОК ВПРАВО — тяни [A]!",
-                    FishFightState.Dive => "УХОД НА ГЛУБИНУ — ослабь [ЛКМ]!",
-                    _ => "РЫБА УСТАЛА — крути катушку [ЛКМ]!"
-                };
+                    _reelHintText.color = ZaoPalette.WarningYellow;
+                    _reelHintText.text = ">>> ЖМИ [ПКМ] — СУПЕР-РЫВОК (+24%)!! <<<";
+                }
+                else
+                {
+                    _reelHintText.color = inZone ? ZaoPalette.QuotaGreen : ZaoPalette.PaperWhite;
+                    _reelHintText.text = inZone
+                        ? "ОТЛИЧНО! ДЕРЖИ РЫБУ В ЗЕЛЁНОЙ ЗОНЕ ([ЛКМ] вправо / отпусти влево)"
+                        : "ЛОВИ РЫБУ ЗЕЛЁНОЙ ЗОНОЙ! Держи [ЛКМ] — вправо, отпусти — влево";
+                }
             }
 
             bool repkaActive = isReeling && _localRepka != null && _localRepka.IsChainActive;
@@ -884,21 +913,21 @@ namespace ZaoLastCatch.UI
             _crosshairDot.color = ZaoPalette.PaperWhite;
             _crosshairDot.raycastTarget = false;
 
-            Image promptBg = UguiFactory.CreatePanel("InteractPrompt", _hudRootRect, ZaoPalette.PanelDark, ZaoPalette.BorderSubtle, false);
-            UguiFactory.SetAnchors(promptBg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0f, -34f), new Vector2(540f, 44f));
-            UguiFactory.CreateAccentStripe(promptBg.transform, ZaoPalette.ZaoOrange, 4f, atTop: false);
+            Image promptBg = UguiFactory.CreatePanel("InteractPrompt", _hudRootRect, new Color(0.06f, 0.08f, 0.11f, 0.78f), new Color(1f, 0.42f, 0.10f, 0.45f), false);
+            UguiFactory.SetAnchors(promptBg.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 102f), new Vector2(440f, 34f));
+            UguiFactory.CreateAccentStripe(promptBg.transform, ZaoPalette.ZaoOrange, 3f, atTop: false);
 
             _promptGroup = promptBg.gameObject.AddComponent<CanvasGroup>();
             _promptGroup.alpha = 0f;
-            _promptText = UguiFactory.CreateText("PromptText", promptBg.transform, "", 19, TextAnchor.MiddleCenter, ZaoPalette.PaperWhite, FontStyle.Bold);
-            UguiFactory.Stretch(_promptText.rectTransform, 14f, 4f, 14f, 4f);
+            _promptText = UguiFactory.CreateText("PromptText", promptBg.transform, "", 15, TextAnchor.MiddleCenter, ZaoPalette.PaperWhite, FontStyle.Bold);
+            UguiFactory.Stretch(_promptText.rectTransform, 12f, 3f, 12f, 3f);
             promptBg.gameObject.SetActive(false);
         }
 
         private void BuildVitalsPanel()
         {
-            Image panel = UguiFactory.CreatePanel("VitalsPanel", _hudRootRect, ZaoPalette.PanelDark, ZaoPalette.BorderSubtle, false);
-            UguiFactory.SetAnchors(panel.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(26f, 24f), new Vector2(310f, 108f));
+            Image panel = UguiFactory.CreatePanel("VitalsPanel", _hudRootRect, new Color(0.06f, 0.08f, 0.11f, 0.72f), ZaoPalette.BorderSubtle, false);
+            UguiFactory.SetAnchors(panel.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(22f, 20f), new Vector2(260f, 94f));
             UguiFactory.CreateAccentStripe(panel.transform, ZaoPalette.ZaoOrange, 3f, atTop: true);
             _vitalsGroup = panel.gameObject.AddComponent<CanvasGroup>();
             _vitalsGroup.alpha = 0.15f;
@@ -933,21 +962,21 @@ namespace ZaoLastCatch.UI
         private void BuildHotbar()
         {
             RectTransform bar = UguiFactory.CreateRect("Hotbar", _hudRootRect);
-            UguiFactory.SetAnchors(bar, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(548f, 84f));
+            UguiFactory.SetAnchors(bar, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(440f, 70f));
 
             _slotBg = new Image[SlotTitles.Length];
             _slotBorderAccent = new Image[SlotTitles.Length];
             _slotRects = new RectTransform[SlotTitles.Length];
 
-            const float slotW = 126f;
-            const float gap = 14f;
+            const float slotW = 100f;
+            const float gap = 10f;
             float totalW = SlotTitles.Length * slotW + (SlotTitles.Length - 1) * gap;
             float startX = -totalW * 0.5f + slotW * 0.5f;
 
             for (int i = 0; i < SlotTitles.Length; i++)
             {
-                Image slotPanel = UguiFactory.CreatePanel($"HotbarSlot_{i + 1}", bar, ZaoPalette.PanelDark, ZaoPalette.BorderSubtle, false);
-                UguiFactory.SetAnchors(slotPanel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(startX + i * (slotW + gap), 0f), new Vector2(slotW, 78f));
+                Image slotPanel = UguiFactory.CreatePanel($"HotbarSlot_{i + 1}", bar, new Color(0.06f, 0.08f, 0.11f, 0.76f), ZaoPalette.BorderSubtle, false);
+                UguiFactory.SetAnchors(slotPanel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(startX + i * (slotW + gap), 0f), new Vector2(slotW, 66f));
 
                 Image topAccent = UguiFactory.CreateAccentStripe(slotPanel.transform, ZaoPalette.BorderSubtle, 4f, atTop: true);
 
@@ -1018,23 +1047,49 @@ namespace ZaoLastCatch.UI
             UguiFactory.Stretch(biteTxt.rectTransform, 10f, 4f, 10f, 4f);
             bitePanel.gameObject.SetActive(false);
 
-            // Reeling Tension & Catch Progress Panel
-            Image reelPanel = UguiFactory.CreatePanel("ReelingPanel", _hudRootRect, ZaoPalette.PanelDark, ZaoPalette.BorderSubtle, false);
-            UguiFactory.SetAnchors(reelPanel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 122f), new Vector2(580f, 102f));
+            // Chaotic Stardew/Webfishing Catch-Zone River Bar + Catch Progress
+            Image reelPanel = UguiFactory.CreatePanel("ReelingPanel", _hudRootRect, new Color(0.06f, 0.08f, 0.11f, 0.86f), ZaoPalette.ZaoOrange, false);
+            UguiFactory.SetAnchors(reelPanel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 114f), new Vector2(600f, 126f));
             UguiFactory.CreateAccentStripe(reelPanel.transform, ZaoPalette.WarningYellow, 3f, atTop: true);
             _reelPanelGroup = reelPanel.gameObject.AddComponent<CanvasGroup>();
             _reelPanelGroup.alpha = 0f;
 
-            _reelHeaderText = UguiFactory.CreateText("ReelHeader", reelPanel.transform, "Улов • Натяжение 0%", 17, TextAnchor.MiddleCenter, ZaoPalette.PaperWhite, FontStyle.Bold);
+            _reelHeaderText = UguiFactory.CreateText("ReelHeader", reelPanel.transform, "Улов • ПОИМКА: 28%", 18, TextAnchor.MiddleCenter, ZaoPalette.PaperWhite, FontStyle.Bold);
             UguiFactory.SetAnchors(_reelHeaderText.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(-24f, 24f));
 
-            _tensionFill = UguiFactory.CreateFilledBar("TensionBar", reelPanel.transform, ZaoPalette.QuotaGreen, out Image tensionTrack);
-            UguiFactory.SetAnchors(tensionTrack.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(-28f, 18f));
+            // River Track
+            Image riverTrack = UguiFactory.CreatePanel("RiverTrack", reelPanel.transform, new Color(0.08f, 0.22f, 0.28f, 0.95f), ZaoPalette.CyanAccent, false);
+            _miniGameTrackRect = riverTrack.rectTransform;
+            UguiFactory.SetAnchors(_miniGameTrackRect, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -38f), new Vector2(-28f, 34f));
 
-            _catchProgressFill = UguiFactory.CreateFilledBar("CatchProgressBar", reelPanel.transform, ZaoPalette.CyanAccent, out Image catchTrack);
-            UguiFactory.SetAnchors(catchTrack.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -60f), new Vector2(-28f, 10f));
+            // Movable Green Catch Zone inside River Track
+            GameObject zoneObj = new GameObject("CatchZoneBar");
+            zoneObj.transform.SetParent(_miniGameTrackRect, false);
+            _miniGameZoneRect = zoneObj.AddComponent<RectTransform>();
+            _miniGameZoneRect.anchorMin = new Vector2(0.35f, 0f);
+            _miniGameZoneRect.anchorMax = new Vector2(0.65f, 1f);
+            _miniGameZoneRect.offsetMin = Vector2.zero;
+            _miniGameZoneRect.offsetMax = Vector2.zero;
+            _miniGameZoneImage = zoneObj.AddComponent<Image>();
+            _miniGameZoneImage.color = new Color(0.28f, 0.88f, 0.42f, 0.85f);
+            _miniGameZoneImage.raycastTarget = false;
 
-            _reelHintText = UguiFactory.CreateText("ReelHint", reelPanel.transform, "Крути катушку [ЛКМ]!", 15, TextAnchor.MiddleCenter, ZaoPalette.WarningYellow, FontStyle.Bold);
+            // Darting Fish Marker inside River Track
+            Image fishMarker = UguiFactory.CreatePanel("FishMarker", _miniGameTrackRect, ZaoPalette.WarningYellow, ZaoPalette.PanelDarker, false);
+            _miniGameFishIconRect = fishMarker.rectTransform;
+            _miniGameFishIconRect.anchorMin = new Vector2(0.5f, 0.5f);
+            _miniGameFishIconRect.anchorMax = new Vector2(0.5f, 0.5f);
+            _miniGameFishIconRect.sizeDelta = new Vector2(36f, 26f);
+            Text fishGlyph = UguiFactory.CreateText("FishGlyph", fishMarker.transform, "><>", 13, TextAnchor.MiddleCenter, ZaoPalette.PanelDarker, FontStyle.Bold, false);
+            UguiFactory.Stretch(fishGlyph.rectTransform);
+
+            _tensionFill = UguiFactory.CreateFilledBar("TensionBarHidden", reelPanel.transform, ZaoPalette.QuotaGreen, out Image tensionTrack);
+            tensionTrack.gameObject.SetActive(false);
+
+            _catchProgressFill = UguiFactory.CreateFilledBar("CatchProgressBar", reelPanel.transform, ZaoPalette.QuotaGreen, out Image catchTrack);
+            UguiFactory.SetAnchors(catchTrack.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -80f), new Vector2(-28f, 14f));
+
+            _reelHintText = UguiFactory.CreateText("ReelHint", reelPanel.transform, "ЛОВИ РЫБУ ЗЕЛЁНОЙ ЗОНОЙ!", 14, TextAnchor.MiddleCenter, ZaoPalette.WarningYellow, FontStyle.Bold);
             UguiFactory.SetAnchors(_reelHintText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(-24f, 22f));
             reelPanel.gameObject.SetActive(false);
 
